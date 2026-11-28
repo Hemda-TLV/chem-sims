@@ -99,6 +99,7 @@ textarea{min-height:76px;resize:vertical}
 .report img{max-width:100%}
 ol.steps li{margin:4px 0}
 .checklist{list-style:none;padding:0}.checklist li{margin:6px 0}
+.a-card .status{display:block;width:fit-content}
 .svg-glass{stroke:var(--glass);fill:none;stroke-width:3}
 .svg-liq{fill:var(--liquid);stroke:var(--liquid-line);stroke-width:1.5}
 .svg-bal{fill:var(--acc-soft);stroke:var(--glass);stroke-width:2}
@@ -266,7 +267,10 @@ function shownMass(){return readMass();}
 const MIN_READS=6,MAX_READS=15,LAST_T=290;
 const tMin=r=>Math.round(r.t/6)/10; // minutes, one decimal
 const lastRead=()=>S.readings[S.readings.length-1];
-const allRead=()=>S.readings.length>=MIN_READS&&lastRead().t>=LAST_T;
+const inWin=()=>S.readings.filter(r=>r.t<=MINUTES*60+15).length; // readings taken within the 5 minutes
+const MIN_OK=4;
+const allRead=()=>S.readings.length>0&&lastRead().t>=LAST_T&&inWin()>=MIN_OK;
+const nextMark=()=>{const l=lastRead(),ref=Math.max(l?l.t+15:0,S.t-15);return Math.floor(ref/60)+1;};
 
 /* ---------- tabs ---------- */
 function obsDone(){return ROWS.every(r=>filled(S.obs[r.k])&&filled(S.interp[r.k])&&filled(S.act[r.k]))&&S.eq.ok;}
@@ -276,7 +280,7 @@ function tabDone(id){
     case 'exp':return S.phase==='done';
     case 'obs':return obsDone();
     case 'res':return S.res.ok;
-    case 'ana':return !S.staleAna&&S.ana.dir==='down'&&S.ana.lostOk&&filled(S.ana.trend)&&filled(S.ana.expl)&&filled(S.ana.concl);
+    case 'ana':return !S.staleAna&&S.ana.dir==='down'&&S.ana.lostOk&&S.ana.rateOk&&filled(S.ana.pred)&&filled(S.ana.predWhy)&&S.ana.predOk&&filled(S.ana.trend)&&filled(S.ana.expl)&&filled(S.ana.concl);
     case 'disc':return !S.staleDisc&&filled(S.disc.acc)&&filled(S.disc.lim)&&filled(S.disc.err);
     case 'sub':return !!S.seen.sub;
   }}
@@ -402,8 +406,9 @@ function updateLive(){
     else if(!S.dish&&S.tare===0&&S.tareOk===false&&S._taredEmpty)t='';ts.innerHTML=t;}
   const ms=$('measStatus');
   if(ms){const n=S.readings.length;let t;
-    if(allRead())t=`<div class="status st-ok">✓ נרשמו ${n} מדידות, האחרונה אחרי ${L(tMin(lastRead()).toFixed(1)+' min')}</div>`+(filled(S.obs.during)?'':`<div class="status st-info">רשמו תצפיות בצלחת במהלך המדידה, ואז עצרו את הטיימר.</div>`);
-    else t=`<div class="status st-info">⏳ ${L(mmss(S.t))} · נרשמו ${n} מדידות ${n<=MINUTES?` · הבאה בדקה ${n}`:''}</div>`;
+    if(allRead())t=`<div class="status st-ok">✓ נרשמו ${inWin()} מדידות בתוך ${L(MINUTES+' min')}, האחרונה אחרי ${L(tMin(lastRead()).toFixed(1)+' min')}</div>`+(inWin()<MIN_READS?`<div class="status st-info">נרשמו פחות מדידות מהמתוכנן (מדידה בכל דקה). ציינו זאת בדיון.</div>`:'')+(filled(S.obs.during)?'':`<div class="status st-info">רשמו תצפיות בצלחת במהלך המדידה, ואז עצרו את הטיימר.</div>`);
+    else if(S.t>MINUTES*60+15&&inWin()<MIN_OK)t=`<div class="status st-warn">עברו ${L(MINUTES+' min')}, ונרשמו רק ${inWin()} מדידות בזמן הזה. צריך לפחות ${MIN_OK}. התחילו את הניסוי מחדש בכפתור „הפעלה מחדש של הניסוי” למטה.</div>`;
+    else t=`<div class="status st-info">⏳ ${L(mmss(S.t))} · נרשמו ${n} מדידות · הבאה ב־${L(mmss(nextMark()*60))}</div>`;
     ms.innerHTML=t;const b=$('act5');if(b)b.disabled=!(allRead()&&filled(S.obs.during));
     const r=$('actRec');if(r)r.disabled=S.readings.length>=MAX_READS;const u=$('actUndo');if(u)u.disabled=S.readings.length<2;}
   const a1=$('act1');if(a1)a1.disabled=!filled(S.obs.before);const a6=$('act6');if(a6)a6.disabled=!filled(S.obs.end);
@@ -633,10 +638,13 @@ function renderRes(){
    <h2 id="ttPrev">${esc(r.ttitle)||'<span class="muted">כותרת הטבלה</span>'}</h2>
    <div class="tablewrap"><table><thead><tr><th>${esc(hT())}</th><th>${esc(hM())}</th></tr></thead><tbody>${data().map(([t,m])=>`<tr><td class="num">${t}</td><td class="num">${f2(m)}</td></tr>`).join('')}</tbody></table></div>
    <div class="chartbox" style="margin-top:14px"><canvas id="gRes" aria-label="גרף התוצאות"></canvas></div>
+   ${r.ok?`<button class="btn sec sm" id="trendTog" style="margin-top:8px">${r.style==='נקודות עם קו מגמה'?'הסרת קו המגמה':'הוספת קו מגמה'}</button>`:''}
    ${r.ok?`<button class="btn full pulse" data-go="ana" style="margin-top:10px">המשך לניתוח ומסקנות</button>`:''}
   </div></div></div>`;
   box.querySelectorAll('[data-r]').forEach(el=>{const ev=el.tagName==='SELECT'?'onchange':'oninput';el[ev]=()=>{r[el.dataset.r]=el.value;if(r.ok){r.ok=false;renderTabs();}save();if(el.dataset.r==='ttitle')$('ttPrev').textContent=el.value||'כותרת הטבלה';};});
   $('rBuild').onclick=()=>{checkRes();renderRes();renderTabs();};
+  const tg=$('trendTog');if(tg)tg.onclick=()=>{r.style=r.style==='נקודות עם קו מגמה'?'נקודות בלבד':'נקודות עם קו מגמה';$('rST').value=r.style;save();
+    tg.textContent=r.style==='נקודות עם קו מגמה'?'הסרת קו המגמה':'הוספת קו מגמה';drawGraph($('gRes'));};
   $('xCopy').onclick=async()=>{const txt=tsv();try{await navigator.clipboard.writeText(txt);$('xFb').innerHTML=`<div class="fb st-ok">✓ הטבלה הועתקה. הדביקו אותה בתא A1 בגיליון Excel.</div>`;}catch(e){const t=$('xTxt');t.hidden=false;t.value=txt;t.select();$('xFb').innerHTML=`<div class="fb st-warn">ההעתקה האוטומטית לא הצליחה. הטבלה מסומנת למטה – העתיקו אותה ידנית (Ctrl+C).</div>`;}};
   $('xCsv').onclick=()=>download(new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),'אידוי אתאנול – תוצאות.csv');
   $('xPng').onclick=()=>$('gRes')&&graphCanvas(1200,760).toBlob(b=>download(b,'אידוי אתאנול – גרף.png'));
@@ -670,7 +678,14 @@ function drawGraph(cv,opts={}){
   const pp=pts.map(p=>[X(swap?p[1]:p[0]),Y(swap?p[0]:p[1])]);
   if(r.style==='נקודות מחוברות בקו'){g.strokeStyle=col('--acc');g.lineWidth=2*k;g.beginPath();pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();}
   if(r.style==='נקודות עם קו מגמה'&&pts.length>1){const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;}
-    if(sxx>0){const b=sxy/sxx,a=my-b*mx,xa=Math.min(...xs),xb=Math.max(...xs);g.strokeStyle=col('--muted');g.lineWidth=1.5*k;g.setLineDash([6*k,4*k]);g.beginPath();g.moveTo(X(xa),Y(a+b*xa));g.lineTo(X(xb),Y(a+b*xb));g.stroke();g.setLineDash([]);}}
+    if(sxx>0){const b=sxy/sxx,a=my-b*mx,xa=Math.min(...xs),xb=Math.max(...xs);g.strokeStyle=col('--muted');g.lineWidth=1.5*k;g.setLineDash([6*k,4*k]);g.beginPath();g.moveTo(X(xa),Y(a+b*xa));g.lineTo(X(xb),Y(a+b*xb));g.stroke();g.setLineDash([]);
+      let ssr=0,sst=0;for(let i=0;i<n;i++){ssr+=(ys[i]-(a+b*xs[i]))**2;sst+=(ys[i]-my)**2;}const r2=sst>0?1-ssr/sst:1;
+      const fmt=v=>{const t=Math.abs(v)<1e-9?'0':(+v.toPrecision(3)).toString();return t;};
+      const eq=`y = ${fmt(b)}x ${a<0?'−':'+'} ${Math.abs(a).toFixed(2)}`,r2t=`R² = ${r2.toFixed(3)}`;
+      g.font=`500 ${13*k}px "IBM Plex Mono",monospace`;g.textAlign='right';g.direction='ltr';
+      const tx=W-P.r-8*k,ty=b<0?P.t+18*k:H-P.b-30*k,bw=Math.max(g.measureText(eq).width,g.measureText(r2t).width)+12*k;
+      g.fillStyle=col('--card');g.globalAlpha=.85;g.fillRect(tx-bw+6*k,ty-15*k,bw,38*k);g.globalAlpha=1;
+      g.fillStyle=col('--ink');g.fillText(eq,tx,ty);g.fillText(r2t,tx,ty+17*k);}}
   g.fillStyle=col('--acc');for(const [x,y] of pp){g.beginPath();g.arc(x,y,4.5*k,0,7);g.fill();}
 }
 function graphCanvas(W,H){const c=document.createElement('canvas');drawGraph(c,{W,H});return c;}
@@ -688,7 +703,15 @@ function renderAna(){
    <div id="aLostFb">${a.lostOk?'<div class="fb st-ok">✓ נכון.</div>':''}</div>
    <label class="f" for="aTrend">תארו את מגמת השינוי בגרף. האם השינוי חיובי או שלילי? האם המסה ירדה בקצב קבוע בקירוב?</label>
    <p class="small muted">כתבו במבנה „ככל ש… כך…”, והתבססו על הנתונים.</p>
-   <textarea id="aTrend">${esc(a.trend)}</textarea></div>
+   <textarea id="aTrend">${esc(a.trend)}</textarea>
+   <label class="f" for="aRate">בממוצע, כמה גרם אתאנול התאדו בכל דקה?</label>
+   <div class="row"><input class="num" id="aRate" type="text" inputmode="decimal" value="${esc(a.rate)}"><span class="ltr">g/min</span><button class="btn sec sm" id="aRateChk">בדיקה</button></div>
+   <div id="aRateFb">${a.rateOk?'<div class="fb st-ok">✓ נכון.</div>':''}</div>
+   <label class="f" for="aPred">על פי התוצאות, כמה זמן מתחילת המדידה יעבור עד שכל האתאנול בצלחת יתאדה?</label>
+   <div class="row"><input class="num" id="aPred" type="text" inputmode="decimal" value="${esc(a.pred)}"><span class="ltr">min</span><button class="btn sec sm" id="aPredChk">בדיקה</button></div>
+   <div id="aPredFb">${a.predOk?'<div class="fb st-ok">✓ החישוב מתאים לתוצאות שלכם.</div>':''}</div>
+   <label class="f" for="aPredWhy">הסבירו כיצד חישבתם. איזו הנחה הנחתם על קצב השינוי בהמשך?</label>
+   <textarea id="aPredWhy">${esc(a.predWhy)}</textarea></div>
   <div class="card"><h2>הסבר התוצאות</h2>
    <p>הסבירו את התוצאות על סמך ידע מדעי. התייחסו למה שקרה למולקולות האתאנול, ושלבו את ניסוח התהליך: ${L(eqHTML())}</p>
    <p class="small muted">היעזרו במבט מקרוב על פני הנוזל בלשונית הניסוי.</p>
@@ -699,7 +722,17 @@ function renderAna(){
   $('aLostChk').onclick=()=>{const v=parseNum($('aLost').value);a.lost=$('aLost').value;const exp=m0-m5;let fb;
     if(isNaN(v))fb='הקלידו מספר.';else if(Math.abs(v-exp)<.006){a.lostOk=true;}else if(Math.abs(v+exp)<.006)fb='המסה שעזבה היא המסה בהתחלה פחות המסה בסוף, ולכן היא מספר חיובי.';else fb='חשבו את ההפרש בין המסה ההתחלתית למסה במדידה האחרונה.';
     if(fb)a.lostOk=false;save();$('aLostFb').innerHTML=a.lostOk?'<div class="fb st-ok">✓ נכון.</div>':`<div class="fb st-warn">${fb}</div>`;renderTabs();};
-  [['aTrend','trend'],['aExpl','expl'],['aConc','concl']].forEach(([id,k])=>$(id).oninput=e=>{a[k]=e.target.value;save();renderTabs();});
+  const tEnd=+tMin(lastRead()),rExp=(m0-m5)/tEnd,pts=data(),nP=pts.length,mxx=pts.reduce((q,p)=>q+p[0],0)/nP,myy=pts.reduce((q,p)=>q+p[1],0)/nP;
+  let sxy=0,sxx=0;for(const [x,y] of pts){sxy+=(x-mxx)*(y-myy);sxx+=(x-mxx)**2;}const rSl=sxx>0?-sxy/sxx:rExp,aInt=myy+rSl*mxx,near=(v,e)=>Math.abs(v-e)<=Math.max(.006,.05*e);
+  $('aRateChk').onclick=()=>{const v=parseNum($('aRate').value);a.rate=$('aRate').value;let fb;
+    if(isNaN(v))fb='הקלידו מספר.';else if(near(v,rExp)||near(v,rSl))a.rateOk=true;else if(near(-v,rExp)||near(-v,rSl))fb='שאלנו כמה גרם בכל דקה. זה מספר חיובי.';
+    else if(near(v,m0-m5))fb='זו הירידה בכל זמן המדידה. כמה זה בכל דקה?';else fb='חלקו את הירידה במסה במשך הזמן, או היעזרו בשיפוע של קו המגמה.';
+    if(fb)a.rateOk=false;save();$('aRateFb').innerHTML=a.rateOk?'<div class="fb st-ok">✓ נכון.</div>':`<div class="fb st-warn">${fb}</div>`;renderTabs();};
+  $('aPred').oninput=e=>{a.pred=e.target.value;a.predOk=false;save();renderTabs();};
+  $('aPredChk').onclick=()=>{const v=parseNum($('aPred').value),cs=[m0/rExp,m0/rSl,aInt/rSl],lo=Math.min(...cs),hi=Math.max(...cs);let fb;
+    if(isNaN(v))fb='הקלידו מספר.';else if(v>=lo*.85&&v<=hi*1.15)a.predOk=true;else if(v<tEnd)fb='בזמן הזה עוד היה אתאנול בצלחת. בדקו שוב את החישוב.';else fb='היעזרו במסה ההתחלתית ובכמות שמתאדה בממוצע בכל דקה. אפשר גם להציב במשוואת קו המגמה: מה תהיה המסה כשכל האתאנול יתאדה?';
+    if(fb)a.predOk=false;save();$('aPredFb').innerHTML=a.predOk?'<div class="fb st-ok">✓ החישוב מתאים לתוצאות שלכם.</div>':`<div class="fb st-warn">${fb}</div>`;renderTabs();};
+  [['aTrend','trend'],['aExpl','expl'],['aConc','concl'],['aPredWhy','predWhy']].forEach(([id,k])=>$(id).oninput=e=>{a[k]=e.target.value;save();renderTabs();});
 }
 
 /* ---------- discussion ---------- */
@@ -727,7 +760,7 @@ function reportHTML(img){
   <h2>תוצאות</h2><p><b>${esc(r.ttitle)}</b></p>
   <table dir="rtl" align="center" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border:1px solid #888;margin:0 auto;font-family:Arial;font-size:11pt"><thead><tr><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right">${esc(hT())}</th><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right">${esc(hM())}</th></tr></thead><tbody>${data().map(([t,m])=>`<tr><td style="border:1px solid #888;padding:5px;text-align:center">${t}</td><td style="border:1px solid #888;padding:5px;text-align:center">${f2(m)}</td></tr>`).join('')}</tbody></table>
   <p style="text-align:center">${img?`<img src="${img}" width="600" alt="${esc(r.gtitle)}">`:''}</p>
-  <h2>ניתוח התוצאות</h2><p>${nl(a.trend)}</p>${a.lostOk?`<p>מסת האתאנול שעזבה את הצלחת עד המדידה האחרונה (${tMin(lastRead()).toFixed(1)} דקות): ${esc(f2(parseNum(a.lost)))} גרם.</p>`:''}
+  <h2>ניתוח התוצאות</h2><p>${nl(a.trend)}</p>${a.lostOk?`<p>מסת האתאנול שעזבה את הצלחת עד המדידה האחרונה (${tMin(lastRead()).toFixed(1)} דקות): ${esc(f2(parseNum(a.lost)))} גרם.</p>`:''}${a.rateOk?`<p>בממוצע, ${esc(a.rate)} גרם בכל דקה.</p>`:''}${filled(a.pred)?`<p>תחזית: ${esc(a.pred)} דקות. ${nl(a.predWhy)}</p>`:''}
   <h2>הסבר התוצאות</h2><p>${nl(a.expl)}</p>
   <h2>מסקנות</h2><p>${nl(a.concl)}</p>
   <h2>דיון מסכם</h2><p>${nl(d.acc)}</p><p>${nl(d.err)}</p><p>${nl(d.lim)}</p>`;
