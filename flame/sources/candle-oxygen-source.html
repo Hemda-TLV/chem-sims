@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>בתוך להבת הנר – ריכוז החמצן</title>
+<style>
+:root{color-scheme:dark;--bg:#101619;--panel:#182125;--ink:#f3f5f1;--dim:#b6c4c6;--line:#35474b;--aqua:#8ce5dc;--gold:#ffc376;--blue:#9bbaff;--focus:#f9dba3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#1e2a2b 0%,var(--bg) 53%);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:25px 26px 30px}
+header{margin-bottom:17px}
+h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,5.6vw,4.1rem);line-height:1.1;letter-spacing:-.055em;margin-bottom:8px}h2{font-size:1.22rem;line-height:1.35}
+header p,.muted,.caption{color:var(--dim)}
+.shell{display:grid;grid-template-columns:1.14fr 1fr;gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}
+.figure{overflow:hidden}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 12px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:#202e32;min-height:38px;padding:5px 10px}
+button:hover,select:hover{border-color:var(--aqua)}
+button[aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:#112323;font-weight:bold}
+button:disabled{opacity:.53;cursor:default}button:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+select{font-size:.93rem}
+figure{margin:0}.plot{background:#0b1116;display:block;width:100%;aspect-ratio:1.17;cursor:crosshair;touch-action:pan-y}
+.figure figcaption{min-height:62px;padding:10px 14px;font-size:.9rem;color:var(--dim);border-top:1px solid var(--line)}
+.inline-legend{display:inline-flex;align-items:center;gap:.36em;margin-inline-end:1.05em;white-space:nowrap}
+.dot{display:inline-block;width:.66em;height:.66em;border-radius:50%;background:var(--swatch,var(--aqua));flex:none}
+.inspector{padding:13px 16px}
+.inspector header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+.inspector header button{font-size:.9rem}
+[hidden]{display:none!important}
+.point{color:var(--dim);font-size:.88rem}
+.probe-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.probe-grid.paired{grid-template-columns:repeat(2,minmax(0,1fr))}
+.probe-summary{min-width:0;background:#131d20;border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.probe-summary p{font-size:.86rem;margin-top:5px;color:var(--dim)}
+.probe-summary .point{margin-top:3px}
+.probe-name{color:var(--aqua);font-weight:bold;font-size:.92rem}
+.probe-id{color:var(--probe-color);font-weight:bold;display:inline-block}
+.probe-id+.probe-name{margin-inline-start:6px}
+.probe-temperature{color:var(--gold);font-size:.9rem;font-weight:bold;white-space:nowrap}
+#height-control{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:.9rem;cursor:pointer}
+#height-control input{accent-color:var(--aqua);width:16px;height:16px;margin:0}
+#composition{width:100%;border-collapse:collapse;margin:9px 0 0;table-layout:fixed;text-align:start}
+#composition caption{text-align:start}
+#composition th,#composition td{border-bottom:1px solid #2b3b3f;padding:3px 4px;text-align:start;font-size:.88rem}
+#composition th:first-child{width:23%;font-weight:normal}
+#composition thead th{color:var(--dim)}
+.species-value{display:grid;grid-template-columns:minmax(0,1fr) 3.1rem;gap:6px;align-items:center}
+.fraction{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{display:block;background:#303e42;height:5px;border-radius:8px;overflow:hidden}.bar{display:block;height:100%;background:var(--probe-color,var(--aqua))}
+hr{border:0;border-top:1px solid var(--line);margin:11px 0}
+.spectrum{height:178px;display:block;width:100%;margin-top:4px}
+.caption{font-size:.83rem;line-height:1.4;color:var(--dim)}
+#spectral-key{margin-top:2px}
+.chemistry-list{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:7px}
+.chemistry-list li{font-size:.88rem;line-height:1.36;padding-inline-start:8px;border-inline-start:2px solid var(--line)}
+.chemistry-list strong{color:var(--ink)}
+.chemistry-list p{margin:2px 0 0;color:var(--dim)}
+.equation{display:block;color:var(--aqua);margin-top:3px;max-width:100%}
+.equation span{white-space:nowrap}
+#reactions h2{font-size:1rem;font-weight:bold}
+#balances[open]{background:#131e20;border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.balance-options{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.balance-options button{font-size:.87rem;min-height:32px;padding:3px 8px}
+#balance-list li{border:0;padding-inline-start:0}
+#balance-list .equation{font-size:1.03rem;font-weight:bold;margin-top:0}
+#balances .caption{margin-top:4px}
+#reactions{margin-bottom:10px}
+#reactions .chemistry-list{gap:6px}
+#reactions .equation{margin-top:1px;font-size:.96rem}
+#optical-events .probe-grid{margin-top:5px}
+#optical-events{margin-top:8px}
+details{margin-top:12px;color:var(--dim);font-size:.92rem}summary{cursor:pointer;color:var(--ink);width:fit-content}details p{margin-top:9px;max-width:90ch}a{color:var(--aqua);text-underline-offset:.15em}
+bdi{unicode-bidi:isolate}
+@media(min-width:821px) and (min-height:720px){.figure{position:sticky;top:14px}}
+@media(max-width:820px){main{padding:18px 12px}.shell{grid-template-columns:1fr;max-width:620px;margin:auto}main>header,details{max-width:620px;margin-inline:auto}.plot{aspect-ratio:1.14}}
+@media(max-width:370px){.controls{gap:4px;padding:7px 6px}.controls button{font-size:.87rem;padding:5px 8px}.inspector{padding:10px}}
+
+.experiment{padding:14px 16px;margin-bottom:14px}.experiment-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}.experiment label{font-weight:bold}.experiment output{font-size:1.65rem;color:var(--aqua);font-variant-numeric:tabular-nums}.experiment input[type=range]{width:100%;accent-color:var(--aqua);direction:ltr;cursor:pointer}.mixbar{display:flex;height:9px;border-radius:8px;overflow:hidden;background:#546570;direction:ltr}.mixbar span{background:var(--aqua)}.mixlabels{display:flex;justify-content:space-between;direction:ltr;font-size:.86rem;color:var(--dim)}.experiment .caption{margin-top:7px}.quick{display:flex;gap:6px;flex-wrap:wrap}.quick button{font-size:.85rem;min-height:32px}.status{margin-top:9px;color:var(--gold);font-size:.92rem}.metrics{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;color:var(--dim);font-size:.9rem}.metrics bdi{color:var(--ink);font-weight:bold}.experiment .mixwrap{min-width:0}.probe-summary .condition{color:var(--aqua);font-size:.85rem}.experiment-grid .quick{justify-content:flex-end}@media(max-width:550px){.experiment-grid{grid-template-columns:1fr}.experiment-grid .quick{justify-content:flex-start}}
+
+/* Compact investigation layout: controls and map remain together. */
+main{padding-top:12px}main>header{margin-bottom:10px}main>header h1{font-size:clamp(1.75rem,3.5vw,2.55rem);margin-bottom:3px;letter-spacing:-.03em}main>header p{font-size:.92rem;line-height:1.35}.compact-context{margin-top:3px;color:var(--dim)}
+.side-column{display:grid;gap:10px;min-width:0}.measurement-panel{margin:0;padding:9px 12px}.measurement-panel .metrics{gap:4px 12px;margin-top:4px;font-size:.86rem}.measurement-panel .status,.measurement-panel .range-status{margin-top:6px;font-size:.85rem;line-height:1.35}.measurement-panel .model-label{padding:3px 0}.measurement-panel .wick-demo{margin-top:7px}.measurement-panel .compact-notes{margin-top:7px;font-size:.84rem}.compact-notes p{margin-top:6px}.compact-safety{font-size:.78rem;color:var(--gold);margin-top:5px}
+.variable-controls{padding:8px 12px 5px;border-bottom:1px solid var(--line)}.variable-controls .experiment-grid{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center}.variable-controls label{font-size:.89rem;font-weight:bold}.variable-controls output{font-size:1.35rem;color:var(--aqua);font-variant-numeric:tabular-nums}.variable-controls input[type=range]{width:100%;accent-color:var(--aqua);direction:ltr;cursor:pointer;margin:0;height:20px}.variable-controls .quick{gap:4px;justify-content:flex-start}.variable-controls .quick button{font-size:.77rem;min-height:27px;padding:2px 6px}.variable-controls .experiment-grid>.quick:nth-child(2){grid-column:1/-1;grid-row:3}.variable-controls .mixwrap{min-width:0;grid-column:1/-1;grid-row:2}.variable-controls .experiment-grid>.quick:nth-child(4){grid-column:2;grid-row:1;justify-content:flex-end}.variable-controls .mixlabels{font-size:.75rem}.compact-model{font-size:.75rem;color:var(--gold);margin-top:3px} .variable-controls .quick button{direction:rtl}.figure .controls{padding:6px 9px;gap:4px}.figure .controls button,.figure .controls select{min-height:30px;font-size:.85rem;padding:3px 7px}.figure figcaption{min-height:0;padding:6px 10px;font-size:.8rem}.figure figcaption .model-label{display:none}.figure .scale-option{padding-block:2px;font-size:.8rem}
+@media(min-width:821px){.figure{position:sticky;top:6px}.plot{height:clamp(210px,calc(100dvh - 390px),460px);aspect-ratio:auto}.shell{gap:10px}}
+@media(max-width:820px){.figure{position:static}.plot{height:clamp(230px,50dvh,410px);aspect-ratio:auto}.variable-controls .experiment-grid{grid-template-columns:minmax(0,1fr) auto}.variable-controls .experiment-grid>.quick:nth-child(4){grid-column:2;grid-row:1}}
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">RTYED43HRRCR-535375568-6649081</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">3729da2d-1fdf-44cf-acf7-fe4cc328bf38</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://hemda.sharepoint.com/sites/MyDoc/_layouts/15/DocIdRedir.aspx?ID=RTYED43HRRCR-535375568-6649081, RTYED43HRRCR-535375568-6649081</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+<main>
+<header>
+<h1>בתוך להבת הנר</h1>
+<p>ניסוי וירטואלי: כיצד משפיע ריכוז החמצן בסביבה על להבת נר פרפין?</p>
+<p class="compact-context">לחץ אטמוספרי קבוע · יתרת הגז חנקן · ניסוי וירטואלי בלבד</p></header>
+
+<div class="shell">
+<figure class="card figure"><div class="variable-controls"><div class="experiment-grid">
+<label for="oxygen-control">ריכוז החמצן בסביבה: <output dir="ltr" for="oxygen-control" id="oxygen-value">21%</output></label>
+<div class="quick"><button id="reset-oxygen" type="button">חזרה לאוויר רגיל (21%)</button></div>
+<div class="mixwrap"><input aria-label="אחוז חמצן בסביבה" id="oxygen-control" max="100" min="10" step="1" type="range" value="21"/><div aria-hidden="true" class="mixbar"><span id="oxygen-fill" style="width:21%"></span></div><div class="mixlabels"><bdi id="mix-o">O₂ 21%</bdi><bdi id="mix-n">N₂ 79%</bdi></div></div>
+<div class="quick"><button hidden="" id="ignite" type="button">הצתה וירטואלית מחדש</button></div>
+</div><p class="compact-model">הדמיית מודל לימודי · לא מדידות ישירות</p></div>
+<div aria-label="תצוגת הלהבה" class="controls" role="group">
+<button aria-pressed="true" data-mode="light" type="button">מראה</button>
+<button aria-pressed="false" data-mode="heat" type="button">טמפרטורה</button>
+<button aria-pressed="false" data-mode="flow" type="button">זרימה ודיפוזיה</button>
+<button aria-pressed="false" data-mode="species" type="button">צורונים</button>
+<select aria-label="צורון להצגה במפה" hidden="" id="species">
+<option value="fuel">אדי דלק</option><option value="oxygen">O₂</option>
+<option value="soot">פיח</option><option value="co">CO</option>
+<option value="co2">CO₂</option><option value="water">H₂O</option>
+<option value="ch">CH*</option><option value="c2">C₂*</option><option value="oh">OH*</option>
+</select>
+</div>
+<canvas aria-label="מפת הלהבה. לחצו על נקודה או השתמשו במקשי החצים להזזת הסמן" class="plot" id="flame" tabindex="0"></canvas>
+<figcaption id="legend"></figcaption>
+</figure>
+
+<div class="side-column"><section aria-label="תנאי הניסוי" class="card experiment measurement-panel">
+
+<div class="metrics"><span>לחץ: <bdi>101.3 kPa</bdi></span><span>טמפרטורת סביבה: <bdi>22 °C</bdi></span><span>גובה מעטפת התגובה (מודל): <bdi id="height-value">—</bdi></span><span>קצב צריכת שעווה יחסי (מודל): <bdi id="rate-value">1.00×</bdi></span></div>
+<p aria-live="polite" class="status" id="condition-status"></p>
+
+<details class="compact-notes"><summary>תנאי הניסוי והנחיות</summary><p class="caption">שנו את הרכב הסביבה, בחרו נקודה ושמרו אותה להשוואה. נקודה A שומרת את המדידה ואת ריכוז החמצן שבו נמדדה. סמן A מקווקו מציין מדידה בתנאים קודמים. קצב הצריכה מוצג ביחס לאוויר רגיל (1.00). ערכי המודל אינם תוצאות ניסוי. אטמוספרה מועשרת בחמצן מסוכנת – הניסוי מיועד לסימולציה בלבד.</p></details><p class="compact-safety">הניסוי וירטואלי בלבד; אין לבצע בעירה בתנאים אלו ללא תשתית מתאימה.</p></section><section aria-label="נתוני הנקודה הנבחרת" class="card inspector">
+<header>
+<h2>בדיקת נקודה בחתך</h2>
+<button disabled="" id="compare" type="button">שמירת מדידה A</button>
+</header>
+<p class="point" id="probe-empty">לחצו על נקודה בחתך להצגת התהליכים והמשוואות האופייניים לה.</p>
+<div hidden="" id="probe-results">
+<label hidden="" id="height-control"><input id="height-lock" type="checkbox"/> קיבוע שתי הנקודות לאותו גובה</label>
+<div class="probe-grid" id="probe-summaries"></div>
+<section id="reactions">
+<hr/>
+<h2>משוואות אופייניות לאזור שנבחר</h2>
+<div class="probe-grid" id="reaction-columns"></div>
+</section>
+<table id="composition"></table>
+<p class="caption" hidden="" id="wick-note">הסרגלים מתארים את הגזים בחתך. הפתיל ספוג בשעווה נוזלית.</p>
+</div>
+<hr/>
+<h2>ספקטרום פליטה מקומי</h2>
+<label class="caption"><input id="bands-only" type="checkbox"/> הצגת הפסים המולקולריים בלבד (ללא קרינת הפיח)</label>
+<canvas aria-label="גרף עוצמת פליטה יחסית כתלות באורך גל" class="spectrum" id="spectrum" role="img"></canvas>
+<p class="caption" id="spectral-key"></p>
+<p class="caption" id="spectral-note">העקומות הן תחזית איכותנית של המודל.</p>
+<div hidden="" id="optical-events"><div class="probe-grid" id="optical-columns"></div></div>
+</section></div></div>
+<details>
+<summary>חקירה עצמאית</summary>
+<p>בחרו תכונה של הלהבה שאותה תרצו לחקור. נסחו השערה, בחרו ריכוזי חמצן ומיקומי מדידה, ותעדו את ממצאיכם. האם תוצאת המדידה תלויה גם במיקום שבחרתם? כיצד תבחינו בין שינוי בהרכב הגזים לבין שינוי בעוצמת הפליטה?</p>
+</details>
+<details id="balances">
+<summary>מאזני בעירה להשוואה</summary>
+<div aria-label="בחירת מאזן בעירה" class="balance-options" role="group">
+<button aria-pressed="true" data-balance="0" type="button">בעירה מלאה</button>
+<button aria-pressed="false" data-balance="1" type="button">יצירת CO</button>
+<button aria-pressed="false" data-balance="2" type="button">יצירת פיח</button>
+</div>
+<ul aria-live="polite" class="chemistry-list" id="balance-list"></ul>
+<p class="caption">מאזן כולל למצב אידיאלי. בלהבה עצמה עשויים להימצא יחד CO₂, CO ופיח.</p>
+</details>
+<details>
+<summary>הנחות המודל ומקורות</summary>
+<p><strong>הרחבת המודל לריכוזי חמצן משתנים:</strong> הלחץ וטמפרטורת הסביבה קבועים. יתרת האטמוספרה היא חנקן. יחס הערבוב הסטוכיומטרי והרכב הגזים מחושבים מחדש לכל ריכוז חמצן. ב־16% חמצן ומטה הלהבה נכבית במודל; זהו ערך ייחוס משוער, לא קבוע אוניברסלי. בקרבת הכיבוי מוקטנים אספקת הדלק וקצב הבעירה, אך שיא הטמפרטורה אינו מוכפל בקצב הבעירה. במודל נבחר ערך מעטפת ייחוס של כ־1,350 °C סמוך לסף, ולאחר הכיבוי מוצג מצב שהתקרר. הערך הוא הנחת מודל ולא טמפרטורת כיבוי אוניברסלית. קצב צריכת השעווה היחסי במודל עולה עם ריכוז החמצן (יחס ל־21%). העקומה היא הנחת מודל איכותנית, לא מדידה בנר יחיד: במחקר משנת 2020 נמדדה מגמת עלייה בקצב הצריכה בקבוצה של שלושה נרות. אספקת הדלק וצורת הלהבה משנות את קנה המידה בהתאם לקירוב זה, ללא חישוב מפורש של משוב החום לפתיל. העלייה בטמפרטורה, שינוי הפיח וצורת מעטפת התגובה הם קירובים איכותניים, ללא כיול ניסויי מלא. בתחום העשרת חמצן קיצונית האי־ודאות גדולה במיוחד; הלהבה המוצגת היא חתך אידיאלי יציב ולא תחזית של תנודות או של התנהגות הנר כולו. במחקר דווח כי נר יחיד החל להתנודד באטמוספרה שבה מעל כ־70% חמצן (כ־11.5 הרץ בתנאי המחקר); התופעה אינה ממודלת כאן. בניסוי בכלי סגור נותרו בדרך כלל 14–16% חמצן בזמן הכיבוי; שם משתנים גם ריכוזי תוצרי הבעירה. כאן הרכב תערובת החמצן והחנקן נשמר קבוע בכל מצב. חמצן נוזלי אינו חלק מן המודל.</p>
+<p><a href="https://www.nature.com/articles/s41598-020-78229-x" rel="noopener" target="_blank">Flickering candle flames and their collective behavior (2020)</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0010218023004042" rel="noopener" target="_blank">מחקר על גבול כיבוי של להבת פתיל (2023)</a> · <a href="https://doi.org/10.1021/ed080p302" rel="noopener" target="_blank">מדידת חמצן שנותר לאחר כיבוי נר בכלי סגור (2003)</a></p>
+<p><strong>פיח ופליטה:</strong> עבור העשרה מתונה נבחר מקדם פיח שעולה תחילה, ומעל כ־31% חמצן יורד, כדי לייצג תחרות בין יצירת פיח וחמצונו. זוהי השערת מודל על סמך להבות דיפוזיה של פחמימנים אחרים, לא עקומה שנמדדה בנר. הגובה, המיקום והטמפרטורה משפיעים גם הם על כמות הפיח המקומית. קרינה תרמית מחושבת בנפרד מכמות הפיח; לפיכך להבה בהירה יותר אינה בהכרח עשירה יותר בפיח. במודל עוצמת OH* גדלה עם העשרת חמצן; ל־CH* נבחרה עלייה מתונה ול־C₂* נבחרה תגובה חלשה יותר ולא מונוטונית. המקדמים הם איכותניים ולא כיול ריכוזי רדיקלים. מפות הכוכבית הן מדדי פליטה יחסיים בסולם קבוע, לא אחוזים מוליים. ניתן להציג את הפסים בנפרד כדי להשוות אותם גם בנוכחות קרינת פיח חזקה.</p>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S0010218019304377" rel="noopener" target="_blank">העשרת חמצן ופיח בלהבות אתילן</a> · <a href="https://www.sciencedirect.com/science/article/pii/S2214157X24000613" rel="noopener" target="_blank">פיח בלהבות פרופאן</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0010218007000600" rel="noopener" target="_blank">פליטת OH* ו־CH* בהעשרת חמצן</a> · <a href="https://github.com/firemodels/fds/blob/master/Manuals/FDS_Technical_Reference_Guide/Combustion_Chapter.tex" rel="noopener" target="_blank">מודל כיבוי FDS</a></p>
+<p>המודל מניח סימטריה סביב הפתיל.  פרפין הוא תערובת פחמימנים, והמודל משתמש ב־<bdi>C₂₅H₅₂</bdi> כחומר מייצג. במפות מוצג חתך לאורך ציר הלהבה. המראה מחושב מסכימת הפליטה לאורך קו הראייה, ואילו הגרף מתאר את הפליטה הצפויה בנקודה בחתך. מדידה בספקטרומטר תאסוף אור לאורך קו הראייה.</p>
+<p>הטמפרטורות במפה הן אומדנים. ערך הייחוס לשיא במודל הוא כ־<bdi>1,700 °C</bdi>, על סמך אומדן של <bdi>1,980 K</bdi> בשולי להבת נר במחקר שהתבסס על מדידת ספקטרום הפליטה. טבלת הספרות של NIST מציינת גם ערך של כ־<bdi>1,400 °C</bdi>. הטמפרטורה תלויה בנר ובשיטת המדידה. <a href="https://doi.org/10.1016/j.ijleo.2019.02.077" rel="noopener" target="_blank">המחקר הספקטרלי</a> · <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=101159" rel="noopener" target="_blank">טבלה 1 בדוח NIST</a></p>
+<p>שדות הזרימה והצורונים משוערים. אחוזי הגזים מחושבים ממאזן אטומים של דלק ואוויר יבש, עם קירוב לכמות הפחמן שמגיעה ל־CO ולפיח. בבעירה מלאה עם כמות האוויר הדרושה בדיוק, תערובת הגזים מכילה כ־13% <bdi>CO₂</bdi>, כ־13% אדי מים, והשאר חנקן (באוויר רגיל בלבד). האחוזים המקומיים הם אומדני מודל. החישוב משתמש בקירוב של ערבוב ותגובה בין דלק לאוויר, ללא פתרון של משוואות הזרימה וקינטיקת הבעירה. מעטפת הבעירה מציינת את המקום שבו היחס בין כמויות הדלק והחמצן מתאים לבעירה מלאה. השיא המקומי של פליטת האור תלוי גם בכמות הפיח.</p>
+<p>המשוואות בנקודות הדגימה הן דוגמאות לתהליכים אופייניים או מאזנים כוללים. מודל הערבוב משמש לבחירת האזור שבו הן מוצגות. הרכב הגזים בטבלה מתייחס לצורונים שהמודל אומד במפורש.</p>
+<p>הספקטרום כולל פליטה תרמית רציפה של פיח חם ופסים מולקולריים נבחרים. הכוכבית מציינת צורון מעורר. תחום ה־UV המוצג כולל את הפס של <bdi>OH*</bdi> סביב 309 ננומטר. לאזור הכחול תורם <bdi>CH*</bdi> סביב 431 ננומטר, ול־<bdi>C₂*</bdi> פסים סביב 474 ו־516 ננומטר.</p>
+<p><a href="https://books.rsc.org/books/monograph/2382/chapter/8716357/Introduction-to-Chemistry-Flames-and-Radiation" rel="noopener" target="_blank">אזורי להבת נר ותהליכים כימיים</a> · <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=101148" rel="noopener" target="_blank">חמצון פיח ו־CO</a> · <a href="https://edu.rsc.org/download?ac=509163" rel="noopener" target="_blank">דוגמאות לפיצוח אלקאנים</a> · <a href="https://cefrc.princeton.edu/sites/g/files/toruqf1071/files/Files/2015%20Lecture%20Notes/Wang/Lecture-3-Basic-Chemical-Kinetics.pdf" rel="noopener" target="_blank">תהליכים בדרך להיווצרות פיח</a> · <a href="https://www.sciencedirect.com/science/article/abs/pii/S1540748916300967" rel="noopener" target="_blank">מסלולי היווצרות CO דרך HCO</a> · <a href="https://doi.org/10.1016/j.expthermflusci.2016.10.033" rel="noopener" target="_blank">מדידות פיח</a> · <a href="https://www.cce.tsinghua.edu.cn/2022_Fundamental_of_Flames.pdf" rel="noopener" target="_blank">פסי פליטה בלהבות פחמימנים</a></p>
+</details>
+</main>
+<script>
+"use strict";
+
+const flame = document.getElementById("flame");
+const spectrum = document.getElementById("spectrum");
+const heightLock = document.getElementById("height-lock");
+const selector = document.getElementById("species");
+const compare = document.getElementById("compare");
+const oxygenControl=document.getElementById("oxygen-control");
+const speciesNames = {fuel:"אדי דלק", oxygen:"O₂", nitrogen:"N₂", soot:"פיח", co:"CO", co2:"CO₂", water:"H₂O", ch:"CH*", c2:"C₂*", oh:"OH*"};
+const gasMapCeilings = {fuel:.70, oxygen:1, co:.5, co2:.5, water:.52};
+const relativeMapCeilings = {soot:1.5, oh:4, ch:1.6, c2:1.2};
+const bounds = {x: 20, bottom: -2.5, top: 41};
+const waxMolarMass = 352;
+let oxygenFraction=.21, airMolarMass, stoich, peak, fuelScale, activeScale, flameHeight, burnRate;
+const ambient = 22, heatMapMax=2800;
+let lit=true;
+function setConditions(fraction,on=true){
+  oxygenFraction=fraction; lit=on;
+  airMolarMass=fraction*32+(1-fraction)*28;
+  stoich=waxMolarMass/(waxMolarMass+38*airMolarMass/fraction);
+  activeScale=on && fraction>.16 ? Math.min(1,Math.sqrt((fraction-.16)/.05)) : 0;
+  burnRate=activeScale ? activeScale*Math.pow(fraction/.21,.80) : 0;
+  fuelScale=activeScale ? (.45+.55*activeScale)*Math.pow(Math.max(1,burnRate),.23) : 0;
+  // Separate the hot reaction sheet from the overall burning-rate scale.
+  peak=!activeScale ? ambient : fraction<.21 ? 1350+(1690-1350)*(fraction-.16)/.05 : 1690+1000*(1-Math.exp(-3*(fraction-.21)));
+  flameHeight=activeScale ? 17.4*fuelScale*Math.pow(Math.max(0,Math.log(.97/stoich)),1/1.63) : 0;
+}
+setConditions(.21);
+const colors = {cyan:"#8ce5dc", blue:"#9bbaff", gold:"#ffc376", pink:"#eea5ce", gray:"#b6c4c6", white:"#f3f5f1"};
+const clamp = (v, low = 0, high = 1) => Math.min(high, Math.max(low, v));
+const bell = v => Math.exp(-v*v/2);
+const mix = (a,b,t) => a + (b-a)*t;
+
+let mode = "light";
+let point = null;
+let reference = null;
+let geometry;
+const gasOrder = ["co2","water","co","oxygen","fuel","nitrogen"];
+const rasters = new Map();
+
+function centerFuel(z) {
+  return activeScale ? .97 * Math.exp(-Math.pow(Math.max(0,z) / (17.4*fuelScale), 1.63)) : 0;
+}
+
+function spread(z) {
+  z = Math.max(0,z);
+  return (.86 + 3.15*(1-Math.exp(-z/5.4))*Math.exp(-z/60))*(.7+.3*fuelScale);
+}
+
+
+function reactionRadius(z) {
+  return spread(z) * Math.sqrt(2*Math.max(0,Math.log(centerFuel(z)/stoich)));
+}
+
+function sample(x,z) {
+  if(!activeScale) return {heat:ambient,reaction:0,mixture:0,separation:-30,start:0,soot:0,ch:0,c2:0,oh:0};
+  const mixture = centerFuel(z)*bell(x/spread(z))*Math.exp(Math.min(0,z)*1.4);
+  const ratio = mixture/stoich;
+  const separation = Math.log(Math.max(ratio,1e-7));
+  const start = z >= 0 ? activeScale : activeScale*Math.exp(z*2);
+  const lean = z >= 0 ? clamp(ratio)**.72 : clamp(ratio)**.72*start;
+  const rich = (1-mixture)/(1-stoich);
+  const thermal = Math.min(lean,rich**1.63);
+  const hot = thermal*(.72+.28*(1-Math.exp(-Math.max(0,z)/8.5)));
+  const preheat = 390*mixture*Math.exp(-Math.max(0,z)/12)*start;
+  const heat = ambient + (peak-ambient)*hot + preheat*(1-hot);
+  const reaction = bell(separation/.31)*start;
+  // Qualitative competition between soot formation and oxidation; no candle calibration.
+  const enrichment=Math.max(0,oxygenFraction-.21);
+  const sootFactor=(1+.45*(1-Math.exp(-enrichment/.05)))*Math.exp(-2.5*Math.max(0,enrichment-.10));
+  const soot = bell((separation-1.05)/.66)*clamp((z-3)/10)*clamp((flameHeight-z)/6)*activeScale*sootFactor;
+  // Optical proxies, not radical mole fractions. Different qualitative responses.
+  const ohFactor=1+3*enrichment/.79;
+  const chFactor=1+.6*(1-Math.exp(-enrichment/.22));
+  const c2Factor=(1+.2*(1-Math.exp(-enrichment/.07)))*Math.exp(-.8*Math.max(0,enrichment-.12));
+  const ch = reaction*(.17+.83*bell((z-2.6)/6))*chFactor;
+  const c2 = bell((separation-.29)/.42)*(.10+.85*bell((z-4.5)/6.5))*start*c2Factor;
+  const oh = bell((separation+.11)/.35)*(.46+.54*clamp(z/20))*start*ohFactor;
+  return {heat, reaction, mixture, separation, start, soot, ch, c2, oh};
+}
+
+function gasFractions(d) {
+  // Mole amounts per gram of the initial dry air and C₂₅H₅₂ mixture.
+  const fuelIn = d.mixture/waxMolarMass;
+  const airIn = (1-d.mixture)/airMolarMass;
+  const oxygenIn = oxygenFraction*airIn;
+  const nitrogen = (1-oxygenFraction)*airIn;
+
+  // More carbon stays in CO in fuel-rich regions. The coefficients are qualitative.
+  const carbonToCO = .015*Math.exp(2*Math.min(d.separation,0))
+    + .63*(1-Math.exp(-.85*Math.max(d.separation,0)));
+  const carbonToSoot = .06*d.soot*clamp(d.separation);
+  const carbonToCO2 = 1-carbonToCO-carbonToSoot;
+  const oxygenDemand = 13+25*(carbonToCO2+.5*carbonToCO);
+  const fuelReacted = d.start*Math.min(fuelIn,oxygenIn/oxygenDemand);
+  const fuel = Math.max(0,fuelIn-fuelReacted);
+  const oxygen = Math.max(0,oxygenIn-oxygenDemand*fuelReacted);
+  const co2 = 25*fuelReacted*carbonToCO2;
+  const co = 25*fuelReacted*carbonToCO;
+  const water = 26*fuelReacted;
+  const total = fuel+oxygen+nitrogen+co2+co+water;
+  return {fuel:fuel/total, oxygen:oxygen/total, nitrogen:nitrogen/total, co:co/total, co2:co2/total, water:water/total};
+}
+
+function streamFunction(x,z) {
+  const rise = 1/(1+Math.exp(-(z-8)/5));
+  const width = 2.7 + .122*(z-bounds.bottom);
+  return (.12+.88*rise)*width*width*(1-bell(x/width));
+}
+
+function convection(x,z) {
+  const rise = 1/(1+Math.exp(-(z-8)/5));
+  const width = 2.7 + .122*(z-bounds.bottom);
+  const up = (.12+.88*rise)*bell(x/width);
+  const across = Math.abs(x) < .01 ? 0 : -(streamFunction(x,z+.04)-streamFunction(x,z-.04))/(.08*x);
+  return [across*activeScale, up*activeScale];
+}
+
+function thermalEmission(wavelength, heat) {
+  const temperature = heat + 273.15;
+  const referenceTemperature = 1800;
+  return (700/wavelength)**6 * Math.expm1(14387769/(700*referenceTemperature)) /
+    Math.expm1(14387769/(wavelength*temperature));
+}
+
+function emission(d,wavelength) {
+  const continuum = .76*d.soot*thermalEmission(wavelength,d.heat);
+  const bands = d.oh*.64*bell((wavelength-309)/4)
+    + d.ch*(.14*bell((wavelength-390)/3)+.62*bell((wavelength-431)/4))
+    + d.c2*(.12*bell((wavelength-474)/5)+.15*bell((wavelength-516)/6));
+  return {continuum,bands,total:continuum+bands};
+}
+
+function zoneText(d,gases,z) {
+  if(!activeScale) return ["גזי הסביבה","אין להבה פעילה במודל. מוצג מצב לאחר התקררות והתחדשות האטמוספרה."];
+  if (z < 0) return gases.fuel > .04 ? ["סביב קצה הפתיל","אדי דלק עולים מהפתיל אל ליבת הלהבה."] : ["גזי הסביבה סביב הפתיל","אוויר מהסביבה נמשך לעבר הלהבה ועולה לצדה."];
+  if (d.reaction > .50) {
+    const productsText = "אדי דלק מגיעים מצד אחד וחמצן מצד שני. תוצרי הבעירה העיקריים הם CO₂ ואדי מים.";
+    const baseLight = z<12 ? " בשולי הבסיס ניכרת גם פליטה כחולה מצורונים מעוררים." : "";
+    return ["מעטפת התגובה",productsText+baseLight];
+  }
+  if (d.soot > .28) return ["אזור עשיר בפיח","בסביבה עשירה בדלק נוצרים חלקיקי פיח ולהיטותם גורמת לזוהר הצהוב. כשהם מגיעים לשוליים החמים סמוך למעטפת, הם יכולים להתחמצן."];
+  if (gases.fuel > .035) return ["ליבה עשירה בדלק","אדי שעווה מתחממים ומתפרקים לצורונים קטנים יותר בסביבה דלה בחמצן."];
+  if (gases.co2 > .014 && z > 22) return ["גזים עולים סביב קצה הלהבה","תוצרי הבעירה, בעיקר CO₂ ואדי מים, עולים ומתדללים כשהם מתערבבים באוויר."];
+  if (gases.co > .009) return ["אזור המעבר","תוצרי ביניים כמו CO נוצרים במהלך הבעירה ויכולים להמשיך להתחמצן ליד מעטפת התגובה."];
+  return ["גזי הסביבה סביב הלהבה","הזרימה מביאה אוויר לכיוון הלהבה. סמוך למעטפת, חמצן מתפזר לעבר האזור שבו הוא נצרך."];
+}
+
+const combustionBalances = [
+  "C₂₅H₅₂(g) + 38 O₂(g) → 25 CO₂(g) + 26 H₂O(g)",
+  "2 C₂₅H₅₂(g) + 51 O₂(g) → 50 CO(g) + 52 H₂O(g)",
+  "C₂₅H₅₂(g) + 13 O₂(g) → 25 C(s) + 26 H₂O(g)"
+];
+
+const vaporizationEquation = "C₂₅H₅₂(l) → C₂₅H₅₂(g)";
+const reactionExamples = {
+  vaporization: {title:"אידוי שעווה בפתיל החם", equation:vaporizationEquation, description:"מעבר מצב צבירה של המרכיב המייצג את השעווה במודל."},
+  pyrolysis: {title:"פירוליזה · דוגמה למאזן של פיצוח", equation:"C₂₅H₅₂(g) → C₂₃H₄₈(g) + C₂H₄(g)"},
+  sootGrowth: {title:"תלישת מימן מבנזן · שלב בדרך ליצירת פיח", equation:"C₆H₆(g) + H·(g) → C₆H₅·(g) + H₂(g)"},
+  gasOxidation: {title:"יצירת CO משברי דלק · שלב מייצג", equation:"HCO·(g) + H·(g) → CO(g) + H₂(g)"},
+  complete: {title:"בעירה מלאה · מאזן כולל", equation:combustionBalances[0], description:"CO₂ ואדי מים הם תוצרי הבעירה העיקריים סמוך למעטפת."},
+  light: {title:"פליטה כחולה · מעבר מייצג", equation:"CH*(g) → CH·(g) + hν", description:"CH מעורר פולט אור. אחד מפסי הפליטה שלו נמצא סביב 431 ננומטר."},
+  sootOxidation: {title:"חמצון פיח · שלב מייצג", equation:"C(s) + OH·(g) → CO(g) + H·(g)", description:"רדיקל OH· מגיב בפני השטח של חלקיק הפיח."},
+  coOxidation: {title:"חמצון CO · שלב מייצג", equation:"CO(g) + OH·(g) → CO₂(g) + H·(g)", description:"CO שמקורו בשברי דלק או בחמצון פיח יכול להתחמצן ל־CO₂."},
+  dilution: {title:"ערבוב עם אוויר", description:"תוצרי הבעירה מתדללים מעל הלהבה כשהגזים מתערבבים באוויר שסביבם."},
+  fuelHeating: {title:"מקור אדי הדלק · אידוי בפתיל", equation:vaporizationEquation},
+  air: {title:"כניסת אוויר", description:"האוויר זורם לעבר הלהבה. סמוך למעטפת, חמצן מתפזר לעבר אזור התגובה."}
+};
+
+function reactionsAt(d,gases,z) {
+  if(!activeScale) return {main:[],optical:[]};
+  const main = [];
+  const nearSheet = z>=0 && d.reaction>.36;
+  const lowOxygen = d.separation>.28;
+  if (z>=0 && lowOxygen && d.heat>460 && gases.fuel>.008) main.push("pyrolysis");
+  if (d.soot>.22 && d.separation>.40 && z<flameHeight-3) main.push("sootGrowth");
+  if (z>=0 && lowOxygen && d.heat>720 && gases.co>.008) main.push("gasOxidation");
+  if (nearSheet) {
+    main.push("complete");
+    if (z>8 && (d.soot>.05 || z>flameHeight*.73)) main.push("sootOxidation");
+    main.push("coOxidation");
+  }
+  if (!main.length) {
+    if (z>flameHeight && gases.co2>.012) main.push("dilution");
+    else if (gases.fuel>.025) main.push("fuelHeating");
+    else main.push("air");
+  }
+  const optical = nearSheet && d.ch>.31 && z<12 ? ["light"] : [];
+  return {main,optical};
+}
+
+function chemistryMarkup(entries,compact=false) {
+  return entries.map(({title,description,equation})=>
+    '<li>'+(title ? '<strong>'+title+'</strong>' : "")+
+    (equation ? '<bdi class="equation" dir="ltr">'+equation.split(" ").map(term=>"<span>"+term+"</span>").join(" ")+'</bdi>' : "")+
+    (description && (!compact || !equation) ? '<p>'+description+'</p>' : "")+'</li>'
+  ).join("");
+}
+
+function isWick({x,z}) {
+  if (z>0) return false;
+  const t=(z-bounds.bottom)/-bounds.bottom;
+  const center=-.16*(1-t)**2+.96*t*(1-t);
+  return Math.abs(x-center)<=.35;
+}
+
+function readProbe(location,id,color) {
+  if (isWick(location)) {
+    return {location,id,color,reading:null,gases:null,
+      zone:"הפתיל",description:activeScale?"שעווה נוזלית מגיעה לקצה החם של הפתיל.":"הפתיל אינו בוער.",
+      processes:{main:activeScale?["vaporization"]:[],optical:[]}};
+  }
+  const reading=sample(location.x,location.z);
+  const gases=gasFractions(reading);
+  const [zone,description]=zoneText(reading,gases,location.z);
+  return {location,id,color,reading,gases,zone,description,processes:reactionsAt(reading,gases,location.z)};
+}
+
+function scaleColor(stops,t) {
+  const k = clamp(t)*(stops.length-1);
+  const lo = Math.min(stops.length-2,Math.floor(k));
+  return stops[lo].map((v,i)=>Math.round(mix(v,stops[lo+1][i],k-lo)));
+}
+
+const background = [11,17,22];
+const heatColors = [background,[39,49,109],[111,49,120],[197,58,73],[245,143,66],[255,243,161]];
+const speciesColors = [background,[19,52,69],[22,91,106],[38,145,140],[142,222,197],[246,250,191]];
+
+function apparentColor(x,z) {
+  let gold = 0, blue = 0, red = 0, short = 0;
+  for (let y=.175;y<9.2;y+=.35) {
+    const d = sample(Math.hypot(x,y),z);
+    gold += d.soot*thermalEmission(610,d.heat)*.70;
+    red += d.soot*thermalEmission(680,d.heat)*.70;
+    short += d.soot*thermalEmission(460,d.heat)*.70;
+    blue += (d.ch*.82+d.c2*.28)*.70;
+  }
+  const luminous = 1-Math.exp(-gold*1.45);
+  const glow = 1-Math.exp(-red*.76);
+  const blueLight = (1-Math.exp(-blue*.38))*(1-.92*luminous);
+  return [clamp(11+glow*244+blueLight*38,0,255),
+    clamp(17+luminous*170+glow*22+blueLight*100,0,255),
+    clamp(22+luminous**2*111+blueLight*220+112*(1-Math.exp(-short*.6))*clamp((oxygenFraction-.21)/.79),0,255)];
+}
+
+function getRaster() {
+  const key = mode === "species" ? selector.value : mode;
+  if (rasters.has(key)) return rasters.get(key);
+  const raster = document.createElement("canvas");
+  raster.width = 208;
+  raster.height = 226;
+  const ctx = raster.getContext("2d");
+  const image = ctx.createImageData(raster.width,raster.height);
+  for (let j=0;j<raster.height;j++) {
+    const z = mix(bounds.top,bounds.bottom,j/(raster.height-1));
+    for (let i=0;i<raster.width;i++) {
+      const x = mix(-bounds.x,bounds.x,i/(raster.width-1));
+      const d = sample(x,z);
+      let rgb;
+      if (mode === "light") rgb = apparentColor(x,z);
+      else if (mode === "heat") rgb = scaleColor(heatColors,(d.heat-ambient)/(heatMapMax-ambient));
+      else if (mode === "species") {
+        const species = selector.value;
+        const fraction = gasMapCeilings[species] ? gasFractions(d)[species]/gasMapCeilings[species] : d[species]/(relativeMapCeilings[species]||1);
+        rgb = scaleColor(speciesColors,Math.sqrt(fraction));
+      }
+      else rgb = scaleColor([background,[23,47,53],[31,76,68]],d.reaction*.38);
+      image.data.set([...rgb,255],4*(j*raster.width+i));
+    }
+  }
+  ctx.putImageData(image,0,0);
+  rasters.set(key,raster);
+  return raster;
+}
+
+function prepare(canvas) {
+  const {width,height} = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width*ratio);
+  canvas.height = Math.round(height*ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  return {ctx,width,height};
+}
+
+function arrow(ctx,x,y,dx,dy,color) {
+  if (Math.hypot(dx,dy)<2) return;
+  const tipX = x+dx, tipY = y+dy, a = Math.atan2(dy,dx), head = 4.5;
+  ctx.strokeStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x,y); ctx.lineTo(tipX,tipY);
+  ctx.lineTo(tipX-head*Math.cos(a-.56),tipY-head*Math.sin(a-.56));
+  ctx.moveTo(tipX,tipY);
+  ctx.lineTo(tipX-head*Math.cos(a+.56),tipY-head*Math.sin(a+.56));
+  ctx.stroke();
+}
+
+function drawFlame() {
+  const {ctx,width,height} = prepare(flame);
+  const scale = Math.min((width-47)/(2*bounds.x),(height-38)/(bounds.top-bounds.bottom));
+  const left = (width-2*bounds.x*scale)/2;
+  const top = (height-(bounds.top-bounds.bottom)*scale)/2-3;
+  const plotWidth = 2*bounds.x*scale, plotHeight = (bounds.top-bounds.bottom)*scale;
+  const X = x => left+(x+bounds.x)*scale;
+  const Y = z => top+(bounds.top-z)*scale;
+  geometry = {X,Y,scale};
+  ctx.drawImage(getRaster(),left,top,plotWidth,plotHeight);
+  ctx.strokeStyle = "#50646d50";
+  ctx.fillStyle = colors.gray;
+  ctx.lineWidth = 1;
+  ctx.font = "12px Arial";
+  ctx.textAlign = "right";
+  for (let z=0;z<=40;z+=5) {
+    ctx.beginPath(); ctx.moveTo(left-5,Y(z)); ctx.lineTo(left,Y(z)); ctx.stroke();
+    if (z%10===0) ctx.fillText(String(z),left-8,Y(z)+4);
+  }
+  ctx.fillText("מ״מ",left-8,top-3);
+  if (mode!=="light" && activeScale) {
+    ctx.lineWidth=1.15;
+    ctx.strokeStyle="#e7f0ee8a";
+    ctx.setLineDash([3,4]);
+    ctx.beginPath();
+    for (let z=0;z<flameHeight;z+=.28) ctx.lineTo(X(reactionRadius(z)),Y(z));
+    ctx.lineTo(X(0),Y(flameHeight));
+    for (let z=flameHeight;z>=0;z-=.28) ctx.lineTo(X(-reactionRadius(z)),Y(z));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if (mode==="flow" && activeScale) {
+    ctx.lineWidth=1.3;
+    for (let z=1;z<=37;z+=5) {
+      for (let x=-17;x<=17;x+=3.4) {
+        const [across,up] = convection(x,z);
+        arrow(ctx,X(x),Y(z),scale*4.1*across,-scale*4.1*up,"#a8bbcaad");
+      }
+    }
+    for (let z=4;z<Math.min(29,flameHeight-1);z+=6) {
+      for (const side of [-1,1]) {
+        const r = reactionRadius(z);
+        const dz = .2;
+        const slope = (reactionRadius(z+dz)-reactionRadius(z-dz))/(2*dz);
+        const norm = Math.hypot(1,slope);
+        const nx = side/norm, nz = -slope/norm;
+        arrow(ctx,X(side*r+1.9*nx),Y(z+1.9*nz),-1.65*scale*nx,1.65*scale*nz,colors.cyan);
+        arrow(ctx,X(side*r-2.0*nx),Y(z-2.0*nz),1.65*scale*nx,-1.65*scale*nz,colors.gold);
+      }
+    }
+  }
+  ctx.lineWidth=Math.max(5,scale*.6);
+  ctx.lineCap="round";
+  ctx.strokeStyle="#695a50";
+  ctx.beginPath(); ctx.moveTo(X(-.16),Y(bounds.bottom)); ctx.quadraticCurveTo(X(.48),Y(-1.2),X(0),Y(0)); ctx.stroke();
+  ctx.lineCap="butt";
+  if (reference && heightLock.checked) {
+    ctx.strokeStyle="#eea5ce70";
+    ctx.lineWidth=1;
+    ctx.setLineDash([5,5]);
+    ctx.beginPath();
+    ctx.moveTo(X(-bounds.x),Y(reference.z));
+    ctx.lineTo(X(bounds.x),Y(reference.z));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  const overlap=reference && point && Math.hypot(reference.x-point.x,reference.z-point.z)<.2;
+  for (const [probe,color,id] of [[reference,colors.pink,"A"],[point,colors.white,"B"]]) {
+    if (!probe) continue;
+    const px=X(probe.x), py=Y(probe.z);
+    const radius=overlap && id==="A" ? 9 : 6;
+    const historic=id==="A" && (Math.round(probe.oxygen*100)!==Number(oxygenControl.value)||probe.lit!==lit);
+    ctx.beginPath(); ctx.arc(px,py,radius,0,Math.PI*2);
+    if(!historic){ctx.moveTo(px-10,py); ctx.lineTo(px-4,py);
+      ctx.moveTo(px+4,py); ctx.lineTo(px+10,py); ctx.moveTo(px,py-10); ctx.lineTo(px,py-4);
+      ctx.moveTo(px,py+4); ctx.lineTo(px,py+10);} else ctx.setLineDash([3,3]);
+    ctx.lineWidth=3.5; ctx.strokeStyle="#101619"; ctx.stroke();
+    ctx.lineWidth=1.45; ctx.strokeStyle=color; ctx.stroke(); ctx.setLineDash([]);
+    if (reference) {
+      const direction = id==="A" ? -1 : 1;
+      const labelX=clamp(px+17*direction,9,width-9);
+      ctx.font="bold 13px Arial";
+      ctx.textAlign="center";
+      ctx.lineWidth=3;
+      ctx.strokeStyle="#101619";
+      const markerText=historic?"A · "+Math.round(probe.oxygen*100)+"%":id;
+      ctx.strokeText(markerText,labelX,py-9);
+      ctx.fillStyle=color;
+      ctx.fillText(markerText,labelX,py-9);
+    }
+  }
+}
+
+const graphKey = (color,text) => '<span class="inline-legend"><i class="dot" style="--swatch:'+color+'"></i>'+text+'</span>';
+
+function drawSpectrum(d,ref) {
+  const {ctx,width,height} = prepare(spectrum);
+  const left=30, right=width-16, top=19, bottom=height-31;
+  const X = wave => mix(left,right,(wave-290)/460);
+  const bandsOnly=document.getElementById("bands-only").checked;
+  const current=[], pinned=[];
+  for (let wave=290;wave<=750;wave+=1) {
+    current.push(d ? emission(d,wave) : {total:0,continuum:0,bands:0});
+    const e=ref ? emission(ref,wave) : null;
+    pinned.push(e ? (bandsOnly?e.bands:e.total) : 0);
+  }
+  const max = 1.07*Math.max(.07,...current.map(a=>bandsOnly?a.bands:a.total),...pinned);
+  const Y = value => mix(bottom,top,value/max);
+  ctx.fillStyle="#9bbaff16"; ctx.fillRect(left,top,X(380)-left,bottom-top);
+  ctx.font="12px Arial"; ctx.textAlign="center"; ctx.fillStyle=colors.gray;
+  ctx.fillText("UV",(left+X(380))/2,13); ctx.fillText("אור נראה",(X(380)+right)/2,13);
+  ctx.strokeStyle="#516368";
+  ctx.beginPath(); ctx.moveTo(left,top); ctx.lineTo(left,bottom); ctx.lineTo(right,bottom); ctx.stroke();
+  for (const wave of [300,400,500,600,700]) {
+    ctx.fillText(String(wave),X(wave),bottom+15);
+    ctx.beginPath(); ctx.moveTo(X(wave),bottom); ctx.lineTo(X(wave),bottom+4);ctx.stroke();
+  }
+  ctx.fillText("אורך גל (ננומטר)",(left+right)/2,height-2);
+  ctx.textAlign="right";ctx.font="10px Arial";
+  for(const value of [0,max/2,max]){ctx.fillText(value.toFixed(max<1?2:1),left-3,Y(value)+3);}
+  ctx.textAlign="center";
+  if ((!d && !ref) || max<.08) {
+    const message = d || ref ? "הפליטה בנקודה זו זניחה במודל" :
+      point ? "הספקטרום המקומי מוצג בדגימת חתך הגזים" : "בחרו נקודה כדי להציג ספקטרום";
+    ctx.font="14px Arial";
+    ctx.fillText(message,(left+right)/2,(top+bottom)/2+4);
+    return;
+  }
+  function trace(values,color,dash,weight) {
+    ctx.beginPath(); ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.lineWidth=weight;
+    values.forEach((value,i)=>ctx.lineTo(X(i+290),Y(value)));
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (ref) trace(pinned,colors.pink,[6,4],1.8);
+  if (!d) return;
+  if(!bandsOnly){trace(current.map(a=>a.total),colors.white,[],2.4);
+    trace(current.map(a=>a.continuum),colors.gold,[3,3],1.5);}
+  trace(current.map(a=>a.bands),colors.blue,bandsOnly?[]:[3,3],bandsOnly?2.4:1.5);
+  ctx.font="11px Arial";
+  for (const [wave,label] of [[309,"OH*"],[431,"CH*"],[516,"C₂*"]]) {
+    const value=current[wave-290].bands;
+    if (value<max*.09) continue;
+    ctx.fillStyle=colors.blue;
+    ctx.fillText(label,X(wave),Math.max(top+10,Y(value)-7));
+  }
+}
+
+function coordinatesText({x,z}) {
+  const lateral = Math.abs(x)<.05 ? "על הציר" :
+    Math.abs(x).toFixed(1)+" מ״מ "+(x>0?"מימין":"משמאל")+" לציר";
+  const height = Math.abs(z).toFixed(1)+(z>=0 ? " מ״מ מעל קצה הפתיל" : " מ״מ מתחת לקצה הפתיל");
+  return height+" · "+lateral;
+}
+
+function probeLabel(probe) {
+  return '<bdi class="probe-id" style="--probe-color:'+probe.color+'">'+probe.id+'</bdi>';
+}
+
+function summaryMarkup(probe,paired) {
+  const {reading,location,description,zone}=probe;
+  const rounded=reading && (reading.heat<35 ? ambient : 50*Math.round(reading.heat/50));
+  return '<div class="probe-summary">'+(paired ? probeLabel(probe) : "")+'<strong class="probe-name">'+zone+'</strong>'+
+    '<p class="condition"><bdi>O₂ '+Math.round((probe.oxygen??oxygenFraction)*100)+'%</bdi>'+(probe.lit===false?' · נר כבוי':'')+'</p><p class="point">'+coordinatesText(location)+(reading ? ' · <bdi class="probe-temperature">≈ '+formatted(rounded)+' °C</bdi>' : "")+'</p>'+
+    '<p>'+description+'</p></div>';
+}
+
+function compositionMarkup(probes) {
+  const paired=probes.length>1;
+  const headings=probes.map(probe=>'<th scope="col">'+(paired ? probeLabel(probe) : "נקודה נבחרת")+'</th>').join("");
+  const gasRows=gasOrder.map(key=>{
+    const cells=probes.map(({gases,color})=>{
+      if (!gases) return "<td>—</td>";
+      const fraction=gases[key];
+      return '<td><div class="species-value" style="--probe-color:'+color+'">'+
+        '<span class="track" aria-hidden="true"><span class="bar" style="width:'+100*fraction+'%"></span></span>'+
+        '<bdi class="fraction">'+formatFraction(fraction)+'</bdi></div></td>';
+    }).join("");
+    return '<tr><th scope="row"><bdi>'+speciesNames[key]+'</bdi></th>'+cells+'</tr>';
+  }).join("");
+  const sootCells=probes.map(({reading})=>{
+    if (!reading) return "<td>—</td>";
+    const level=reading.soot;
+    return "<td>"+(level<.05?"זניחה":level<.30?"נמוכה":level<.65?"בינונית":"גבוהה")+"</td>";
+  }).join("");
+  return '<caption class="caption">הרכב הגזים במודל, באחוז מולי</caption>'+
+    '<thead><tr><th scope="col">צורון</th>'+headings+'</tr></thead><tbody>'+
+    gasRows+'<tr><th scope="row">פיח מוצק<span class="caption"> · יחסי</span></th>'+sootCells+'</tr></tbody>';
+}
+
+function renderProcessColumns(target,probes,kind,showEmpty=false) {
+  const paired=probes.length>1;
+  target.classList.toggle("paired",paired);
+  target.innerHTML=probes.map(probe=>{
+    const entries=probe.processes[kind].map(key=>reactionExamples[key]);
+    if (!entries.length) return showEmpty ? "<div></div>" : "";
+    return '<div>'+(paired ? probeLabel(probe) : "")+'<ul class="chemistry-list">'+chemistryMarkup(entries,kind==="main")+'</ul></div>';
+  }).join("");
+}
+
+function saveReference(){
+  const location={...point};
+  const snapshot=readProbe(location,"A",colors.pink);
+  snapshot.oxygen=oxygenFraction; snapshot.lit=lit;
+  return {...location,oxygen:oxygenFraction,lit,snapshot};
+}
+function referenceProbe(){return reference?.snapshot??null;}
+function redrawPlots() {
+  drawFlame();
+  drawSpectrum(point && !isWick(point) ? sample(point.x,point.z) : null,
+    referenceProbe()?.reading ?? null);
+}
+
+function update() {
+  const paired=Boolean(reference);
+  compare.disabled=!point;
+  compare.textContent=paired ? "הסרת מדידה A" : "שמירת מדידה A";
+  document.getElementById("height-control").hidden=!paired;
+  document.getElementById("probe-results").hidden=!point;
+  document.getElementById("probe-empty").hidden=Boolean(point);
+  const current=point ? readProbe(point,"B",colors.white) : null;
+  const pinned=referenceProbe();
+  if(current){current.oxygen=oxygenFraction;current.lit=lit;}
+  const probes=pinned ? [pinned,current] : current ? [current] : [];
+  const optical=document.getElementById("optical-events");
+  optical.hidden=!probes.some(probe=>probe.processes.optical.length);
+  if (current) {
+    const summaries=document.getElementById("probe-summaries");
+    summaries.classList.toggle("paired",paired);
+    summaries.innerHTML=probes.map(probe=>summaryMarkup(probe,paired)).join("");
+    const composition=document.getElementById("composition");
+    composition.hidden=!probes.some(probe=>probe.gases);
+    composition.innerHTML=composition.hidden ? "" : compositionMarkup(probes);
+    document.getElementById("wick-note").hidden=probes.every(probe=>probe.gases);
+    renderProcessColumns(document.getElementById("reaction-columns"),probes,"main",true);
+    if (!optical.hidden) renderProcessColumns(document.getElementById("optical-columns"),probes,"optical",true);
+  }
+  const legend=[];
+  const bandsOnly=document.getElementById("bands-only").checked;
+  if (pinned?.reading) legend.push(graphKey(colors.pink,bandsOnly?"פסים מולקולריים · A":"פליטה כוללת · A"));
+  if (current?.reading){
+    if(!bandsOnly)legend.push(graphKey(colors.white,paired ? "פליטה כוללת · B" : "פליטה כוללת"),graphKey(colors.gold,paired ? "פיח חם · B" : "פיח חם"));
+    legend.push(graphKey(colors.blue,paired ? "פסים מולקולריים · B" : "פסים מולקולריים"));
+  }
+  document.getElementById("spectral-key").innerHTML=legend.join("");
+  document.getElementById("spectral-note").textContent=legend.length
+    ? "עוצמה יחסית, בסולם משותף לעקומות שמוצגות."
+    : "העקומות מציגות עוצמה יחסית שחושבה במודל.";
+  drawFlame();
+  drawSpectrum(current?.reading,pinned?.reading);
+}
+
+function formatted(value) {return value.toLocaleString("en-US");}
+
+function formatFraction(fraction) {
+  const percent = fraction*100;
+  if (percent < .0001) return "0%";
+  if (percent < .1) return "&lt;0.1%";
+  return percent.toFixed(percent>=10 ? 0 : 1)+"%";
+}
+
+function speciesLegend() {
+  const species = selector.value;
+  const ceiling = gasMapCeilings[species];
+  const caption = ceiling
+    ? "אחוז מולי · "+graphKey("#0b1116","0%")+graphKey("#f6fabf",formatFraction(ceiling))
+    : graphKey("#1e5d69","כמות יחסית נמוכה")+graphKey("#f6fabf","כמות יחסית גבוהה");
+  return caption+(ceiling ? "" : " · סולם יחסי קבוע לכל ריכוזי החמצן")+" · הקו המקווקו מסמן את מעטפת התגובה.";
+}
+
+const legends = {
+  light:"מראה מהצד, מסכימת האור לאורך קו הראייה. לחצו על הלהבה או על האוויר סביבה כדי לדגום נקודה בחתך.",
+  heat:graphKey("#27316d","טמפרטורה נמוכה")+graphKey("#c53a49","טמפרטורת ביניים")+graphKey("#fff3a1","טמפרטורה גבוהה")+
+    `<span class="inline-legend">טווח במודל <bdi>${formatted(ambient)}–${formatted(heatMapMax)} °C</bdi> בקירוב</span> · הקו המקווקו מסמן את מעטפת התגובה.`,
+  flow:graphKey("#a8bbca","זרימת גז כוללת")+graphKey(colors.cyan,"דיפוזיית O₂ פנימה")+graphKey(colors.gold,"דיפוזיית דלק החוצה")+
+    " · הקו המקווקו מסמן את מעטפת התגובה."
+};
+
+const modeButtons = [...document.querySelectorAll("[data-mode]")];
+for (const button of modeButtons) {
+  button.addEventListener("click",()=>{
+    mode = button.dataset.mode;
+    for (const sibling of modeButtons) sibling.setAttribute("aria-pressed",String(sibling===button));
+    selector.hidden = mode!=="species";
+    document.getElementById("legend").innerHTML=mode==="species" ? speciesLegend() : legends[mode];
+    drawFlame();
+  });
+}
+selector.addEventListener("change",()=>{
+  document.getElementById("legend").innerHTML=speciesLegend();
+  drawFlame();
+});
+compare.addEventListener("click",()=>{
+  if (!point) return;
+  reference = reference ? null : saveReference();
+  heightLock.checked=Boolean(reference);
+  update();
+});
+heightLock.addEventListener("change",()=>{
+  if (reference && heightLock.checked) point={...point,z:reference.z};
+  update();
+});
+function setPoint(x,z) {
+  const height=reference && heightLock.checked ? reference.z : clamp(z,bounds.bottom,bounds.top);
+  point = {x:clamp(x,-bounds.x,bounds.x),z:height};
+  update();
+}
+flame.addEventListener("click",event=>{
+  const box = flame.getBoundingClientRect();
+  setPoint((event.clientX-box.left-geometry.X(0))/geometry.scale,
+    (geometry.Y(0)-(event.clientY-box.top))/geometry.scale);
+});
+flame.addEventListener("keydown",event=>{
+  const movement={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,.5],ArrowDown:[0,-.5]};
+  if (!(event.key in movement)) return;
+  event.preventDefault();
+  const [dx,dz]=movement[event.key];
+  const old=point||{x:0,z:4};
+  setPoint(old.x+dx,old.z+dz);
+});
+
+function refreshConditions(){
+  const value=Number(oxygenControl.value);
+  setConditions(value/100,lit && value>16);
+  rasters.clear();
+  document.getElementById("oxygen-value").value=value+"%";
+  document.getElementById("oxygen-fill").style.width=value+"%";
+  document.getElementById("mix-o").textContent="O₂ "+value+"%";
+  document.getElementById("mix-n").textContent="N₂ "+(100-value)+"%";
+  document.getElementById("height-value").textContent=activeScale ? flameHeight.toFixed(1)+" mm" : "—";
+  document.getElementById("rate-value").textContent=burnRate.toFixed(2)+"×";
+  document.getElementById("ignite").hidden=lit || value<=16;
+  document.getElementById("condition-status").textContent=!lit ? (value<=16?"הנר כבוי. החמצן לא אזל: הוא מתחת לסף התמדה בבעירה שנבחר במודל או שווה לו.":"הנר כבוי. אפשר להצית אותו מחדש בסימולציה.") : value>=70?"אזור העשרה קיצונית: המודל היציב אינו מתאר תנודות ואינו מכויל ניסויית לתנאים אלה.":value>40?"העשרת חמצן גבוהה: אומדן איכותני בלבד.":"";
+  update();
+}
+let queued=false;
+oxygenControl.addEventListener("input",()=>{
+  if(Number(oxygenControl.value)<=16)lit=false;
+  if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;refreshConditions();});}
+});
+document.getElementById("reset-oxygen").addEventListener("click",()=>{oxygenControl.value=21;refreshConditions();});
+document.getElementById("ignite").addEventListener("click",()=>{if(Number(oxygenControl.value)>16){lit=true;refreshConditions();}});
+document.getElementById("bands-only").addEventListener("change",update);
+document.getElementById("legend").innerHTML = legends.light;
+const balanceButtons=[...document.querySelectorAll("[data-balance]")];
+const balanceList=document.getElementById("balance-list");
+function showBalance(index) {
+  const equation=combustionBalances[index];
+  balanceList.innerHTML=chemistryMarkup([{equation}]);
+  for (const button of balanceButtons) {
+    button.setAttribute("aria-pressed",String(Number(button.dataset.balance)===index));
+  }
+}
+for (const button of balanceButtons) {
+  button.addEventListener("click",()=>showBalance(Number(button.dataset.balance)));
+}
+showBalance(0);
+const resize=new ResizeObserver(redrawPlots);
+resize.observe(flame);
+resize.observe(spectrum);
+refreshConditions();
+</script>
+</body>
+</html>
