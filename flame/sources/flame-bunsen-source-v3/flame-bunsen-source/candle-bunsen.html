@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="he" dir="rtl" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בתוך להבת הנר – ערבוב מוקדם של מתאן ואוויר</title>
+<link rel="stylesheet" href="flame.css">
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">RTYED43HRRCR-535375568-6649410</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">66b4a704-e2af-476b-91e4-3634045e0f54</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://hemda.sharepoint.com/sites/MyDoc/_layouts/15/DocIdRedir.aspx?ID=RTYED43HRRCR-535375568-6649410, RTYED43HRRCR-535375568-6649410</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body class="fuel-page bunsen-page">
+<main>
+  <header>
+    <h1>בתוך הלהבה – ערבוב מוקדם במבער בונזן</h1>
+  </header>
+  <div class="shell">
+    <div class="workbench">
+  <section class="card experiment" aria-label="תנאי הניסוי">
+    <div class="fuel-grid"><div class="fuel-feed"><label for="oxygen-control">אחוז החמצן בתערובת המוזנת למבער <output id="oxygen-value" dir="ltr">0.00%</output></label><input id="oxygen-control" type="range" min="0" max="20.5" step="0.05" value="0" aria-label="אחוז החמצן בתערובת"><div class="mixlabels"><bdi>0%</bdi><bdi>20.50%</bdi></div></div></div>
+    <div class="quick" style="justify-content:space-between;flex-wrap:wrap"><div class="quick"><button data-o2="0">0%</button><button data-o2="10">10%</button><button data-o2="15">15%</button><button data-o2="18">18%</button><button data-o2="19">19%</button><button data-o2="20.5">20.5%</button></div><button id="fit-scale" type="button" aria-pressed="false">הרחבת קנה מידה</button></div>
+    <p class="status" id="condition-status" aria-live="polite"></p>
+  </section>
+    <figure class="card figure">
+      <div class="controls" role="group" aria-label="תצוגת הלהבה">
+        <button type="button" data-mode="light" aria-pressed="true">מראה</button>
+        <button type="button" data-mode="heat" aria-pressed="false">טמפרטורה</button>
+        <button type="button" data-mode="flow" aria-pressed="false">זרימה ודיפוזיה</button>
+        <button type="button" data-mode="species" aria-pressed="false">צורונים</button>
+        <select id="species" aria-label="צורון להצגה במפה" hidden>
+          <option value="fuel">CH₄</option><option value="oxygen">O₂</option>
+          <option value="nitrogen">N₂</option><option value="soot">פיח</option><option value="co">CO</option>
+          <option value="co2">CO₂</option><option value="water">H₂O</option>
+          <option value="ch">CH*</option><option value="c2">C₂*</option><option value="oh">OH*</option>
+        </select>
+      </div>
+      <canvas class="plot" id="flame" tabindex="0" aria-label="מפת הלהבה. לחצו על נקודה או השתמשו במקשי החצים להזזת הסמן"></canvas>
+      <figcaption><span class="model-label">הדמיית מודל – לא צילום או מפת מדידות</span><div id="legend"></div></figcaption>
+    </figure>
+    </div>
+    <section class="card inspector" aria-label="נתוני הנקודה הנבחרת">
+      <div class="results-metrics"><h2>תנאי הניסוי ונתונים מחושבים</h2>
+    <div class="metrics"><span>אוויר סביב המבער: <bdi>21% O₂</bdi></span><span>לחץ: <bdi>101.3 kPa</bdi></span><span>כבידה: <bdi>1g</bdi></span><span>סביבה: <bdi>22 °C</bdi></span><span>הזנת מתאן קבועה: <bdi>62.34 µmol/s</bdi></span></div>
+    <p class="model-label">הרכב התערובת המוזנת (אחוז מולי)</p><div class="metrics"><span>CH₄: <bdi id="ch4-value"></bdi></span><span>O₂: <bdi id="o2-value"></bdi></span><span>N₂: <bdi id="n2-value"></bdi></span></div>
+    <div class="metrics model-metrics"><span>חלק מדרישת O₂ המסופק מראש: <bdi id="primary-value"></bdi></span><span>יחס שקילות φ: <bdi id="phi-value"></bdi></span><span>הזנת תערובת: <bdi id="flow-value"></bdi></span><span>אנרגיה אם כל המתאן נשרף: <bdi>50 J/s</bdi></span></div>
+      </div>
+      <header>
+        <h2>בדיקת נקודה בחתך (אומדן)</h2>
+        <button type="button" id="compare" disabled>שמירת נקודה להשוואה</button>
+      </header>
+      <p id="probe-empty" class="point">לחצו על נקודה בחתך להצגת התהליכים והמשוואות האופייניים לה.</p>
+      <div id="probe-results" hidden>
+        <label id="height-control" hidden><input type="checkbox" id="height-lock"> קיבוע שתי הנקודות לאותו גובה</label>
+        <div id="probe-summaries" class="probe-grid"></div>
+        <details id="reactions">
+          <summary>הסבר ומשוואות אופייניות לאזור שנבחר</summary>
+          <div id="reaction-columns" class="probe-grid"></div>
+        </details>
+        <table id="composition"></table>
+        <p id="wick-note" class="caption" hidden>הסרגלים מתארים את הגזים בחתך. פתח ההזנה אינו חלק מהגזים בחתך.</p>
+      </div>
+      <hr>
+      <h2>ספקטרום פליטה מקומי</h2>
+      <label class="caption"><input type="checkbox" id="bands-only"> פליטת הגזים בלבד (ללא קרינת פיח)</label>
+      <canvas class="spectrum" id="spectrum" role="img" aria-label="גרף עוצמת פליטה יחסית כתלות באורך גל"></canvas>
+      <p id="spectral-key" class="caption"></p>
+      <p id="spectral-note" class="caption">העקומות הן תחזית איכותנית של המודל.</p>
+      <details id="optical-events" hidden><summary>מקור הפליטה בנקודה</summary><div id="optical-columns" class="probe-grid"></div></details>
+    </section>
+  </div>
+  <details><summary>כיצד משנים את תנאי הניסוי?</summary><p>המתאן מוזן בקצב קבוע. מוסיפים לו אוויר (21% חמצן, 79% חנקן) לפני היציאה מהמבער. גם האוויר שסביב המבער נשאר קבוע. המספרים מתעדכנים בזמן הזזת המחוון; התמונה מתעדכנת בתום התנועה. שמירת A שומרת את אחוז החמצן המקורי ואת הנתונים בנקודה. קנה המידה קבוע כברירת מחדל.</p></details>
+  <details id="balances">
+    <summary>מאזני בעירה להשוואה</summary>
+    <div class="balance-options" role="group" aria-label="בחירת מאזן בעירה">
+      <button type="button" data-balance="0" aria-pressed="true">בעירה מלאה</button>
+      <button type="button" data-balance="1" aria-pressed="false">יצירת CO</button>
+      <button type="button" data-balance="2" aria-pressed="false">יצירת פיח</button>
+    </div>
+    <ul class="chemistry-list" id="balance-list" aria-live="polite"></ul>
+    <p class="caption">מאזן כולל למצב אידיאלי. בלהבה עצמה עשויים להימצא יחד CO₂, CO ופיח.</p>
+  </details>
+  <section class="card evidence" aria-labelledby="evidence-heading"><h2 id="evidence-heading">מה נצפה בניסוי ומה משוער?</h2><div class="evidence-grid">
+  <div class="evidence-item" style="--evidence-color:var(--aqua)"><h3>ממצאים ניסויים</h3><p>במחקרים של להבות מתאן עם תוספת אוויר הדרגתית נצפו חזיתות תגובה פנימיות ומעטפות דיפוזיה חיצוניות, ושינויים בפליטת CH* ו־C₂*. להבה מעורבבת מראש עשויה להיות כחולה גם כאשר המעטפת החיצונית חלשה. תחום הבעירות של תערובת מתאן ואוויר בתנאי חדר הוא בקירוב 5–15% מתאן; אין זה גבול יציבות חד למבער ממשי.</p><a href="https://www.sciencedirect.com/science/article/pii/S0010218009002326">הוספת אוויר הדרגתית</a> · <a href="https://www.sciencedirect.com/science/article/abs/pii/S0010218009003381">אבחון אופטי של מבנה להבת בונזן</a> · <a href="https://www.sciencedirect.com/science/article/pii/S1540748920300523">גבולות בעירות</a></div>
+  <div class="evidence-item" style="--evidence-color:var(--blue)"><h3>חישובים ומודלים ספרותיים</h3><p>יחסי ההזנה מחושבים ממאזן מולים. עבור שבר מולי חמצן x, שבר המתאן הוא 1−x/0.21 ושבר החנקן הוא 0.79x/0.21. ערך φ גדול מ־1 מציין תערובת עשירה בדלק, וקטן מ־1 מציין תערובת ענייה. יחס השקילות φ הוא פי שניים משבר המתאן חלקי שבר החמצן; הוא אינו מוגדר ב־0% חמצן. חישוב גאומטריית חרוט נשען באופן איכותני על היחס בין מהירות הזרימה למהירות חזית הבעירה.</p><a href="https://www.sciencedirect.com/science/article/pii/S1876610217311086">מדידות וחישוב מהירות להבה במבער בונזן</a></div>
+  <div class="evidence-item" style="--evidence-color:var(--gold)"><h3>הנחות המודל שלנו</h3><p>מפות הטמפרטורה, מיקום החזיתות, כמות הפיח, גובה וצורת הלהבה ופליטת האור הם אומדנים חינוכיים. לא נפתרו משוואות זרימה, מעבר חום או קינטיקה כימית, ולא חושבו גבולות יציבות או טמפרטורות אדיאבטיות. אין להשתמש במודל לתכנון מבער ממשי.</p></div></div></section>
+  <section class="card evidence photo-evidence" aria-labelledby="photo-heading">
+    <h2 id="photo-heading">תצלומים אמיתיים של להבות מבער בונזן</h2>
+    <p class="caption">מקור שני התצלומים: <a href="https://www.youtube.com/watch?v=i_tkAh-wnxU" target="_blank" rel="noopener noreferrer">הסרטון על הכימיה של האש (YouTube)</a>. פרק מבער הבונזן מתחיל ב־1:12.</p>
+    <div class="photo-pair">
+      <figure><img src="references/bunsen-yellow.png" alt="להבה צהובה בהירה ולא סימטרית, עם אזור כחול קטן בבסיס, מעל צינור מתכת"><figcaption>ללא ערבוב מוקדם — פליטה תרמית חזקה של פיח לוהט ואזור כחול בבסיס.</figcaption></figure>
+      <figure><img src="references/bunsen-blue.png" alt="חרוט פנימי כחול בהיר ומעטפת חיצונית סגולה כחולה חלשה מעל צינור מבער"><figcaption>עם ערבוב מוקדם — חרוט פנימי בהיר ומעטפת חיצונית שקופה וחלשה יותר.</figcaption></figure>
+    </div>
+    <p class="caption">צילומי מסך מהסרטון על כימיית האש שסופק לצורך הפעילות (פרקי הלהבה הכחולה והצהובה). אחוז החמצן המדויק, קצב ההזנה וחשיפת המצלמה אינם ידועים. התמונות משמשות להשוואה חזותית בלבד; אין להסיק מהן טמפרטורה, ממדים מוחלטים או עוצמת פליטה מוחלטת. המודל מציג להבה צירית ממוצעת, ולא את התנודות הרגעיות של הלהבה הצהובה.</p>
+  </section>
+  <details><summary>מדוע תוספת אוויר רבה עלולה לכבות את הלהבה?</summary><p>לא החמצן עצמו גורם לכיבוי. כשמוסיפים אוויר בקצב הזנת מתאן קבוע, מוסיפים גם חנקן ומדללים את המתאן. האנרגיה האפשרית מבעירת המתאן אינה גדלה, אך כמות הגזים שצריך לחמם גדלה. תערובת דלילה מדי אינה משחררת די אנרגיה ליחידת נפח כדי לקיים חזית בעירה בתנאים רגילים.</p><p>בתערובת עם 20% חמצן יש רק 4.76% מתאן, ועם 20.5% חמצן יש רק 2.38% מתאן. גבול הדליקות התחתון המקובל של מתאן באוויר בתנאי חדר הוא כ־5% מתאן. זהו גבול התקדמות להבה בתערובת אחידה, ולא מדידה של גבול הכיבוי במבער שלנו. גם מהירות זרימת התערובת עשויה להשפיע על יציבות הלהבה: זרימה מהירה מדי עלולה לגרום לחזית הבעירה להתנתק מהמבער. המודל אינו מחשב התנתקות זו. ערך 50 J/s מתאר את האנרגיה האפשרית בבעירה מלאה, ולא אנרגיה המשתחררת בפועל כשהלהבה כבויה.</p><p><a href="https://handbook.ashrae.org/Handbooks/F21/SI/F21_Ch28/F21_Ch28_si.aspx">ASHRAE – תחומי דליקות</a> · <a href="https://www.sciencedirect.com/science/article/pii/S1540748920300523">מחקר על גבולות דליקות ומהירות להבה</a></p></details>
+  <details><summary>הנחות המודל ומקורות נוספים</summary><p>מבער עגול אידיאלי ברדיוס 2 מ״מ; קצב מתאן של 62.34 מיקרומול לשנייה, השקול ל־50 J/s בבעירה מלאה (802 kJ/mol). הערבוב מגדיל את ספיקת התערובת ולא משנה את כמות המתאן. 21% חמצן בתערובת אינם אפשריים בקצב מתאן חיובי. תחום המחוון מסתיים ב־20.50%. מעל כ־19.95% חמצן, ריכוז המתאן קטן מ־5%; במודל הלהבה נחלשת לקראת הגבול ונעלמת מעבר לו, אך גבול היציבות בפועל תלוי גם במבער, במהירות ובטמפרטורה.</p><p>החזית הפנימית נוצרת בהדרגה עם הערבוב; עבור תערובות עשירות מאוד ייתכן אזור תגובה חלקית עקב ערבוב נוסף. במודל, מעטפת הדיפוזיה נחלשת כאשר החמצן המסופק מראש מתקרב לדרישה לבעירה מלאה. החרוט אינו בהכרח מתקצר באופן מונוטוני: מהירות הזרימה עולה וגם מהירות התקדמות חזית הבעירה משתנה עם ההרכב. הפרמטרים הגאומטריים ומהירות הלהבה המשוערת אינם התאמה לנתוני מבער מסוים.</p><p>הרכב הגזים חושב באמצעות ערבוב מקומי משוער ומאזני אטומים בתגובות מצומצמות. אין חישוב מימן, צורוני ביניים מלאים או דיסוציאציה. כמות הפיח היחסית דועכת בהדרגה עם תוספת האוויר לפי פונקציה משוערת. השיאים במפת הטמפרטורה אינם מדידות. מראה הלהבה מתקבל מסכימת הפליטה לאורך קו הראייה, ואילו גרף הספקטרום מתאר נקודה בחתך. הקרינה הרציפה של הפיח מחושבת לפי פלאנק עם פליטות יחסית הפוכה לאורך הגל. הפסים OH* סביב 309 נ״מ (UV), CH* סביב 390 ו־431 נ״מ, C₂* סביב 474 ו־516 נ״מ הם ייצוג חלקי של הפליטה המולקולרית. עוצמות משוערות, לא ריכוזים מוחלטים של רדיקלים. פליטות נוספות, לרבות רצף מולקולרי, אינן נכללות. מיפוי צבע ובהירות למסך הוא קירוב חזותי בהשראת תצלומים; הוא אינו המרה ספקטרלית מכוילת. הגרף המקומי אינו משתנה בעקבות מיפוי זה. <a href="https://www.sciencedirect.com/science/article/pii/S0010218099000231">מדידות טמפרטורה ו־CH בלהבות מעורבבות חלקית</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0894177706000069">פליטת OH*, CH*, C₂* כתלות בהרכב</a>.</p></details>
+</main>
+<script src="premix-model.js"></script>
+<script src="flame-core.js"></script>
+<script src="shared/brand.js" defer></script>
+</body>
+</html>

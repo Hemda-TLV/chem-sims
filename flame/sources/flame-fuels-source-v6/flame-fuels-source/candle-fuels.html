@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="he" dir="rtl" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בתוך להבת הנר – השפעת סוג הדלק</title>
+<link rel="stylesheet" href="flame.css">
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_dlc_DocId msdt:dt="string">RTYED43HRRCR-535375568-6649414</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">160cc03c-f643-447d-8697-a5bfe4110bba</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://hemda.sharepoint.com/sites/MyDoc/_layouts/15/DocIdRedir.aspx?ID=RTYED43HRRCR-535375568-6649414, RTYED43HRRCR-535375568-6649414</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body class="fuel-page">
+<main>
+  <header>
+    <h1>בתוך להבת הנר – סוג הדלק</h1>
+  </header>
+  <div class="shell">
+    <div class="workbench">
+  <section class="card experiment" aria-label="תנאי הניסוי">
+    <div class="fuel-grid">
+      <label for="fuel-control">בחרו סוג דלק<span class="select-wrap"><select id="fuel-control"><option value="h2">מימן · H₂</option><option value="ch4">מתאן · CH₄</option><option value="ethanol">אתאנול · C₂H₅OH</option><option value="butane">בוטאן · C₄H₁₀</option><option value="acetylene">אצטילן · C₂H₂</option><option value="wax" selected>פרפין · C₂₅H₅₂ (מייצג)</option></select><span class="select-chevron" aria-hidden="true"></span></span></label>
+      <label for="basis-control">בחרו מה יישאר קבוע בהחלפת דלק<span class="select-wrap"><select id="basis-control"><option value="moles">קצב הזנת הדלק (מול לשנייה)</option><option value="carbon">קצב הזנת אטומי הפחמן</option><option value="power" selected>אנרגיה לשנייה בבעירה מלאה</option><option value="oxygen">קצב צריכת O₂ בבעירה מלאה</option></select><span class="select-chevron" aria-hidden="true"></span></span></label>
+      <div class="fuel-feed"><label for="feed-control"><span id="feed-label">אנרגיה לשנייה בבעירה מלאה</span> <output id="feed-value" dir="ltr"></output></label><input id="feed-control" type="range" min="0" max="1000" step="1" aria-label="אנרגיה לשנייה בבעירה מלאה"><div class="mixlabels"><bdi id="min-feed"></bdi><bdi id="max-feed"></bdi></div></div>
+    </div>
+    <p class="status" id="condition-status" aria-live="polite"></p>
+    <div class="quick"><button id="reset-feed" type="button">איפוס ל־50 J/s</button><button id="fit-scale" type="button" aria-pressed="false">הרחבת קנה מידה</button></div>
+  </section>
+    <figure class="card figure">
+      <div class="controls" role="group" aria-label="תצוגת הלהבה">
+        <button type="button" data-mode="light" aria-pressed="true">מראה</button>
+        <button type="button" data-mode="heat" aria-pressed="false">טמפרטורה</button>
+        <button type="button" data-mode="flow" aria-pressed="false">זרימה ודיפוזיה</button>
+        <button type="button" data-mode="species" aria-pressed="false">צורונים</button>
+        <select id="species" aria-label="צורון להצגה במפה" hidden>
+          <option value="fuel">אדי דלק</option><option value="oxygen">O₂</option>
+          <option value="soot">פיח</option><option value="co">CO</option>
+          <option value="co2">CO₂</option><option value="water">H₂O</option>
+          <option value="ch">CH*</option><option value="c2">C₂*</option><option value="oh">OH*</option>
+        </select>
+      </div>
+      <canvas class="plot" id="flame" tabindex="0" aria-label="מפת הלהבה. לחצו על נקודה או השתמשו במקשי החצים להזזת הסמן"></canvas>
+      <figcaption><span class="model-label">הדמיית מודל – לא צילום או מפת מדידות</span><div id="legend"></div></figcaption>
+    </figure>
+    </div>
+    <section class="card inspector" aria-label="נתוני הנקודה הנבחרת">
+      <div class="results-metrics"><h2>תנאי הניסוי ונתונים מחושבים</h2>
+    <div class="metrics"><span>חמצן באוויר: <bdi>21%</bdi></span><span>לחץ: <bdi>101.3 kPa</bdi></span><span>כבידה: <bdi>1g</bdi></span><span>סביבה: <bdi>22 °C</bdi></span></div>
+    <p class="model-label">נתונים מחושבים לבעירה מלאה (לא מדידות של הלהבה)</p>
+    <div class="metrics model-metrics"><span>הזנת דלק: <bdi id="moles-value"></bdi></span><span>הזנת פחמן: <bdi id="carbon-value"></bdi></span><span>דרישת חמצן: <bdi id="oxygen-value"></bdi></span><span>אנרגיה לשנייה: <bdi id="power-value"></bdi></span></div>
+      </div>
+      <header>
+        <h2>בדיקת נקודה בחתך (אומדן)</h2>
+        <button type="button" id="compare" disabled>שמירת נקודה להשוואה</button>
+      </header>
+      <p id="probe-empty" class="point">לחצו על נקודה בחתך להצגת התהליכים והמשוואות האופייניים לה.</p>
+      <div id="probe-results" hidden>
+        <label id="height-control" hidden><input type="checkbox" id="height-lock"> קיבוע שתי הנקודות לאותו גובה</label>
+        <div id="probe-summaries" class="probe-grid"></div>
+        <details id="reactions">
+          <summary>הסבר ומשוואות אופייניות לאזור שנבחר</summary>
+          <div id="reaction-columns" class="probe-grid"></div>
+        </details>
+        <table id="composition"></table>
+        <p id="wick-note" class="caption" hidden>הסרגלים מתארים את הגזים בחתך. פתח ההזנה אינו חלק מהגזים בחתך.</p>
+      </div>
+      <hr>
+      <h2>ספקטרום פליטה מקומי</h2>
+      <label class="caption"><input type="checkbox" id="bands-only"> פליטת הגזים בלבד (ללא קרינת פיח)</label>
+      <canvas class="spectrum" id="spectrum" role="img" aria-label="גרף עוצמת פליטה יחסית כתלות באורך גל"></canvas>
+      <p id="spectral-key" class="caption"></p>
+      <p id="spectral-note" class="caption">העקומות הן תחזית איכותנית של המודל.</p>
+      <details id="optical-events" hidden><summary>מקור הפליטה בנקודה</summary><div id="optical-columns" class="probe-grid"></div></details>
+    </section>
+  </div>
+  <details><summary>כיצד משנים את תנאי הניסוי?</summary>
+    <p class="caption">שינוי סוג הדלק שומר על הגודל שבחרתם; שינוי הגודל להשוואה אינו משנה את ההזנה הנוכחית. המחוון שולט בגודל שנבחר להשוואה בסולם לוגריתמי; המספרים מתעדכנים מיד והלהבה בתום התנועה. בהחלפת דלק נשמרים ערך המחוון וטווחו. בהחלפת בסיס ההשוואה ערך המחוון וטווחו מומרים ליחידות החדשות, ללא שינוי בתנאי הלהבה. כפתור האיפוס מחזיר את ההזנה לערך השקול ל־50 J/s בעירה מלאה. קנה המידה קבוע כברירת מחדל; אפשר להרחיב אותו במפורש להצגת להבה גדולה (כולל גובה הלהבה שנשמרה במדידה A). מדידה A שומרת גם את סוג הדלק וקצב הזנתו. כל הדלקים מוזנים כגז או אדים ממקור עגול אידיאלי; אין ערבוב מוקדם עם אוויר.</p>
+  </details>
+  <details id="balances">
+    <summary>מאזני בעירה להשוואה</summary>
+    <div class="balance-options" role="group" aria-label="בחירת מאזן בעירה">
+      <button type="button" data-balance="0" aria-pressed="true">בעירה מלאה</button>
+      <button type="button" data-balance="1" aria-pressed="false">יצירת CO</button>
+      <button type="button" data-balance="2" aria-pressed="false">יצירת פיח</button>
+    </div>
+    <ul class="chemistry-list" id="balance-list" aria-live="polite"></ul>
+    <p class="caption">מאזן כולל למצב אידיאלי. בלהבה עצמה עשויים להימצא יחד CO₂, CO ופיח.</p>
+  </details>
+  <section class="card evidence" aria-labelledby="evidence-heading">
+    <h2 id="evidence-heading">מה נצפה בניסוי ומה משוער?</h2>
+    <div class="evidence-grid">
+      <div class="evidence-item" style="--evidence-color:var(--aqua)"><h3>תצפיות בניסויים אמיתיים</h3><p>להבת מימן טהור חסרת פיח ופליטתה הנראית חלשה; נמדדו פליטה רציפה כחולה ופסי פליטה של מים, לצד פס OH* ב־UV. בלהבות פחמימנים נמדדה נטייה גבוהה ליצירת פיח באצטילן בתנאים שנחקרו. בנר פרפין הזוהר הצהוב נובע בעיקר מפיח חם.</p><a href="https://www.sciencedirect.com/science/article/pii/S0010218009000170">ספקטרום מימן</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0010218023004182">מדידות פיח בדלקים</a></div>
+      <div class="evidence-item" style="--evidence-color:var(--blue)"><h3>חישובים על בסיס ספרות ומאזני אטומים</h3><p>צריכת החמצן, קצב הזנת פחמן והאנרגיה המשתחררת בשנייה בבעירה מלאה מחושבים ממשוואות מאוזנות ומאנתלפיות בעירה מקורבות (דלק גזי ותוצרי מים גזיים). פרפין מיוצג על ידי C₂₅H₅₂; הערך שלו מקורב במיוחד.</p><a href="https://webbook.nist.gov/chemistry/">NIST Chemistry WebBook</a></div>
+      <div class="evidence-item" style="--evidence-color:var(--gold)"><h3>השערות וקירובים בסימולציה</h3><p>צורת הלהבה, טמפרטורה מקומית, ריכוזים, זרימה, קצב יצירת פיח ופליטה הם אומדנים, לא תוצאות של פתרון משוואות זרימה וקינטיקה. ההשוואה איכותנית; אין כאן סדרת מדידות באותו מבער לכל ששת הדלקים.</p></div>
+    </div>
+  </section>
+  <details><summary>הנחות המודל ומקורות</summary>
+    <p>כל הדלקים מסופקים כגזים/אדים מאותו מקור עגול קטן ברוחב אופייני של כ־1.7 מ״מ. לא מדמים חימום, אידוי, פתיל, השפעת צפיפות על יציבות או להבה טורבולנטית. טווח הייחוס 2–150 J/s הוא בחירה לימודית ואינו גבול יציבות ניסויי. מחוץ לו מוצגת אקסטרפולציה מסומנת של המודל, שאין להסיק ממנה שלהבה יציבה תתקיים בפועל. בתחום זה גובה המעטפת מכויל ללהבת הייחוס של הפרפין ב־50 J/s ומשתנה לפי דרישת האוויר, דיפוזיה משוערת והזנה בחזקה 0.65; זה קירוב גאומטרי בהשראת תלות אורך להבת דיפוזיה בספיקה, ולא שימוש ישיר בקורלציה של Roper. גובה מעטפת התגובה אינו בהכרח גובה האזור המאיר.</p>
+    <p>ערכי שיא הטמפרטורה שנבחרו כפרמטרים לימודיים (°C): מימן 1850, מתאן 1750, אתאנול 1730, בוטאן 1740, אצטילן 1950, פרפין 1690. אלה אינם טמפרטורות אדיאבטיות מחושבות או מדידות של ששת הדלקים. הטמפרטורה תלויה בהרכב, בערבוב ובאיבוד חום, ולא רק באנרגיה המשתחררת בשנייה. ערך הייחוס לנר מבוסס על אומדן ספקטרלי של כ־1980 K; בספרות מצויים גם ערכים נמוכים יותר. <a href="https://doi.org/10.1016/j.ijleo.2019.02.077">אומדן ספקטרלי של להבת נר</a>.</p>
+    <p>פיח: קצב הזנת אטומי הפחמן כפול מקדם נטייה משוער, מחולק בנפח יחסי ומשוקלל בזמן שהייה ובחמצון בשוליים. מקדמי הנטייה (יחסית לפרפין) שנבחרו לצורך ההדמיה: מימן 0, מתאן 0.08, אתאנול 0.10, בוטאן 0.48, אצטילן 1.45, פרפין 1. אין לראות בהם ערכי YSI ניסויים. מדידות YSI רבות נערכו בהוספת דלק ללהבת מתאן, ולא בלהבות טהורות זהות. <a href="https://pfefferlelab.yale.edu/yield-sooting-index-ysi">מדד YSI</a>.</p>
+    <p>הרכב הגזים מבוסס על ערבוב משוער ומאזן אטומים עם חלוקה מקורבת של פחמן ל־CO₂, CO ופיח. אין מודל מלא של צורוני ביניים או דיסוציאציה. הכוכבית מציינת צורון מעורר, לא ריכוז הרדיקל הכולל. הספקטרום המקומי כולל קרינת פיח לפי חוק פלאנק עם פליטות יחסית הפוכה לאורך הגל ופסים נבחרים של OH* (309), CH* (390,431), C₂* (474,516 נ״מ). במימן אין CH*, C₂* או פיח; רצף כחול חלש ופס מים סביב 716 נ״מ מוצגים בקירוב, ללא טענה למנגנון יחיד של הרצף הכחול. המראה מהצד מתקבל מסכימת האור לאורך קו הראייה. הצבעים ועוצמת הפליטה מחושבים באותן יחידות מודל לכל הדלקים. בגרף ציר העוצמה מותאם לעקומות המוצגות, אך שתי העקומות נשארות באותו סולם; אין נרמול נפרד לכל דלק. העוצמה אינה מכוילת ליחידות פיזיקליות.</p>
+    <p>ערכי אנרגיית בעירה מלאה, בקירוב kJ/mol: H₂ 242; CH₄ 802; C₂H₅OH(g) 1278; n-C₄H₁₀ 2658; C₂H₂ 1256; C₂₅H₅₂(g) כ־15,570. האנרגיה המשתחררת בשנייה מחושבת לפי קצב ההזנה, לא חום שנמדד בפועל.</p>
+    <p>אומדן לפרפין: אנתלפיות ההיווצרות התקניות של האלקאנים הגזיים <bdi>C₁₅H₃₂</bdi> ו־<bdi>C₂₀H₄₂</bdi> הן בהתאמה <bdi>−354.8</bdi> ו־<bdi>−455.8 kJ/mol</bdi> לפי NIST (Prosen and Rossini, 1945). אקסטרפולציה ליניארית לפי מספר אטומי הפחמן נותנת <bdi>ΔfH°(C₂₅H₅₂(g)) ≈ −556.8 kJ/mol</bdi>. לפי חוק הס, עם <bdi>ΔfH°(CO₂(g)) = −393.51</bdi> ו־<bdi>ΔfH°(H₂O(g)) = −241.83 kJ/mol</bdi>, מתקבל <bdi>ΔcH° ≈ −15,568.5 kJ/mol</bdi>; במודל משתמשים בערך המעוגל <bdi>15,570 kJ/mol</bdi> לכמות האנרגיה המשתחררת. זהו חישוב מקורב לחומר המייצג, לא מדידה של תערובת השעווה בנר. <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C629629&amp;Mask=1">נתוני פנטדקאן</a> · <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C112958&amp;Mask=1">נתוני איקוסאן</a>.</p>
+  </details>
+</main>
+<script src="fuel-model.js"></script>
+<script src="flame-core.js"></script>
+<script src="shared/brand.js" defer></script>
+</body>
+</html>
