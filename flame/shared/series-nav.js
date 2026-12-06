@@ -1,5 +1,5 @@
 (function(){"use strict";
-const entries=[["01-candle", "להבת הנר"], ["02-gravity", "עוצמת הכבידה"], ["03-fuels", "סוג הדלק"], ["04-bunsen", "ערבוב מוקדם במבער בונזן"], ["05-wick", "קוטר הפתיל"], ["06-oxygen", "ריכוז החמצן"], ["07-pressure", "לחץ האטמוספרה"], ["08-gases", "הגז המלווה"]];
+const entries=[["01-candle", "להבת הנר"], ["02-gravity", "עוצמת הכבידה"], ["03-fuels", "סוג הדלק"], ["04-bunsen", "ערבוב מוקדם במבער בונזן"], ["05-wick", "קוטר הפתיל"], ["06-oxygen", "ריכוז החמצן"], ["07-pressure", "לחץ האטמוספרה"], ["08-gases", "הגז המלווה"], ["09-flame-tests", "מבחני להבה"]];
 function build(){
  const header=document.querySelector('main > header'); if(!header||document.querySelector('.series-nav'))return;
  const current=location.pathname.split('/').pop(); const idx=entries.findIndex(e=>e[0]+'.html'===current); if(idx<0)return;
