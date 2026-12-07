@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}.lockmsg{color:var(--muted);font-size:.88rem}
+</style>
 <title>מעבדת חוק הס – חישוב מודרך</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -353,7 +354,7 @@ function introHTML(){return `<div class="panel">
  <div class="confirm" id="allBox" hidden style="margin-top:10px"><p>למחוק את כל המדידות, החישובים והתשובות ולהתחיל מההתחלה? השם ובית הספר נשארים.</p><div class="btns"><button class="b" onclick="resetAll()">כן, להתחיל מחדש</button><button class="b alt" onclick="render()">ביטול</button></div></div></div>
 </div>`}
 
-function resetAll(){S.parts={A:freshPart(),B:freshPart(),C:freshPart()};S.calc={A:{},B:{},C:{}};S.calcOk={A:false,B:false,C:false};S.calcFb={};S.hess={cancel:[],cancelOk:false,fbCancel:null,sum:'',c:'',diff:'',ok:false,fb:null};S.disc=['','','',''];hoverX=null;S.tab='A';save();render();window.scrollTo({top:0})}
+function resetAll(){S.parts={A:freshPart(),B:freshPart(),C:freshPart()};S.calc={A:{},B:{},C:{}};S.calcOk={A:false,B:false,C:false};S.calcFb={};S.hess={cancel:[],cancelOk:false,fbCancel:null,sum:'',c:'',diff:'',ok:false,fb:null};S.disc=['','','',''];hoverX=null;hoverLock=false;S.tab='A';save();render();window.scrollTo({top:0})}
 function gateHTML(){return `<div class="panel"><div class="card now" style="position:static;max-width:520px"><h2>לפני שמתחילים</h2>
  <p class="say">רשמו את שמכם. השם יופיע בסיכום שתגישו בסוף.</p>
  <label class="fld" for="gName">שם התלמיד/ה<input type="text" id="gName" autocomplete="name"></label>
@@ -390,7 +391,7 @@ function partHTML(k){const P=PARTS[k],p=S.parts[k];const sk=P.steps[p.step];cons
     </div></div>
   </div>
   <div class="chartbox card" id="chartbox"><canvas class="chart" id="chart" aria-label="גרף טמפרטורה כפונקציה של זמן"></canvas>
-   <p class="hint" id="hov">${p.stopped?'בחרו נקודה בגרף בעכבר או באצבע כדי לקרוא ערכים.':'הגרף מתעדכן בזמן המדידה.'}</p></div>
+   <p class="hint" id="hov">${p.stopped?'העבירו את העכבר על הגרף כדי לקרוא ערכים. לחיצה על הגרף נועלת את הסמן, ולחיצה נוספת משחררת אותו.':'הגרף מתעדכן בזמן המדידה.'}</p></div>
  </div>
  ${run?`<div class="dock" id="dock"><div class="dkinfo"><b class="f" id="dkT">--.- °C</b><span id="dkL"></span></div><button class="b" id="dkBtn" disabled>${sk==='watch'?'■ עצירה':'המשך'}</button></div>`:''}
  </div>`}
@@ -437,7 +438,7 @@ function resultsHTML(k){const p=S.parts[k],r=p.res,ok=p.resOk;const fb=p.fb||{};
   <button class="b go" id="nextTab">${k==='C'?'המשך לחישובים':'המשך ל'+PARTS[k==='A'?'B':'C'].tab} ←</button>`;
  return `<p class="say">המדידה נעצרה. קראו מהגרף שני ערכים ורשמו אותם:</p>
  ${todo([[false,'<b>טמפרטורה התחלתית</b>: הקו הישר לפני הקו המקווקו "הוספה"'],[false,'<b>טמפרטורה מרבית</b>: הנקודה הגבוהה ביותר בגרף']])}
- <p class="hint">בחרו נקודה בגרף בעכבר או באצבע. מתחת לגרף יופיעו כפתורים שרושמים את הערך בשדה המתאים. את <span class="f">ΔT</span> חשבו בעצמכם.${PARTS[k].kind==='solid'?' המסה ששקלתם: <b class="f">'+p.massUsed.toFixed(2)+' g</b>.':''}</p>
+ <p class="hint">בחרו נקודה בגרף בעכבר או באצבע. לחיצה על הגרף נועלת את הסמן, ולחיצה נוספת משחררת אותו. מתחת לגרף יופיעו כפתורים שרושמים את הערך בשדה המתאים. את <span class="f">ΔT</span> חשבו בעצמכם.${PARTS[k].kind==='solid'?' המסה ששקלתם: <b class="f">'+p.massUsed.toFixed(2)+' g</b>.':''}</p>
  <div class="rform">${row('Ti','טמפרטורה התחלתית <span class="f">(°C)</span>')}${row('Tmax','טמפרטורה מרבית <span class="f">(°C)</span>')}${row('dT','שינוי טמפרטורה <span class="f">ΔT (°C)</span>')}</div>
  <button class="b go" id="checkRes">בדיקת התוצאות</button>`;
 }
@@ -491,7 +492,7 @@ function benchSVG(k){const P=PARTS[k],p=S.parts[k];const sk=P.steps[p.step];
 
 /* ---------- chart ---------- */
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
-let hoverX=null;
+let hoverX=null,hoverLock=false;
 function fillBtns(k){const P=PARTS[k],p=S.parts[k];if(P.steps[p.step]!=='done'||p.resOk)return '';
  return `<span class="btns" style="margin-top:6px"><button class="chip" data-fill="Ti">רשמו כטמפרטורה התחלתית</button><button class="chip" data-fill="Tmax">רשמו כטמפרטורה מרבית</button></span>`}
 function drawChart(k){const cv=$('#chart');if(!cv)return;const p=S.parts[k];
@@ -515,8 +516,8 @@ function drawChart(k){const cv=$('#chart');if(!cv)return;const p=S.parts[k];
  if(hoverX!=null&&p.stopped&&d.length){const t=(hoverX-L)/(W-L-R)*tmax;let best=d[0];for(const q of d)if(Math.abs(q[0]-t)<Math.abs(best[0]-t))best=q;
   const x=X(best[0]),y=Y(best[1]);c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.moveTo(x,T);c.lineTo(x,H-B);c.stroke();c.fillStyle=ink;c.beginPath();c.arc(x,y,4,0,7);c.fill();
   const lab=`t = ${best[0]} s   T = ${best[1].toFixed(2)} °C`;c.font='12px "IBM Plex Mono", monospace';const tw=c.measureText(lab).width+12;let bx=Math.min(Math.max(x-tw/2,L),W-R-tw);
-  c.fillStyle=cssv('--paper');c.strokeStyle=line;c.fillRect(bx,T+14,tw,20);c.strokeRect(bx,T+14,tw,20);c.fillStyle=ink;c.textAlign='left';c.fillText(lab,bx+6,T+28);
-  window._sel=best;const h=$('#hov');if(h)h.innerHTML=`נקודה נבחרת: <span class="f">t = ${best[0]} s, T = ${best[1].toFixed(2)} °C</span>`+fillBtns(k);}
+  c.fillStyle=cssv('--paper');c.strokeStyle=hoverLock?acc:line;c.lineWidth=hoverLock?2:1;c.fillRect(bx,T+14,tw,20);c.strokeRect(bx,T+14,tw,20);c.lineWidth=1;c.fillStyle=ink;c.textAlign='left';c.fillText(lab,bx+6,T+28);
+  window._sel=best;const h=$('#hov');if(h)h.innerHTML=`נקודה נבחרת: <span class="f">t = ${best[0]} s, T = ${best[1].toFixed(2)} °C</span>`+(hoverLock?' <span class="lockmsg">· הסמן נעול. לחצו שוב על הגרף כדי לשחרר אותו.</span>':' <span class="lockmsg">· לחצו על הגרף כדי לנעול את הסמן.</span>')+fillBtns(k);}
 }
 
 /* ---------- simulation ---------- */
@@ -563,9 +564,9 @@ function bindPart(k){const P=PARTS[k],p=S.parts[k];const A=$('#action');
  document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.spd;save();document.querySelectorAll('[data-spd]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('#reset').onclick=()=>{$('#resetBox').hidden=false;$('#reset').hidden=true;$('#resetYes').focus()};
  $('#resetNo').onclick=()=>{$('#resetBox').hidden=true;$('#reset').hidden=false};
- $('#resetYes').onclick=()=>{S.parts[k]=freshPart();S.calcOk[k]=false;S.calc[k]={};if(S.calcFb)S.calcFb[k]={};S.hess.ok=false;S.hess.fb=null;hoverX=null;save();render();window.scrollTo({top:0})};
- const cv=$('#chart');const hov=e=>{if(!p.stopped)return;const r=cv.getBoundingClientRect();hoverX=e.clientX-r.left;drawChart(k)};
- cv.addEventListener('pointermove',hov);cv.addEventListener('pointerdown',hov);
+ $('#resetYes').onclick=()=>{S.parts[k]=freshPart();S.calcOk[k]=false;S.calc[k]={};if(S.calcFb)S.calcFb[k]={};S.hess.ok=false;S.hess.fb=null;hoverX=null;hoverLock=false;save();render();window.scrollTo({top:0})};
+ const cv=$('#chart');const hov=e=>{if(!p.stopped||hoverLock)return;const r=cv.getBoundingClientRect();hoverX=e.clientX-r.left;drawChart(k)};
+ cv.addEventListener('pointermove',hov);cv.addEventListener('pointerdown',e=>{if(!p.stopped)return;if(hoverLock){hoverLock=false;hov(e)}else{hov(e);hoverLock=hoverX!=null;drawChart(k)}});
  const sk=P.steps[p.step];
  const dk=$('#dkBtn');if(dk)dk.onclick=()=>{const b2=$(sk==='watch'?'#stopBtn':'#stableBtn');if(b2)b2.click()};
  $('#hov').onclick=e=>{const b2=e.target.closest('[data-fill]');if(!b2||!window._sel)return;const f=b2.dataset.fill,v=window._sel[1].toFixed(2);
