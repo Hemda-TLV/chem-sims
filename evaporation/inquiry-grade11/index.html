@@ -1005,27 +1005,28 @@ $('gResetY').onclick=()=>{const lv=S.level;S=fresh();S.level=lv;save();$('gReset
 /* ---------- submission ---------- */
 function subItems(){const d=doneSlots();return [[!!S.name.trim(),'שם','sub'],[S.rq.ok,'שאלת חקר והשערה','plan'],[d.length>=2,'לפחות שתי מערכות שנמדדו','exp'],[!!S.rg.built,'גרף התוצאות','res'],[conclDone(),'ניתוח, מסקנות ודיון','res']];}
 function reportHTML(img){
+  const MISS='<span style="color:#c00000;font-weight:bold">[חסר]</span>';
   const r=S.rq,d=doneSlots(),sens=S.sensor,X=XV.find(v=>v.k===S.rg.x),Y=YV.find(v=>v.k===S.rg.y);
   const used=HINTS.filter(h=>S.hints.some(u=>u.id===h.id));
   const rows=d.map(o=>{const l=LIQ[o.s.cond.liq];return allRuns(o.s).map((dd,j)=>{const m=mStats(dd,l);return `<tr><td>${slotName(o.i)}</td><td>${j+1}</td><td>${f2(m.m0)}</td><td>${f2(m.dm)}</td>${G11()?`<td>${m.nmol.toFixed(2)}</td>`:''}${sens?`<td>${m.drop==null?'—':m.drop.toFixed(1)}</td>`:''}</tr>`;}).join('')+(allRuns(o.s).length>1?(()=>{const st=stats(o.s);return `<tr><td>${slotName(o.i)}</td><td><b>ממוצע (טווח)</b></td><td>${f2(st.m0.mean)}</td><td>${st.dm.mean.toFixed(2)} (${st.dm.range.toFixed(2)})</td>${G11()?`<td>${st.nmol.mean.toFixed(2)} (${st.nmol.range.toFixed(2)})</td>`:''}${sens?`<td>${st.drop?st.drop.mean.toFixed(1)+' ('+st.drop.range.toFixed(1)+')':'—'}</td>`:''}</tr>`;})():'');}).join('');
   const fit=S.rg.built&&X&&!X.cat&&S.rg.trend!=='none'?fitRG(rgPoints()):null;
   return `<h1>חקר: אידוי נוזלים</h1>
   <p>מגישים: ${esc(S.name)}${S.partners.trim()?', '+esc(S.partners):''}${S.school.trim()?' · '+esc(S.school):''}<br>${esc(new Date(S.date).toLocaleDateString('he-IL'))}</p>
-  <h2>שאלת החקר</h2><p><b>${r.ok?esc(r.q):'—'}</b></p>
+  <h2>שאלת החקר</h2><p><b>${r.ok?esc(r.q):MISS}</b></p>
   ${r.ok?`<p>המשתנה הבלתי תלוי: ${XV.find(v=>v.k===r.iv).n}<br>המשתנה התלוי: ${YV.find(v=>v.k===r.dv).n}<br></p>`:''}
   ${S.pre.done?`<h2>ניסוי מקדים</h2><p>השערה: ${esc(S.pre.pred)}. תוצאה: מסת האתאנול ירדה מ־${f2(S.pre.m0)} g ל־${f2(S.pre.m1)} g בתוך 2 דקות.</p><p>${esc(S.pre.ans)}</p>`:''}
-  <h2>השערה ונימוק</h2><p>${esc(r.hyp)||'—'}</p>
+  <h2>השערה ונימוק</h2><p>${esc(r.hyp)||MISS}</p>
   <h2>טבלת המערכות</h2><table><thead><tr><th>מערכת</th><th>${S.rq.iv?esc(FN[IVF[S.rq.iv]]):'משתנה בלתי תלוי'} (משתנה בלתי תלוי)</th></tr></thead><tbody>${S.slots.map((x,i)=>`<tr><td>${x.ctl?'בקרה':i+1}</td><td>${S.rq.iv?esc(factPlain(IVF[S.rq.iv],IVF[S.rq.iv]==='liq'?x.cond.liq:IVF[S.rq.iv]==='d'?VES[x.cond.ves].d:IVF[S.rq.iv]==='h'?VES[x.cond.ves].h:x.cond[IVF[S.rq.iv]])):''}</td></tr>`).join('')}</tbody></table>
-  <p>גורמים קבועים: ${S.rq.iv?constantsText().replace(/class="ltr"/g,'dir="ltr"'):'—'}</p>${S.plan.cSel?`<p><b>חשיבות גורם קבוע (${esc(S.plan.cSel)}):</b> ${esc(S.plan.cWhy)}</p>`:''}
+  <p>גורמים קבועים: ${S.rq.iv?constantsText().replace(/class="ltr"/g,'dir="ltr"'):MISS}</p>${S.plan.cSel?`<p><b>חשיבות גורם קבוע (${esc(S.plan.cSel)}):</b> ${esc(S.plan.cWhy)}</p>`:''}
   ${G11()&&S.plan.ctl.type?`<p><b>בקרה:</b> ${esc(ctlText())}<br><b>נימוק לבחירת הבקרה:</b> ${esc(S.plan.ctl.why)}</p>`:''}
   <p>${G11()?methodText():`בכל מערכת נמזגו ${VOL} mL נוזל, והמסה נמדדה במשך ${S.dur} דקות.`}</p>
   <h2>תוצאות</h2>${S.rg.title.trim()?`<p style="text-align:center"><b>${esc(S.rg.title)}</b></p>`:''}<table><thead><tr><th>מערכת</th><th>מדידה</th><th>מסה התחלתית (g)</th><th>מסת הנוזל שהתאדה בתוך ${S.dur} דקות (g)</th>${G11()?'<th>מספר המולים שהתאדו (mmol)</th>':''}${sens?`<th>ירידת הטמפרטורה לאחר ${S.dur} דקות (°C)</th>`:''}</tr></thead><tbody>${rows}</tbody></table>
-  ${S.rg.built?`<h2>גרף התוצאות</h2><p style="text-align:center">${img?`<img src="${img}" width="600" alt="${esc(S.rg.title)}">`:''}</p>${fit&&fit.txt?`<p dir="ltr" style="text-align:center">קו מגמה: ${fit.txt}</p>`:''}${S.rg.rep==='mean'&&d.some(o=>stats(o.s).n>1)?'<p>בגרף מוצגים הממוצעים, והקווים האנכיים מראים את הטווח.</p>':''}`:''}
-  ${S.rg.kind?`<p><b>סוג הגרף:</b> ${S.rg.kind==='bar'?'גרף עמודות':'גרף פיזור'}. ${esc(S.rg.why)}</p>`:''}<h2>ניתוח התוצאות</h2><p>${esc(r.trend)||'—'}</p><h2>הסבר התוצאות</h2><p>${esc(r.expl)||'—'}</p>
-  <h2>מסקנות</h2><p>${esc(r.concl)||'—'}</p><p>ההשערה ${esc(r.sup)||'—'}.</p>
+  ${S.rg.built?`<h2>גרף התוצאות</h2><p style="text-align:center">${img?`<img src="${img}" width="600" alt="${esc(S.rg.title)}">`:MISS}</p>${fit&&fit.txt?`<p dir="ltr" style="text-align:center">קו מגמה: ${fit.txt}</p>`:''}${S.rg.rep==='mean'&&d.some(o=>stats(o.s).n>1)?'<p>בגרף מוצגים הממוצעים, והקווים האנכיים מראים את הטווח.</p>':''}`:`<h2>גרף התוצאות</h2><p>${MISS}</p>`}
+  ${S.rg.kind?`<p><b>סוג הגרף:</b> ${S.rg.kind==='bar'?'גרף עמודות':'גרף פיזור'}. ${esc(S.rg.why)}</p>`:''}<h2>ניתוח התוצאות</h2><p>${esc(r.trend)||MISS}</p><h2>הסבר התוצאות</h2><p>${esc(r.expl)||MISS}</p>
+  <h2>מסקנות</h2><p>${esc(r.concl)||MISS}</p><p>ההשערה ${esc(r.sup)||MISS}.</p>
   <h2>דיון</h2>${execSummary().length?`<p><b>ביצוע לפי התכנון:</b></p><ul>${execSummary().map(([,t])=>`<li>${t}</li>`).join('')}</ul>`:''}
-  <p><b>גורמי שגיאה:</b> ${esc(r.err)||'—'}</p><p><b>${G11()?'תוקף המסקנות':'מגבלות הניסוי'}:</b> ${esc(r.valid)||'—'}</p><p><b>מודל ומציאות:</b> ${esc(r.model)||'—'}</p>
-  <h2>שאלות חדשות</h2><ol>${r.nq.map((q,k)=>`<li>${esc(q)}${r.nqRQ===String(k)?' (שאלת חקר)':''}</li>`).join('')}</ol>
+  <p><b>גורמי שגיאה:</b> ${esc(r.err)||MISS}</p><p><b>${G11()?'תוקף המסקנות':'מגבלות הניסוי'}:</b> ${esc(r.valid)||MISS}</p><p><b>מודל ומציאות:</b> ${esc(r.model)||MISS}</p>
+  <h2>שאלות חדשות</h2><ol>${r.nq.map((q,k)=>`<li>${esc(q)||MISS}${r.nqRQ===String(k)?' (שאלת חקר)':''}</li>`).join('')}</ol>
   <h2>שימוש ברמזים</h2><p>${used.length?'נעשה שימוש ברמזים: '+used.map(h=>h.t).join(', ')+'.':'לא נעשה שימוש ברמזים.'}</p>`;
 }
 function reportText(){const div=document.createElement('div');div.innerHTML=reportHTML('');div.querySelectorAll('tr').forEach(tr=>tr.replaceWith(document.createTextNode([...tr.children].map(c=>c.textContent).join(' | ')+'\n')));
@@ -1033,7 +1034,7 @@ function reportText(){const div=document.createElement('div');div.innerHTML=repo
 function graphImg(){if(!S.rg.built)return '';const c=document.createElement('canvas');drawRG(c,{W:900,H:570});return c.toDataURL('image/png');}
 function renderSub(){
   const it=subItems();
-  $('subCard').innerHTML=`<h2>הגשה</h2><p>ההגשה אינה חובה. אם המורה ביקש להגיש, מלאו את הפרטים והעתיקו את הסיכום.</p>
+  $('subCard').innerHTML=`<h2>הגשה</h2><p>ההגשה אינה חובה. אם המורה ביקש להגיש, מלאו את הפרטים והעתיקו את הסיכום. מה שחסר מסומן בסיכום באדום.</p>
    <label class="f" for="sName">שם מלא</label><input type="text" id="sName" value="${esc(S.name)}">
    <label class="f" for="sPart">שמות השותפים (אם יש)</label><input type="text" id="sPart" value="${esc(S.partners)}">
    <label class="f" for="sSch">בית ספר</label><input type="text" id="sSch" value="${esc(S.school)}">
