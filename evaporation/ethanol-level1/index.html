@@ -603,7 +603,6 @@ function checkRes(){
   if(r.gx!=='זמן על המאזניים'||r.gy!=='מסת האתאנול')fb.push('בגרף, המשתנה הבלתי תלוי נמצא על הציר האופקי (ציר x), והמשתנה התלוי על הציר האנכי (ציר y).');
   if(!/מס/.test(r.gtitle)||!/זמן/.test(r.gtitle))fb.push('כותרת הגרף צריכה לציין את שני המשתנים.');
   if(!r.style)fb.push('בחרו כיצד לסמן את המדידות בגרף.');
-  else if(r.style==='נקודות מחוברות בקו')fb.push('לא מחברים את נקודות המדידה בקו. אפשר לסמן נקודות בלבד, או להוסיף קו מגמה.');
   r.fb=fb;r.ok=!fb.length;save();
 }
 function renderRes(){
@@ -672,9 +671,9 @@ function drawGraph(cv,opts={}){
   g.strokeStyle=col('--ink');g.beginPath();g.moveTo(P.l,P.t);g.lineTo(P.l,H-P.b);g.lineTo(W-P.r,H-P.b);g.stroke();
   g.fillStyle=col('--ink');g.font=`600 ${13*k}px Assistant, Arial`;g.textAlign='center';g.direction='rtl';
   const lab=v=>v==='זמן על המאזניים'?hT():v==='מסת האתאנול'?hM():'';
-  g.fillText(lab(r.gx)||'ציר x',(P.l+W-P.r)/2,H-12*k);
-  g.save();g.translate(16*k,(P.t+H-P.b)/2);g.rotate(-Math.PI/2);g.fillText(lab(r.gy)||'ציר y',0,0);g.restore();
-  g.font=`700 ${15*k}px Rubik, Assistant, Arial`;g.fillText(r.gtitle||'כותרת הגרף',W/2,24*k);g.direction='ltr';
+  g.fillText(lab(r.gx)||(opts.report?'[חסר]':'ציר x'),(P.l+W-P.r)/2,H-12*k);
+  g.save();g.translate(16*k,(P.t+H-P.b)/2);g.rotate(-Math.PI/2);g.fillText(lab(r.gy)||(opts.report?'[חסר]':'ציר y'),0,0);g.restore();
+  g.font=`700 ${15*k}px Rubik, Assistant, Arial`;g.fillText(r.gtitle||(opts.report?'[חסר]':'כותרת הגרף'),W/2,24*k);g.direction='ltr';
   const pp=pts.map(p=>[X(swap?p[1]:p[0]),Y(swap?p[0]:p[1])]);
   if(r.style==='נקודות מחוברות בקו'){g.strokeStyle=col('--acc');g.lineWidth=2*k;g.beginPath();pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();}
   if(r.style==='נקודות עם קו מגמה'&&pts.length>1){const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;}
@@ -687,8 +686,13 @@ function drawGraph(cv,opts={}){
       g.fillStyle=col('--card');g.globalAlpha=.85;g.fillRect(tx-bw+6*k,ty-15*k,bw,38*k);g.globalAlpha=1;
       g.fillStyle=col('--ink');g.fillText(eq,tx,ty);g.fillText(r2t,tx,ty+17*k);}}
   g.fillStyle=col('--acc');for(const [x,y] of pp){g.beginPath();g.arc(x,y,4.5*k,0,7);g.fill();}
+  if(r.style==='נקודות מחוברות בקו'){const L1='חיבור נקודות בקו לא מקובל.',L2='אם הגרף נראה לינארי, אפשר להעביר קו מגמה.';
+    g.font=`600 ${12.5*k}px Assistant, Arial`;g.direction='rtl';g.textAlign='right';
+    const bw=Math.max(g.measureText(L1).width,g.measureText(L2).width)+20*k,bh=44*k,bx=P.l+10*k,by=H-P.b-bh-10*k;
+    g.fillStyle=light?'#fdf1d8':cssv('--warn-bg');g.fillRect(bx,by,bw,bh);g.strokeStyle=light?'#b07800':cssv('--warn');g.lineWidth=1.5*k;g.strokeRect(bx,by,bw,bh);
+    g.fillStyle=light?'#6b4500':cssv('--warn');g.fillText(L1,bx+bw-10*k,by+18*k);g.fillText(L2,bx+bw-10*k,by+36*k);g.direction='ltr';}
 }
-function graphCanvas(W,H){const c=document.createElement('canvas');drawGraph(c,{W,H});return c;}
+function graphCanvas(W,H){const c=document.createElement('canvas');drawGraph(c,{W,H,report:true});return c;}
 
 /* ---------- analysis ---------- */
 function renderAna(){
@@ -749,21 +753,28 @@ function renderDisc(){
 /* ---------- report ---------- */
 const nl=s=>esc(s).replace(/\n/g,'<br>');
 function reportHTML(img){
-  const r=S.res,a=S.ana,d=S.disc;
+  const r=S.res,a=S.ana,d=S.disc,TD='border:1px solid #888;padding:5px;vertical-align:top;text-align:right',TH='border:1px solid #888;padding:5px;background:#eee;text-align:right',TC='border:1px solid #888;padding:5px;text-align:center';
+  const MISS='<span style="color:#c00000;font-weight:bold">[חסר]</span>',NOK=t=>`<span style="color:#c00000;font-size:10pt">${t}</span>`;
+  const T=v=>filled(v)?nl(v):MISS,E=v=>filled(v)?esc(v):MISS;
+  const num=(val,ok,txt)=>!filled(val)?`<p>${txt}: ${MISS}</p>`:`<p>${txt}: ${esc(val)}${ok?'':' '+NOK('(לא אושר בבדיקה)')}</p>`;
+  const rd=S.readings&&S.readings.length?tMin(lastRead()).toFixed(1):'?';
   return `<h1>ניסוי רמה 1: אידוי אתאנול</h1>
   <p>מגישים: ${esc(S.name)}${filled(S.partners)?', '+esc(S.partners):''}${filled(S.school)?' · '+esc(S.school):''}<br>${esc(new Date(S.date).toLocaleDateString('he-IL'))}</p>
-  <p>${nl(S.intro)}</p>
-  <h2>שאלת החקר</h2><p>${esc(S.res.rq)||'—'}</p>
+  <p>${T(S.intro)}</p>
+  <h2>שאלת החקר</h2><p>${E(r.rq)}</p>
   <h2>תצפיות ופרשנות</h2>
-  <table dir="rtl" border="1" cellpadding="5" width="640" cellspacing="0" style="border-collapse:collapse;border:1px solid #888;width:480pt;max-width:100%;font-family:Arial;font-size:11pt"><colgroup><col width="100"><col width="150"><col width="195"><col width="195"></colgroup><thead><tr><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right;width:75pt">מערכת</th><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right;width:112pt">פעולות</th><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right;width:146pt">תצפית</th><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right;width:146pt">פרשנות</th></tr></thead><tbody>${ROWS.map(x=>`<tr><td style="border:1px solid #888;padding:5px;vertical-align:top;text-align:right">${x.sys}</td><td style="border:1px solid #888;padding:5px;vertical-align:top;text-align:right">${nl(S.act[x.k])}</td><td style="border:1px solid #888;padding:5px;vertical-align:top;text-align:right">${nl(S.obs[x.k])}</td><td style="border:1px solid #888;padding:5px;vertical-align:top;text-align:right">${nl(S.interp[x.k])}</td></tr>`).join('')}</tbody></table>
-  <p><b>ניסוח התהליך (${esc(S.eq.proc||'—')}):</b></p><p dir="ltr" style="text-align:center">${S.eq.ok?eqHTML():'—'}</p>
-  <h2>תוצאות</h2><p><b>${esc(r.ttitle)}</b></p>
-  <table dir="rtl" align="center" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border:1px solid #888;margin:0 auto;font-family:Arial;font-size:11pt"><thead><tr><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right">${esc(hT())}</th><th style="border:1px solid #888;padding:5px;background:#eee;text-align:right">${esc(hM())}</th></tr></thead><tbody>${data().map(([t,m])=>`<tr><td style="border:1px solid #888;padding:5px;text-align:center">${t}</td><td style="border:1px solid #888;padding:5px;text-align:center">${f2(m)}</td></tr>`).join('')}</tbody></table>
-  <p style="text-align:center">${img?`<img src="${img}" width="600" alt="${esc(r.gtitle)}">`:''}</p>
-  <h2>ניתוח התוצאות</h2><p>${nl(a.trend)}</p>${a.lostOk?`<p>מסת האתאנול שעזבה את הצלחת עד המדידה האחרונה (${tMin(lastRead()).toFixed(1)} דקות): ${esc(f2(parseNum(a.lost)))} גרם.</p>`:''}${a.rateOk?`<p>בממוצע, ${esc(a.rate)} גרם בכל דקה.</p>`:''}${filled(a.pred)?`<p>תחזית: ${esc(a.pred)} דקות. ${nl(a.predWhy)}</p>`:''}
-  <h2>הסבר התוצאות</h2><p>${nl(a.expl)}</p>
-  <h2>מסקנות</h2><p>${nl(a.concl)}</p>
-  <h2>דיון מסכם</h2><p>${nl(d.acc)}</p><p>${nl(d.err)}</p><p>${nl(d.lim)}</p>`;
+  <table dir="rtl" border="1" cellpadding="5" width="640" cellspacing="0" style="border-collapse:collapse;border:1px solid #888;width:480pt;max-width:100%;font-family:Arial;font-size:11pt"><colgroup><col width="100"><col width="150"><col width="195"><col width="195"></colgroup><thead><tr><th style="${TH};width:75pt">מערכת</th><th style="${TH};width:112pt">פעולות</th><th style="${TH};width:146pt">תצפית</th><th style="${TH};width:146pt">פרשנות</th></tr></thead><tbody>${ROWS.map(x=>`<tr><td style="${TD}">${x.sys}</td><td style="${TD}">${T(S.act[x.k])}</td><td style="${TD}">${T(S.obs[x.k])}</td><td style="${TD}">${T(S.interp[x.k])}</td></tr>`).join('')}</tbody></table>
+  <p><b>ניסוח התהליך${filled(S.eq.proc)?' ('+esc(S.eq.proc)+')':''}:</b></p><p dir="ltr" style="text-align:center">${S.eq.ok?eqHTML():MISS}</p>
+  <h2>תוצאות</h2><p><b>${E(r.ttitle)}</b></p>
+  <table dir="rtl" align="center" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border:1px solid #888;margin:0 auto;font-family:Arial;font-size:11pt"><thead><tr><th style="${TH}">${esc(hT())}</th><th style="${TH}">${esc(hM())}</th></tr></thead><tbody>${data().map(([t,m])=>`<tr><td style="${TC}">${t}</td><td style="${TC}">${f2(m)}</td></tr>`).join('')}</tbody></table>
+  <p style="text-align:center">${img?`<img src="${img}" width="600" alt="${esc(r.gtitle||'גרף')}">`:MISS}</p>${img&&!r.ok?`<p style="text-align:center">${NOK('הגרף לא עבר את הבדיקה בסימולציה.')}</p>`:''}
+  <h2>ניתוח התוצאות</h2><p>${T(a.trend)}</p>
+  ${num(a.lost,a.lostOk,`מסת האתאנול שעזבה את הצלחת עד המדידה האחרונה (${rd} דקות), בגרם`)}
+  ${num(a.rate,a.rateOk,'מסת האתאנול שהתאדתה בממוצע בכל דקה, בגרם')}
+  ${num(a.pred,a.predOk,'תחזית: הזמן מתחילת המדידה עד שכל האתאנול יתאדה, בדקות')}<p>${T(a.predWhy)}</p>
+  <h2>הסבר התוצאות</h2><p>${T(a.expl)}</p>
+  <h2>מסקנות</h2><p>${T(a.concl)}</p>
+  <h2>דיון מסכם</h2><p>${T(d.acc)}</p><p>${T(d.err)}</p><p>${T(d.lim)}</p>`;
 }
 function reportText(){const div=document.createElement('div');div.innerHTML=reportHTML('');
   div.querySelectorAll('tr').forEach(tr=>{tr.replaceWith(document.createTextNode([...tr.children].map(c=>c.innerText||c.textContent).join(' | ')+'\n'));});
@@ -771,7 +782,7 @@ function reportText(){const div=document.createElement('div');div.innerHTML=repo
 function renderSub(){
   const items=()=>[[filled(S.name),'שם','gate'],[tabDone('exp'),'ביצוע הניסוי','exp'],[tabDone('obs'),'טבלת תצפיות ופרשנות וניסוח התהליך','obs'],[S.res.ok,'שאלת החקר, טבלת התוצאות והגרף','res'],[tabDone('ana'),'ניתוח, הסבר ומסקנות','ana'],[tabDone('disc'),'דיון מסכם','disc'],[filled(S.intro),'פסקת פתיחה (בעמוד הזה)','sub']];
   $('subBox').innerHTML=`<div class="card"><h2>הגשה</h2>
-   <p>הדו״ח נבנה מכל מה שכתבתם, במבנה של דו״ח ניסוי ברמה 1.</p>
+   <p>הדו״ח נבנה מכל מה שכתבתם, במבנה של דו״ח ניסוי ברמה 1. מה שחסר מסומן בדו״ח באדום.</p>
    <label class="f" for="sPart">שמות השותפים לקבוצה (אם יש)</label><input type="text" id="sPart" value="${esc(S.partners)}">
    <label class="f" for="sDate">תאריך</label><input type="date" id="sDate" value="${esc(S.date)}" style="max-width:200px">
    <label class="f" for="sIntro">פסקת פתיחה: תארו במשפט או שניים מה עשיתם בניסוי ומה מדדתם.</label><textarea id="sIntro">${esc(S.intro)}</textarea>
@@ -780,13 +791,13 @@ function renderSub(){
    <button class="btn full pulse" id="copyRep">העתקת הדו״ח (כולל טבלאות וגרף)</button>
    <div id="copyFb"></div>
    <details><summary>הצגת הדו״ח</summary><div class="report" id="repPrev" tabindex="0"></div></details></div>`;
-  const refresh=()=>{$('repPrev').innerHTML=reportHTML(S.res.ok?graphCanvas(900,570).toDataURL('image/png'):'');};refresh();
+  const refresh=()=>{$('repPrev').innerHTML=reportHTML(S.readings&&S.readings.length>1?graphCanvas(900,570).toDataURL('image/png'):'');};refresh();
   $('sPart').oninput=e=>{S.partners=e.target.value;save();};$('sDate').oninput=e=>{S.date=e.target.value;save();};
   $('sIntro').oninput=e=>{S.intro=e.target.value;save();renderTabs();};
   const chkHTML=()=>items().map(([ok,t,tab])=>`<li>${ok?'✓':'○'} ${t}${ok?'':tab==='sub'?'':` – <a href="#" data-tab="${tab}">להשלמה</a>`}</li>`).join('');
   ['sPart','sDate','sIntro'].forEach(id=>$(id).addEventListener('change',()=>{refresh();$('chk').innerHTML=chkHTML();}));
   // clean, Word-friendly HTML on the clipboard, for the button and for a manual copy of the preview
-  const cleanHTML=()=>`<div dir="rtl" style="font-family:Arial;direction:rtl;text-align:right">${reportHTML(S.res.ok?graphCanvas(900,570).toDataURL('image/png'):'')}</div>`;
+  const cleanHTML=()=>`<div dir="rtl" style="font-family:Arial;direction:rtl;text-align:right">${reportHTML(S.readings&&S.readings.length>1?graphCanvas(900,570).toDataURL('image/png'):'')}</div>`;
   let forceCopy=false;
   const onCopy=e=>{const sel=getSelection();const inRep=sel.rangeCount&&$('repPrev').contains(sel.getRangeAt(0).commonAncestorContainer);
     if(!forceCopy&&!inRep)return;
