@@ -591,7 +591,6 @@ function checkRes(){
   if(r.gx!=='זמן הבעירה'||r.gy!=='מסת הנר')fb.push('בגרף, המשתנה הבלתי תלוי נמצא על הציר האופקי (ציר x), והמשתנה התלוי על הציר האנכי (ציר y).');
   if(!/מס/.test(r.gtitle)||!/זמן/.test(r.gtitle))fb.push('כותרת הגרף צריכה לציין את שני המשתנים.');
   if(!r.style)fb.push('בחרו כיצד לסמן את המדידות בגרף.');
-  else if(r.style==='נקודות מחוברות בקו')fb.push('לא מחברים את נקודות המדידה בקו. אפשר לסמן נקודות בלבד, או להוסיף קו מגמה.');
   r.fb=fb;r.ok=!fb.length;save();
 }
 function renderRes(){
@@ -675,6 +674,11 @@ function drawGraph(cv,opts={}){
       g.fillStyle=col('--card');g.globalAlpha=.85;g.fillRect(tx-bw+6*k,ty-15*k,bw,38*k);g.globalAlpha=1;
       g.fillStyle=col('--ink');g.fillText(eq,tx,ty);g.fillText(r2t,tx,ty+17*k);}}
   g.fillStyle=col('--acc');for(const [x,y] of pp){g.beginPath();g.arc(x,y,4.5*k,0,7);g.fill();}
+  if(r.style==='נקודות מחוברות בקו'){const L1='חיבור נקודות בקו לא מקובל.',L2='אם הגרף נראה לינארי, אפשר להעביר קו מגמה.';
+    g.font=`600 ${12.5*k}px Assistant, Arial`;g.direction='rtl';g.textAlign='right';
+    const bw=Math.max(g.measureText(L1).width,g.measureText(L2).width)+20*k,bh=44*k,bx=P.l+10*k,by=H-P.b-bh-10*k;
+    g.fillStyle=light?'#fdf1d8':cssv('--warn-bg');g.fillRect(bx,by,bw,bh);g.strokeStyle=light?'#b07800':cssv('--warn');g.lineWidth=1.5*k;g.strokeRect(bx,by,bw,bh);
+    g.fillStyle=light?'#6b4500':cssv('--warn');g.fillText(L1,bx+bw-10*k,by+18*k);g.fillText(L2,bx+bw-10*k,by+36*k);g.direction='ltr';}
 }
 function graphCanvas(W,H){const c=document.createElement('canvas');drawGraph(c,{W,H,report:true});return c;}
 
