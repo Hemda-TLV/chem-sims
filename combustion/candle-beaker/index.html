@@ -607,7 +607,6 @@ function renderRes(){const b=$('resBox');if(S.phase!=='done'){b.innerHTML=needEx
     $('avgFb').innerHTML=r.avgOk?'<div class="status st-ok">✓ הממוצעים והטווחים נכונים</div>':bad.length?`<div class="status st-warn">בדקו שוב: ${bad.join(', ')}. ממוצע: סכום הזמנים חלקי מספר הקבוצות. טווח: הגדול פחות הקטן.</div>`:`<div class="status st-warn">החישוב נכון, אבל עגלו לספרה אחת אחרי הנקודה (כוס ${rnd.join(', ')}).</div>`;save();upd();gCheck();};
   const gCheck=()=>{let fb='';if(!r.gtype||!r.gx||!r.gy){r.gOk=false;$('gFb').innerHTML='';$('chartWrap').hidden=true;return;}
     if(r.gtype==='bar')fb='נפח הכוס הוא משתנה רציף – יש ערכים בין הכוסות. איזה סוג גרף מראה איך זמן הבעירה משתנה עם הנפח?';
-    else if(r.gtype==='line')fb='לא מחברים את הנקודות בקו: אנחנו לא יודעים מה קורה בין המדידות. אפשר להוסיף קו מגמה.';
     else if(r.gx!=='vol'||r.gy!=='time')fb='איזה משתנה שינינו? הוא נמצא על ציר x, והמשתנה שמדדנו על ציר y.';
     r.gOk=!fb&&r.avgOk;$('gFb').innerHTML=fb?`<div class="status st-warn">${fb}</div>`:!r.avgOk?'<div class="status st-info">הגרף יוצג אחרי שהממוצעים ייבדקו.</div>':'';$('chartWrap').hidden=!r.gOk;save();upd();if(r.gOk)drawChart();};
   b.querySelectorAll('[data-gt]').forEach(c=>c.onclick=()=>{r.gtype=c.dataset.gt;b.querySelectorAll('[data-gt]').forEach(x=>x.setAttribute('aria-pressed',x===c));gCheck();});
@@ -628,7 +627,13 @@ function paintChart(cv,pal,withEq){const c=k=>pal?pal[k]:cssv(k);const g=cv.getC
   g.fillText('נפח הכוס (mL)',X(400),H-14);g.fillText('זמן הבעירה של הנר כתלות בנפח הכוס',W/2,24);
   g.save();g.translate(18,Y(ymax/2));g.rotate(-Math.PI/2);g.fillText('זמן בעירה ממוצע (s)',0,0);g.restore();
   g.strokeStyle=c('--muted');g.lineWidth=2;for(const q of pts){g.beginPath();g.moveTo(X(q.x),Y(q.lo));g.lineTo(X(q.x),Y(q.hi));g.stroke();for(const yy of [q.lo,q.hi]){g.beginPath();g.moveTo(X(q.x)-6,Y(yy));g.lineTo(X(q.x)+6,Y(yy));g.stroke();}}
+  if(S.res.gtype==='line'){const sp=[...pts].sort((a,b)=>a.x-b.x);g.strokeStyle=c('--acc');g.lineWidth=2;g.beginPath();sp.forEach((q,i)=>i?g.lineTo(X(q.x),Y(q.y)):g.moveTo(X(q.x),Y(q.y)));g.stroke();}
   g.fillStyle=c('--acc');for(const q of pts){g.beginPath();g.arc(X(q.x),Y(q.y),6,0,7);g.fill();}
+  if(S.res.gtype==='line'){const L1='חיבור נקודות בקו לא מקובל.',L2='אם הגרף נראה לינארי, אפשר להעביר קו מגמה.';
+    g.font='600 15px Assistant, Arial';g.direction='rtl';g.textAlign='right';
+    const bw=Math.max(g.measureText(L1).width,g.measureText(L2).width)+24,bh=52,bx=W-p.r-bw-10,by=H-p.b-bh-10;
+    g.fillStyle=pal?'#fdf1d8':cssv('--warn-bg');g.fillRect(bx,by,bw,bh);g.strokeStyle=pal?'#b07800':cssv('--warn');g.lineWidth=1.5;g.strokeRect(bx,by,bw,bh);
+    g.fillStyle=pal?'#6b4500':cssv('--warn');g.fillText(L1,bx+bw-12,by+21);g.fillText(L2,bx+bw-12,by+42);}
   const F=fit();
   if(S.res.trend&&F){g.setLineDash([8,6]);g.strokeStyle=c('--ink');g.lineWidth=1.5;const x1=Math.max(0,F.x0),x2=800;g.beginPath();g.moveTo(X(x1),Y(F.a*x1+F.b));g.lineTo(X(x2),Y(F.a*x2+F.b));g.stroke();g.setLineDash([]);
     if(F.x0>=0){g.fillStyle=c('--ink');g.beginPath();g.arc(X(F.x0),Y(0),5,0,7);g.fill();}
