@@ -310,7 +310,8 @@ function rateOf(r){ // g/s
   const drive=r.cond.liq==='water'?Math.max(0,pvap(l,r.Tl)-RH*pvap(l,r.amb)):pvap(l,r.Tl);
   const c=drive*l.M/(Rg*Ta),af=AF[r.cond.air|0];
   const hm=HM*r.h*af*Math.pow(l.D/.124,2/3)*Math.pow(v.d/9,-.4),lf=LF*ALF[r.cond.air|0];
-  const hEff=1/(1/hm+lf*head/Dt),film=Math.min(1,Math.max(.1,depth/.03));
+  const rk=S.roomK||(S.roomK=+Math.min(1.65,Math.max(.62,Math.exp(gauss()*.28))).toFixed(3));
+  const hEff=.69*rk/(1/hm+lf*head/Dt),film=Math.min(1,Math.max(.1,depth/.03));
   return hEff*c*A*film;
 }
 function physics(r,dt){
