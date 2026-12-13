@@ -132,8 +132,7 @@ ol.steps li{margin:4px 0}
 @media (max-width:900px){.part{grid-template-areas:"bench" "card" "chart"}.a-card{max-height:none;overflow:visible}}
 #tbodyExp tr.justrec td{background:var(--acc-soft)}
 .sattag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:0 6px;white-space:nowrap}
-table.obs td:nth-child(3),table.obs td:nth-child(4){width:34%}
-table.obs td:nth-child(2){width:20%}
+table.obs td:nth-child(2),table.obs td:nth-child(3){width:42%}
 table.obs textarea{width:100%;box-sizing:border-box}
 </style>
 </head>
@@ -155,12 +154,12 @@ table.obs textarea{width:100%;box-sizing:border-box}
     <h3>חומרים וציוד</h3>
     <ul>
       <li>חיישן מוליכות עם מתג תחום, ומחשב עם תוכנה להצגת המדידות</li>
-      <li>מעמד עם תפסנית להחזקת החיישן</li>
+      <li>עמוד עם תפסנית להחזקת החיישן</li>
       <li>בוחש מגנטי ומגנט ערבוב</li>
       <li>כוס כימית של <span class="ltr">250 mL</span> ומשורה של <span class="ltr">100 mL</span></li>
       <li>מים מזוקקים, <span class="ltr">H<sub>2</sub>O<sub>(l)</sub></span>, ובקבוק שטיפה</li>
       <li>נתרן כלורי, <span class="ltr">NaCl<sub>(s)</sub></span></li>
-      <li>מאזניים בדיוק של <span class="ltr">0.01 g</span>, צלוחית שקילה וכפית</li>
+      <li>מאזניים בדיוק של <span class="ltr">0.01 g</span>, צלוחית שקילה וספטולה</li>
     </ul>
     <h3>סדר העבודה</h3>
     <ol class="steps">
@@ -573,8 +572,8 @@ function renderStep(){OH='';
       <p class="small"><b>3.</b> כשבמשורה ${L('100 mL')}:</p><button class="btn full pulse" id="pour" ${v>0?'':'disabled'}>הנפח מדויק – מזיגה מהמשורה לכוס</button><div id="pourFb"></div>
       <p class="small muted">הבדיקה רק מוודאת שהנפח קרוב ל־${L('100 mL')}.</p>`;}
   }else if(st===5){const ok=S.probeIn&&S.stir&&S.collecting;
-    h+=LAB('חברו את החיישן למעמד וטבלו אותו במים, כך שלא ייגע במגנט. הפעילו את הבוחש במהירות בינונית.');
-    h+=`<p class="small"><b>1.</b> <button class="btn sec sm" id="probe" ${S.probeIn?'disabled':''}>חיבור החיישן למעמד וטבילתו במים</button> ${S.probeIn?'<span class="status st-ok">✓</span>':''}</p>
+    h+=LAB('חברו את החיישן לעמוד וטבלו אותו במים, כך שלא ייגע במגנט. הפעילו את הבוחש במהירות בינונית.');
+    h+=`<p class="small"><b>1.</b> <button class="btn sec sm" id="probe" ${S.probeIn?'disabled':''}>חיבור החיישן לעמוד וטבילתו במים</button> ${S.probeIn?'<span class="status st-ok">✓</span>':''}</p>
     <p class="small"><b>2.</b> <button class="btn sec sm" id="stirOn" ${S.stir?'disabled':''}>הפעלת הבוחש במהירות בינונית</button> ${S.stir?'<span class="status st-ok">✓ הבוחש פועל</span>':''}</p>
     <p class="small" style="margin-top:10px"><b>3.</b> <button class="btn sec sm" id="collect" ${S.collecting||!S.probeIn?'disabled':''}>התחלת המדידה בתוכנה</button> ${S.collecting?'<span class="status st-ok">✓ המדידה פועלת</span>':''}</p>
     <button class="btn full pulse" id="next" ${ok?'':'disabled'}>המשך</button><div class="need" id="need">${ok?'':!S.probeIn?'⚠ כדי להמשיך, טבלו את החיישן במים.':!S.stir?'⚠ כדי להמשיך, הפעילו את הבוחש.':'⚠ כדי להמשיך, התחילו את המדידה בתוכנה.'}</div>`;
@@ -592,8 +591,8 @@ function renderStep(){OH='';
     }else if(n<NP&&!wait&&!nd){
       h+=`<p class="small"><b>מנה ${n+1} מתוך ${NP}.</b> הצלוחית על המאזניים.</p>
       <div class="balrow"><button class="btn sec sm" id="tare">איפוס המאזניים</button></div>
-      <p class="small">הוסיפו מלח לצלוחית בכפית:</p>
-      <div class="balrow"><button class="btn sec sm" data-salt="big" ${tared?'':'disabled'}>כפית</button><button class="btn sec sm" data-salt="small" ${tared?'':'disabled'}>מעט מלח</button><button class="btn sec sm" data-salt="out" ${tared?'':'disabled'}>החזרת מעט מלח</button></div>
+      <p class="small">הוסיפו מלח לצלוחית בספטולה:</p>
+      <div class="balrow"><button class="btn sec sm" data-salt="big" ${tared?'':'disabled'}>ספטולה</button><button class="btn sec sm" data-salt="small" ${tared?'':'disabled'}>מעט מלח</button><button class="btn sec sm" data-salt="out" ${tared?'':'disabled'}>החזרת מעט מלח</button></div>
       ${tared?'':'<div class="status st-info">לפני שמוסיפים מלח, אפסו את המאזניים.</div>'}
       <button class="btn full pulse" id="addSalt" ${tared&&b.salt>0?'':'disabled'}>הוספת המלח מהצלוחית לכוס</button><div id="saltFb"></div>`;
     }else if(wait){h+=`<p class="small">הוספתם את מנה ${n}. עקבו אחרי הקריאה בצג ובגרף. כשאתם מחליטים שהיא מתאימה לרישום, לחצו על "רישום המוליכות".</p><div id="recSlot"></div>`;}
@@ -602,7 +601,7 @@ function renderStep(){OH='';
     if(n>=NP&&recOf(NP))OH+=obsBox('after','תצפית אחרי הניסוי – מה רואים בכוס בסוף? מה הקריאה האחרונה?');
     if(nd&&n<NP)h+=`<div class="need" id="need">${nd}</div>`;
   }
-  h+=`<details><summary>הוראות הניסוי המלאות</summary><ol class="small">${['התבוננו בחומרים ורשמו תצפיות.','כתבו השערה.','חברו את חיישן המוליכות למחשב והפעילו את התוכנה.','כוונו את מתג התחום בחיישן ל־0–20000 µS/cm.','שטפו את החיישן במים מזוקקים.','הכניסו מגנט ערבוב לכוס כימית של 250 mL והניחו אותה על הבוחש המגנטי. מדדו במשורה 100 mL מים מזוקקים והוסיפו אותם לכוס.','חברו את החיישן למעמד וטבלו אותו במים, כך שלא ייגע במגנט. הפעילו את הבוחש במהירות בינונית.','רשמו את המוליכות של המים.','אפסו את המאזניים עם צלוחית השקילה, שקלו 0.1 g נתרן כלורי והוסיפו אותו לכוס.','עקבו אחרי הקריאה. החליטו מתי לרשום את המוליכות, ורשמו את הערך.','חזרו על השקילה והרישום עד שהוספתם בסך הכול 0.5 g.'].map(x=>`<li>${x.replace(/(\d[\d.–]*\s?(?:µS\/cm|mL|g))/g,m=>L(m))}</li>`).join('')}</ol></details>`;
+  h+=`<details><summary>הוראות הניסוי המלאות</summary><ol class="small">${['התבוננו בחומרים ורשמו תצפיות.','כתבו השערה.','חברו את חיישן המוליכות למחשב והפעילו את התוכנה.','כוונו את מתג התחום בחיישן ל־0–20000 µS/cm.','שטפו את החיישן במים מזוקקים.','הכניסו מגנט ערבוב לכוס כימית של 250 mL והניחו אותה על הבוחש המגנטי. מדדו במשורה 100 mL מים מזוקקים והוסיפו אותם לכוס.','חברו את החיישן לעמוד וטבלו אותו במים, כך שלא ייגע במגנט. הפעילו את הבוחש במהירות בינונית.','רשמו את המוליכות של המים.','אפסו את המאזניים עם צלוחית השקילה, שקלו 0.1 g נתרן כלורי והוסיפו אותו לכוס.','עקבו אחרי הקריאה. החליטו מתי לרשום את המוליכות, ורשמו את הערך.','חזרו על השקילה והרישום עד שהוספתם בסך הכול 0.5 g.'].map(x=>`<li>${x.replace(/(\d[\d.–]*\s?(?:µS\/cm|mL|g))/g,m=>L(m))}</li>`).join('')}</ol></details>`;
   box.innerHTML=h;const oc=$('obsCard');if(oc){oc.innerHTML=OH;oc.hidden=!OH;}bindStep();scanShort();renderCtl();
 }
 function renderCtl(){const c=$('benchCtl');if(!c)return;let h='',rh='';
@@ -681,8 +680,8 @@ function renderObs(){const b=$('obsBox');if(S.phase!=='done'){b.innerHTML=needEx
   const rows=[['before','לפני הניסוי','התבוננו במים המזוקקים ובנתרן הכלורי, ומדדנו את המוליכות של המים.'],['during','במהלך הניסוי','הוספנו בכל פעם 0.1 גרם נתרן כלורי לכוס, והבוחש פעל. אחרי כל תוספת רשמנו את המוליכות.'],['after','אחרי הניסוי','בכוס כ־0.5 גרם נתרן כלורי ב־100 מ״ל מים.']];
   const e=S.eq;
   b.innerHTML=`<div class="card"><h2>תצפיות ופרשנות</h2><p class="small">התצפיות שרשמתם בניסוי מופיעות כאן. אפשר לתקן אותן. בעמודת הפרשנות כתבו את ההסבר המדעי של כל תצפית, ברמת החלקיקים.</p>
-  <div class="tablewrap" style="max-height:none"><table class="obs"><thead><tr><th>מערכת</th><th>פעולות</th><th>תצפיות</th><th>פרשנות</th></tr></thead><tbody>
-  ${rows.map(([k,sys,act])=>`<tr><td><b>${sys}</b></td><td data-h="פעולות" class="small">${act}</td><td data-h="תצפיות"><textarea data-ob="${k}">${esc(S.obs[k])}</textarea></td><td data-h="פרשנות"><textarea data-in="${k}">${esc(S.interp[k])}</textarea></td></tr>`).join('')}</tbody></table></div>
+  <div class="tablewrap" style="max-height:none"><table class="obs"><thead><tr><th>מערכת</th><th>תצפיות</th><th>פרשנות</th></tr></thead><tbody>
+  ${rows.map(([k,sys,act])=>`<tr><td><b>${sys}</b></td><td data-h="תצפיות"><textarea data-ob="${k}">${esc(S.obs[k])}</textarea></td><td data-h="פרשנות"><textarea data-in="${k}">${esc(S.interp[k])}</textarea></td></tr>`).join('')}</tbody></table></div>
   <h3>תהליך ההמסה</h3><p class="small">השלימו את מצבי הצבירה ואת המטענים של היונים.</p>
   <div class="eqbox">NaCl${selO('s1',e.s1,STATES)} <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px"><small>H<sub>2</sub>O<sub>(l)</sub></small><span style="font-family:Arial">⟶</span></span> Na<sup>${selO('c2',e.c2,CHG.slice(1))}</sup>${selO('s2',e.s2,STATES)} + Cl<sup>${selO('c3',e.c3,CHG.slice(1))}</sup>${selO('s3',e.s3,STATES)}</div>
   <div class="row"><button class="btn sm" id="eqCheck">בדיקת הניסוח</button>${e.ok?'':`<button class="btn sec sm" id="eqAsk">הצגת הניסוח הנכון</button>`}</div>
