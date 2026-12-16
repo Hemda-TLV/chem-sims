@@ -234,6 +234,8 @@ canvas.chart{height:220px}
 @media print{body.printing-report *{visibility:hidden!important}body.printing-report #report,body.printing-report #report *{visibility:visible!important}
  body.printing-report #report{position:absolute;inset:0 auto auto 0;width:100%;border:0;padding:0}
  body.printing-report .tabs,body.printing-report .dock{display:none!important}}
+input[data-signed]{direction:ltr}.sgn{font:600 1rem/1 var(--sans,inherit);margin-inline-start:4px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;vertical-align:middle}.sgn:disabled{opacity:.4;cursor:default}
+.rrow{grid-template-columns:1fr 7em auto}@media (max-width:640px){table.calc td{grid-template-columns:minmax(0,1fr) 8em auto}}
 </style>
 
 
@@ -474,7 +476,7 @@ function actionHTML(k){const P=PARTS[k],p=S.parts[k],sk=P.steps[p.step];let h=''
 function fmtS(v){return (v>0?'+':'')+v.toFixed(1)}
 function extHTML(){const p=S.parts.C,c=S.calc.C,fb=(S.calcFb.C||{}).dh,ok=S.calcOk.C;
  const h=`<p class="say">חשבו את ${F.dH} של ההמסה באותה דרך חישוב כמו בחלק א׳: 50 גרם מים ו־<span class="f">M<sub>w</sub> = 120.4 g/mol</span>. המסה ששקלתם: <b class="f">${p.massUsed.toFixed(2)} g</b>.</p>
- <div class="rform"><label class="rrow" for="c_C_dh"><span><span class="f">ΔH (kJ/mol)</span></span><input type="number" step="any" inputmode="decimal" id="c_C_dh" value="${esc(c.dh??'')}" ${ok?'disabled':''}><em class="${fb&&fb[0]?'good':'badc'}">${fb?fb[1]:''}</em></label></div>`;
+ <div class="rform"><label class="rrow" for="c_C_dh"><span><span class="f">ΔH (kJ/mol)</span></span><input type="text" inputmode="decimal" autocomplete="off" data-signed id="c_C_dh" value="${esc(c.dh??'')}" ${ok?'disabled':''}><em class="${fb&&fb[0]?'good':'badc'}">${fb?fb[1]:''}</em></label></div>`;
  if(!ok)return h+`<button class="b go" id="checkExt">בדיקת החישוב</button>`;
  return h+`<p class="hint">ההשוואה בין שני המלחים מופיעה מתחת לגרף.</p><button class="b go" id="nextTab">המשך לשאלות הדיון ←</button>`}
 function extCmpHTML(){const dC=num(S.calc.C.dh);
@@ -484,7 +486,7 @@ function extCmpHTML(){const dC=num(S.calc.C.dh);
  if(S.calcOk.B){const dB=dhv('B');h+=`<p style="margin-top:10px">${F.dHhyd} שמתקבל מכל אחד מהם:</p><div class="dhs">${cell('עם המלח הטרי',dA-dB)}${cell('עם המלח שקלט לחות',dC-dB)}</div>`}
  return h+`<p class="hint" style="margin-top:8px">הסבירו את ההבדל בשאלה 6 בדיון.</p>`}
 function resultsHTML(k){const p=S.parts[k],r=p.res,ok=p.resOk;const fb=p.fb||{};
- const row=(f,l)=>`<label class="rrow" for="r_${f}"><span>${l}</span><input type="number" step="0.01" inputmode="decimal" id="r_${f}" value="${esc(r[f])}" ${ok?'disabled':''}><em class="${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</em></label>`;
+ const row=(f,l)=>`<label class="rrow" for="r_${f}"><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" data-signed id="r_${f}" value="${esc(r[f])}" ${ok?'disabled':''}><em class="${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</em></label>`;
  const kindTxt={exo:'אקסותרמית',endo:'אנדותרמית'};
  if(ok)return `<div class="msg ok">✓ התוצאות של ${PARTS[k].ref||PARTS[k].tab} נרשמו.</div>
   <div class="summ"><span>התחלתית <b class="f">${r.Ti} °C</b></span><span>רחוקה ביותר <b class="f">${r.Te} °C</b></span><span><span class="f">ΔT</span> <b class="f">${r.dT} °C</b></span><span>${kindTxt[r.kind]}</span></div>
@@ -682,7 +684,7 @@ function startReaction(k){const p=S.parts[k];
  else{const n=p.mass/JARS.hyd.Mtrue;p.Qtot=-n*MODEL.dH2*p.fdh;
   p.mw+=p.mass*MODEL.waterFrac;p.Csalt=p.mass*(1-MODEL.waterFrac)*MODEL.cpSalt;p.tau=33+Math.random()*12;}
 }
-const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const num=v=>{const x=parseFloat(String(v).trim().replace(/[\u2212\u2012\u2013\u2014\uFE63\uFF0D]/g,'-').replace(',','.'));return isFinite(x)?x:null};
 function checkResults(k){const p=S.parts[k],r=p.res,t=p.truth;const fb={};
  const Ti=num(r.Ti),Te=num(r.Te),dT=num(r.dT),m=num(r.m);
  fb.Ti=Ti==null?[0,'חסר ערך']:(Math.abs(Ti-t.Ti)<=0.15?[1,'✓']:[0,'קראו שוב את הקריאה היציבה לפני ההוספה']);
@@ -702,7 +704,7 @@ function calcHTML(){
  const rows=['A','B'].map(k=>{const p=S.parts[k];const lbl=PARTS[k].lbl;
   if(!p.resOk)return `<tr><th>${lbl}</th><td colspan="5" class="hint">השלימו קודם את ${PARTS[k].tab}</td></tr>`;
   const c=S.calc[k],fb=S.calcFb[k]||{};const ok=S.calcOk[k];
-  return `<tr><th>${lbl}</th>${CF.map(([f,l])=>`<td data-label="${l}"><input type="number" step="any" inputmode="decimal" id="c_${k}_${f}" value="${esc(c[f]??'')}" ${ok?'disabled':''}><span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</span></td>`).join('')}</tr>`}).join('');
+  return `<tr><th>${lbl}</th>${CF.map(([f,l])=>`<td data-label="${l}"><input type="text" inputmode="decimal" autocomplete="off" data-signed id="c_${k}_${f}" value="${esc(c[f]??'')}" ${ok?'disabled':''}><span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</span></td>`).join('')}</tr>`}).join('');
  const info=['A','B'].map(k=>{const p=S.parts[k];if(!p.resOk)return '';
   return `<li>חלק ${PARTS[k].lbl}: <span class="f">ΔT = ${num(p.res.dT).toFixed(2)} °C</span> · מסת ${JARS[PARTS[k].jar].html} ששקלתם: <span class="f">${p.massUsed.toFixed(2)} g</span></li>`}).join('');
  return `<div class="panel">
@@ -753,7 +755,7 @@ function hessHTML(){const h=S.hess;h.cancel=h.cancel||[];const ready=tabDone('ca
  const good=h.d1==='fwd'&&h.d2==='rev';const strike=good&&h.cancelOk;
  const dirChips=(key,cur)=>['fwd','rev'].map(d=>`<button class="chip" data-dir="${key}:${d}" aria-pressed="${cur===d}" ${h.revOk?'disabled':''}>${d==='fwd'?'כמו שהיא':'הפוכה'}</button>`).join('');
  const fb=h.fb||{};
- const inp=(f,dis)=>`<input type="number" step="any" inputmode="decimal" id="h_${f}" value="${esc(h[f]||'')}" ${dis?'disabled':''} style="width:8em;direction:ltr;text-align:center"> <span class="f">kJ/mol</span> <span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}" style="display:inline">${fb[f]?fb[f][1]:''}</span>`;
+ const inp=(f,dis)=>`<input type="text" inputmode="decimal" autocomplete="off" data-signed id="h_${f}" value="${esc(h[f]||'')}" ${dis?'disabled':''} style="width:8em;direction:ltr;text-align:center"> <span class="f">kJ/mol</span> <span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}" style="display:inline">${fb[f]?fb[f][1]:''}</span>`;
  let fbDir='';
  if(h.d1&&h.d2&&!good){
   if(h.d1!=='fwd')fbDir='<div class="msg bad" style="margin-top:8px">בתגובה המבוקשת '+F.anhs+' הוא מגיב. באיזה כיוון של תגובה (1) הוא נמצא בצד המגיבים?</div>';
@@ -950,6 +952,25 @@ bindSubmit=function(){_bindSubmit0();
 
 render();
 
+</script>
+<script>
+/* ---------- sign button: some phone keyboards (Android, iPhone) have no minus key ---------- */
+(function(){
+ const MINUS=/[−‒–—﹣－]/g;
+ function addSign(){
+  document.querySelectorAll('input[data-signed]').forEach(el=>{
+   const nx=el.nextElementSibling;
+   if(nx&&nx.classList.contains('sgn')){if(nx.disabled!==el.disabled)nx.disabled=el.disabled;return}
+   const b=document.createElement('button');b.type='button';b.className='sgn';b.textContent='±';
+   b.title='החלפת סימן: פלוס / מינוס';b.setAttribute('aria-label','החלפת סימן פלוס או מינוס');b.disabled=el.disabled;
+   b.addEventListener('click',()=>{let v=String(el.value).replace(MINUS,'-').trim();
+    v=v.startsWith('-')?v.slice(1):(v.startsWith('+')?'-'+v.slice(1):'-'+v);
+    el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));
+    try{el.focus({preventScroll:true});el.setSelectionRange(v.length,v.length)}catch(e){}});
+   el.after(b)})}
+ new MutationObserver(addSign).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ addSign();
+})();
 </script>
 </body>
 </html>

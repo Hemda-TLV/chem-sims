@@ -219,6 +219,8 @@ canvas.chart{height:220px}
  table.calc td[colspan]::before{content:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input[data-signed]{direction:ltr}.sgn{font:600 1rem/1 var(--sans,inherit);margin-inline-start:4px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;vertical-align:middle}.sgn:disabled{opacity:.4;cursor:default}
+.rrow{grid-template-columns:1fr 7em auto}@media (max-width:640px){table.calc td{grid-template-columns:minmax(0,1fr) 8em auto}}
 </style>
 
 
@@ -431,7 +433,7 @@ function actionHTML(k){const P=PARTS[k],p=S.parts[k],sk=P.steps[p.step];let h=''
  return msgHTML(p.msg)+h;
 }
 function resultsHTML(k){const p=S.parts[k],r=p.res,ok=p.resOk;const fb=p.fb||{};
- const row=(f,l)=>`<label class="rrow" for="r_${f}"><span>${l}</span><input type="number" step="0.01" inputmode="decimal" id="r_${f}" value="${esc(r[f])}" ${ok?'disabled':''}><em class="${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</em></label>`;
+ const row=(f,l)=>`<label class="rrow" for="r_${f}"><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" data-signed id="r_${f}" value="${esc(r[f])}" ${ok?'disabled':''}><em class="${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</em></label>`;
  if(ok)return `<div class="msg ok">✓ התוצאות של ${PARTS[k].tab} נרשמו.</div>
   <div class="summ"><span>התחלתית <b class="f">${r.Ti} °C</b></span><span>מרבית <b class="f">${r.Tmax} °C</b></span><span><span class="f">ΔT</span> <b class="f">${r.dT} °C</b></span></div>
   <button class="b go" id="nextTab">${k==='C'?'המשך לחישובים':'המשך ל'+PARTS[k==='A'?'B':'C'].tab} ←</button>`;
@@ -619,7 +621,7 @@ function startReaction(k){const P=PARTS[k],p=S.parts[k];
  else{const nA=0.50*p.vol/1000,nB=0.50*p.vol2/1000;p.Tw=(p.Tw*p.vol+p.Tb*p.vol2)/(p.vol+p.vol2);p.Qtot=Math.min(nA,nB)*DH_NEU;p.tau=2.5}
  p.stir=true;
 }
-const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+const num=v=>{const x=parseFloat(String(v).trim().replace(/[\u2212\u2012\u2013\u2014\uFE63\uFF0D]/g,'-').replace(',','.'));return isFinite(x)?x:null};
 function checkResults(k){const p=S.parts[k],r=p.res,t=p.truth;const fb={};
  const Ti=num(r.Ti),Tm=num(r.Tmax),dT=num(r.dT),m=num(r.m);
  fb.Ti=Ti==null?[0,'חסר ערך']:(Math.abs(Ti-t.Ti)<=0.15?[1,'✓']:[0,'קראו שוב את הקריאה היציבה לפני ההוספה']);
@@ -638,7 +640,7 @@ function calcHTML(){
  const rows=['A','B','C'].map(k=>{const p=S.parts[k];const lbl={A:'א',B:'ב',C:'ג'}[k];
   if(!p.resOk)return `<tr><th>${lbl}</th><td colspan="5" class="hint">השלימו קודם את ${PARTS[k].tab}</td></tr>`;
   const c=S.calc[k],fb=(S.calcFb||{})[k]||{};const ok=S.calcOk[k];
-  return `<tr><th>${lbl}</th>${CF.map(([f,l])=>`<td data-label="${l}"><input type="number" step="any" inputmode="decimal" id="c_${k}_${f}" value="${esc(c[f]??'')}" ${ok?'disabled':''}><span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</span></td>`).join('')}</tr>`}).join('');
+  return `<tr><th>${lbl}</th>${CF.map(([f,l])=>`<td data-label="${l}"><input type="text" inputmode="decimal" autocomplete="off" data-signed id="c_${k}_${f}" value="${esc(c[f]??'')}" ${ok?'disabled':''}><span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}">${fb[f]?fb[f][1]:''}</span></td>`).join('')}</tr>`}).join('');
  const info=['A','B','C'].map(k=>{const p=S.parts[k];if(!p.resOk)return '';const lbl={A:'א',B:'ב',C:'ג'}[k];
   return `<li>חלק ${lbl}: <span class="f">ΔT = ${num(p.res.dT).toFixed(2)} °C</span>${k!=='B'?` · מסת ${F.NaOH} ששקלתם: <span class="f">${p.massUsed.toFixed(2)} g</span>`:` · <span class="f">50 mL × 0.50 M</span>`}</li>`}).join('');
  return `<div class="panel">
@@ -694,7 +696,7 @@ function hessHTML(){const h=S.hess;h.cancel=Array.isArray(h.cancel)?h.cancel:[];
  if(!ok)return s+'</div>';
  if(!ready)return s+`<div class="card"><p class="hint">כדי להשוות ערכים, השלימו קודם את טבלת החישובים.</p></div></div>`;
  const fb=h.fb||{};
- const inp=(f)=>`<input type="number" step="any" inputmode="decimal" id="h_${f}" value="${esc(h[f]||'')}" ${h.ok?'disabled':''} style="width:8em;direction:ltr;text-align:center"> <span class="f">kJ/mol</span> <span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}" style="display:inline">${fb[f]?fb[f][1]:''}</span>`;
+ const inp=(f)=>`<input type="text" inputmode="decimal" autocomplete="off" data-signed id="h_${f}" value="${esc(h[f]||'')}" ${h.ok?'disabled':''} style="width:8em;direction:ltr;text-align:center"> <span class="f">kJ/mol</span> <span class="fb ${fb[f]&&fb[f][0]?'good':'badc'}" style="display:inline">${fb[f]?fb[f][1]:''}</span>`;
  s+=`<div class="card"><h3>מה הקשר בין תהליך ג לבין סכום התהליכים א ו־ב?</h3>
  <p style="margin-top:8px">לפי חוק הס, <span class="f">ΔH</span> של תהליך ג צריך להיות שווה בקירוב לסכום <span class="f">ΔH</span> של תהליכים א ו־ב. השתמשו בערכים שבמשוואות למעלה והשלימו:</p>
  <div class="reqs" style="margin-top:10px">
@@ -834,5 +836,24 @@ bindSubmit=function(){_bindSubmit0();
 render();
 </script>
 
+<script>
+/* ---------- sign button: some phone keyboards (Android, iPhone) have no minus key ---------- */
+(function(){
+ const MINUS=/[−‒–—﹣－]/g;
+ function addSign(){
+  document.querySelectorAll('input[data-signed]').forEach(el=>{
+   const nx=el.nextElementSibling;
+   if(nx&&nx.classList.contains('sgn')){if(nx.disabled!==el.disabled)nx.disabled=el.disabled;return}
+   const b=document.createElement('button');b.type='button';b.className='sgn';b.textContent='±';
+   b.title='החלפת סימן: פלוס / מינוס';b.setAttribute('aria-label','החלפת סימן פלוס או מינוס');b.disabled=el.disabled;
+   b.addEventListener('click',()=>{let v=String(el.value).replace(MINUS,'-').trim();
+    v=v.startsWith('-')?v.slice(1):(v.startsWith('+')?'-'+v.slice(1):'-'+v);
+    el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));
+    try{el.focus({preventScroll:true});el.setSelectionRange(v.length,v.length)}catch(e){}});
+   el.after(b)})}
+ new MutationObserver(addSign).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+ addSign();
+})();
+</script>
 </body>
 </html>
