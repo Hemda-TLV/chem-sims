@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעקב מוליכות בזמן המסה</title>
+<style>
+:root{
+  --bg:#ffffff; --card:#f7f7f8; --text:#1f2937; --muted:#667085; --border:#d0d5dd;
+  --accent:#2563eb; --accent-bg:#eff6ff; --danger:#dc2626;
+  --s2:#2563eb; --s3:#16a34a; --s4:#d97706; --s5:#9333ea; --s6:#0891b2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.45}
+main{max-width:1080px;margin:0 auto;padding:18px}
+section{border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;background:#fff}
+h1{font-size:1.45rem;margin:0 0 6px}
+h2{font-size:1.08rem;margin:0 0 10px}
+.small{font-size:.88rem}.tiny{font-size:.77rem}.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border-radius:12px;padding:15px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:#fff}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.choice:has(input:disabled){opacity:.48}
+.choice input{width:18px;height:18px}
+.ion{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.ion sup{font-size:.72em;line-height:0;vertical-align:super}
+label.range{display:block}
+.range-head{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;margin-bottom:4px}
+input[type=range]{width:100%}
+button{font:inherit;color:inherit;background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 15px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{border:2px solid var(--accent);background:var(--accent-bg);font-weight:700;font-size:1.08rem;padding:11px 28px}
+.mini-start{margin-top:10px;min-height:36px;border-color:var(--accent);background:var(--accent-bg);font-weight:600}
+.runbar{border:1px solid var(--border);border-radius:13px;padding:13px;background:var(--card);margin-top:15px}
+.alert{border:2px solid var(--danger);border-radius:12px;padding:13px;text-align:center;font-size:1.14rem;font-weight:700;color:var(--danger);margin-top:14px}
+.hidden{display:none!important}
+.measure-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.meter{text-align:left;direction:ltr}
+.meter-value{font-family:Consolas,monospace;font-size:1.25rem;font-weight:700}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:8px}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table{width:100%;min-width:850px;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}
+.processing-grid{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:15px}
+select{width:100%;border:1px solid var(--border);border-radius:9px;padding:9px;background:#fff;font:inherit}
+.wording{background:var(--card);border-radius:9px;padding:12px;font-size:.9rem;color:var(--muted)}
+.placeholder{border:1px dashed var(--border);border-radius:9px;padding:18px;text-align:center;font-size:.9rem;color:var(--muted);margin-top:14px}
+.note{margin-top:4px;font-size:.76rem;color:var(--muted)}
+.section-title{font-weight:700;margin-bottom:10px}
+@media(max-width:760px){
+  .grid-3,.grid-2,.processing-grid{grid-template-columns:1fr}
+  main{padding:10px}
+  section{padding:14px}
+}
+</style>
+</head>
+<body>
+<main id="app">
+<section>
+  <div class="between">
+    <div>
+      <h1>תכנון החקר</h1>
+      <div class="small muted">השינוי הראשון באחד המשתנים קובע אותו כמשתנה הבלתי תלוי. כל שאר המשתנים ננעלים.</div>
+    </div>
+    <button id="resetTop" type="button">איפוס ניסוי החקר</button>
+  </div>
+
+  <div id="ivAlert" class="alert hidden"></div>
+
+  <div style="margin-top:18px">
+    <div class="section-title">תנאי הניסוי</div>
+    <div class="grid-3">
+      <label id="var-temp" class="range">
+        <span class="range-head"><span>טמפרטורה</span><output id="tempOut">25 °C</output></span>
+        <input id="temp" data-var="temp" type="range" min="10" max="45" step="1" value="25">
+      </label>
+      <label id="var-vol" class="range">
+        <span class="range-head"><span>נפח המים</span><output id="volOut">250 mL</output></span>
+        <input id="vol" data-var="vol" type="range" min="100" max="500" step="25" value="250">
+      </label>
+      <label id="var-mass" class="range">
+        <span class="range-head"><span>כמות החומר</span><output id="massOut">1.00 g</output></span>
+        <input id="mass" data-var="mass" type="range" min=".2" max="3" step=".1" value="1">
+      </label>
+      <label id="var-rpm" class="range">
+        <span class="range-head"><span>מהירות הערבוב</span><output id="rpmOut">300 סל״ד</output></span>
+        <input id="rpm" data-var="rpm" type="range" min="0" max="600" step="50" value="300">
+      </label>
+      <label id="var-grain" class="range">
+        <span class="range-head"><span>גודל הגרגרים</span><output id="grainOut">0.8 mm</output></span>
+        <input id="grain" data-var="grain" type="range" min=".2" max="2" step=".1" value=".8">
+      </label>
+      <label id="var-height" class="range">
+        <span class="range-head"><span>גובה החיישן מעל הקרקעית</span><output id="heightOut">5.0 cm</output></span>
+        <input id="height" data-var="height" type="range" min="1" max="12" step=".5" value="5">
+        <div class="note">בחקר גובה החיישן מהירות הערבוב נקבעת אוטומטית ל־0 סל״ד.</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="runbar">
+    <div class="row">
+      <button data-action="start" class="primary">הפעלה</button>
+      <button data-action="pause" disabled>הפסקה</button>
+      <button data-action="cancel" disabled>ביטול הרצה</button>
+      <button data-action="reset">איפוס ניסוי החקר</button>
+    </div>
+    <div id="status" class="small muted" style="margin-top:8px">שינוי ראשון באחד המשתנים יקבע את המשתנה הבלתי תלוי.</div>
+  </div>
+
+  <div class="section-title" style="margin-top:22px">בחירת יונים</div>
+  <div class="grid-2">
+    <div id="var-group1Cation" class="card">
+      <h2>יון חיובי מטור 1</h2>
+      <div class="choice-grid">
+        <label class="choice"><input type="radio" name="group1Cation" value="Li"><span class="ion">Li<sup>+</sup></span></label>
+        <label class="choice"><input type="radio" name="group1Cation" value="Na" checked><span class="ion">Na<sup>+</sup></span></label>
+        <label class="choice"><input type="radio" name="group1Cation" value="K"><span class="ion">K<sup>+</sup></span></label>
+        <label class="choice"><input type="radio" name="group1Cation" value="Rb"><span class="ion">Rb<sup>+</sup></span></label>
+      </div>
+      <button data-action="start" data-iv="group1Cation" class="mini-start">הפעלה</button>
+    </div>
+
+    <div id="var-group7Anion" class="card">
+      <h2>יון שלילי מטור 7</h2>
+      <div class="choice-grid">
+        <label class="choice"><input type="radio" name="group7Anion" value="F"><span class="ion">F<sup>−</sup></span></label>
+        <label class="choice"><input type="radio" name="group7Anion" value="Cl" checked><span class="ion">Cl<sup>−</sup></span></label>
+        <label class="choice"><input type="radio" name="group7Anion" value="Br"><span class="ion">Br<sup>−</sup></span></label>
+        <label class="choice"><input type="radio" name="group7Anion" value="I"><span class="ion">I<sup>−</sup></span></label>
+      </div>
+      <button data-action="start" data-iv="group7Anion" class="mini-start">הפעלה</button>
+    </div>
+
+    <div id="var-cationCharge" class="card">
+      <h2>מטען היון החיובי</h2>
+      <div class="tiny muted" style="margin-bottom:8px">היון השלילי קבוע: <span class="ion">NO₃<sup>−</sup></span></div>
+      <div class="choice-grid">
+        <label class="choice"><input type="radio" name="cationCharge" value="Na" checked><span><span class="ion">Na<sup>+</sup></span> (+1)</span></label>
+        <label class="choice"><input type="radio" name="cationCharge" value="NH4"><span><span class="ion">NH₄<sup>+</sup></span> (+1)</span></label>
+        <label class="choice"><input type="radio" name="cationCharge" value="Cu"><span><span class="ion">Cu<sup>2+</sup></span> (+2)</span></label>
+        <label class="choice"><input type="radio" name="cationCharge" value="Fe"><span><span class="ion">Fe<sup>3+</sup></span> (+3)</span></label>
+      </div>
+      <button data-action="start" data-iv="cationCharge" class="mini-start">הפעלה</button>
+    </div>
+
+    <div id="var-anionCharge" class="card">
+      <h2>מטען היון השלילי</h2>
+      <div class="tiny muted" style="margin-bottom:8px">היון החיובי קבוע: <span class="ion">NH₄<sup>+</sup></span></div>
+      <div class="choice-grid">
+        <label class="choice"><input type="radio" name="anionCharge" value="Cl" checked><span><span class="ion">Cl<sup>−</sup></span> (−1)</span></label>
+        <label class="choice"><input type="radio" name="anionCharge" value="NO3"><span><span class="ion">NO₃<sup>−</sup></span> (−1)</span></label>
+        <label class="choice"><input type="radio" name="anionCharge" value="SO4"><span><span class="ion">SO₄<sup>2−</sup></span> (−2)</span></label>
+        <label class="choice"><input type="radio" name="anionCharge" value="PO4"><span><span class="ion">PO₄<sup>3−</sup></span> (−3)</span></label>
+      </div>
+      <button data-action="start" data-iv="anionCharge" class="mini-start">הפעלה</button>
+    </div>
+  </div>
+  <div id="chemistryInfo" class="small muted" style="margin-top:12px">חומר התחלתי: NaCl.</div>
+</section>
+
+<section id="measurementSection">
+  <div class="measure-head">
+    <div><h2 style="margin-bottom:2px">מדידת המוליכות בחיישן</h2><div id="formula" dir="ltr" class="small muted">NaCl</div></div>
+    <div class="meter"><div id="meter" class="meter-value">0.000 mS/cm</div><div id="clock" class="tiny muted">t = 0.0 s</div></div>
+  </div>
+  <svg viewBox="0 0 700 360" aria-label="גרף מוליכות כתלות בזמן">
+    <line x1="75" y1="25" x2="75" y2="295" stroke="#d0d5dd" stroke-width="1.5"/>
+    <line x1="75" y1="295" x2="670" y2="295" stroke="#d0d5dd" stroke-width="1.5"/>
+    <g id="storedCurves"></g>
+    <polyline id="liveCurve" fill="none" stroke="#2563eb" stroke-width="3"/>
+    <circle id="livePoint" cx="75" cy="295" r="4.5" fill="#2563eb"/>
+    <text x="372" y="345" text-anchor="middle" fill="#667085" font-size="12">זמן (s)</text>
+    <text transform="translate(18 165) rotate(-90)" text-anchor="middle" fill="#667085" font-size="12">מוליכות (mS/cm)</text>
+    <text id="xMaxLabel" x="670" y="315" text-anchor="end" fill="#667085" font-size="11">180</text>
+    <text id="yMaxLabel" x="68" y="30" text-anchor="end" fill="#667085" font-size="11">1.0</text>
+  </svg>
+  <div id="legend" class="legend"></div>
+  <div class="row" style="margin-top:10px">
+    <button data-action="pause" disabled>הפסקה</button>
+    <button id="nextRunBtn" class="hidden" style="background:var(--accent-bg);font-weight:700">שינוי המשתנה להרצה הבאה</button>
+  </div>
+</section>
+
+<section>
+  <h2>טבלת התוצאות</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>חומר</th><th id="ivHeader">המשתנה הבלתי תלוי</th><th>מוליכות לאחר דקה</th><th>מוליכות סופית</th><th>זמן עד להתייצבות קריאת החיישן</th></tr></thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="processingSection">
+  <h2>עיבוד התוצאות</h2>
+  <div class="small muted">מארבע תוצאות ומעלה אפשר לעבד את הנתונים. אפשר גם לחזור ולהוסיף הרצות נוספות.</div>
+  <button id="addMoreBtn" class="hidden" style="margin-top:10px;font-weight:700">הוספת הרצה נוספת</button>
+
+  <div class="processing-grid">
+    <label>
+      <span class="small" style="display:block;margin-bottom:5px;font-weight:700">המשתנה התלוי</span>
+      <select id="dvSelect">
+        <option value="">בחירת משתנה...</option>
+        <option value="sensorTime">זמן עד להתייצבות קריאת החיישן</option>
+        <option value="conductivity60">מוליכות לאחר דקה אחת</option>
+        <option value="conductivity">המוליכות הסופית</option>
+      </select>
+    </label>
+    <div id="wording" class="wording">לאחר בחירת המשתנה התלוי יופיעו כאן שאלת החקר וכותרת הגרף.</div>
+  </div>
+
+  <button id="drawBtn" style="margin-top:12px;background:var(--accent-bg);font-weight:700" disabled>ציור גרף</button>
+  <div id="graphPlaceholder" class="placeholder">יש להשלים לפחות ארבע תוצאות ולבחור משתנה תלוי.</div>
+  <div id="resultGraphBox" class="hidden" style="margin-top:14px">
+    <div id="resultTitle" style="text-align:center;font-weight:700;margin-bottom:8px"></div>
+    <svg viewBox="0 0 700 390" aria-label="גרף תוצאות החקר">
+      <line x1="80" y1="25" x2="80" y2="320" stroke="#d0d5dd"/>
+      <line x1="80" y1="320" x2="665" y2="320" stroke="#d0d5dd"/>
+      <g id="resultMarks"></g>
+      <text id="resultXLabel" x="372" y="380" text-anchor="middle" fill="#667085" font-size="12"></text>
+      <text id="resultYLabel" transform="translate(18 175) rotate(-90)" text-anchor="middle" fill="#667085" font-size="12"></text>
+    </svg>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const root=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const radios=['group1Cation','group7Anion','cationCharge','anionCharge'];
+const sliders=['temp','vol','mass','rpm','grain','height'];
+
+const ivNames={
+  group1Cation:'סוג היון החיובי מטור 1',group7Anion:'סוג היון השלילי מטור 7',
+  cationCharge:'מטען היון החיובי',anionCharge:'מטען היון השלילי',
+  temp:'הטמפרטורה',vol:'נפח המים',mass:'כמות החומר',rpm:'מהירות הערבוב',
+  grain:'גודל הגרגרים',height:'גובה החיישן מעל קרקעית הכלי'
+};
+const dvNames={
+  sensorTime:'הזמן עד להתייצבות קריאת החיישן',
+  conductivity60:'המוליכות לאחר דקה אחת',
+  conductivity:'המוליכות הסופית'
+};
+const ions={
+  Li:{f:'Li',z:1,m:6.94,l:38.7},Na:{f:'Na',z:1,m:22.99,l:50.1},
+  K:{f:'K',z:1,m:39.1,l:73.5},Rb:{f:'Rb',z:1,m:85.47,l:77.8},
+  NH4:{f:'NH₄',z:1,m:18.04,l:73.5},Cu:{f:'Cu',z:2,m:63.55,l:107},
+  Fe:{f:'Fe',z:3,m:55.85,l:204},F:{f:'F',z:1,m:19,l:55.4},
+  Cl:{f:'Cl',z:1,m:35.45,l:76.3},Br:{f:'Br',z:1,m:79.9,l:78.1},
+  I:{f:'I',z:1,m:126.9,l:76.8},NO3:{f:'NO₃',z:1,m:62,l:71.4},
+  SO4:{f:'SO₄',z:2,m:96.06,l:160},PO4:{f:'PO₄',z:3,m:94.97,l:210}
+};
+const labels={
+  Li:'Li⁺',Na:'Na⁺',K:'K⁺',Rb:'Rb⁺',NH4:'NH₄⁺',Cu:'Cu²⁺',Fe:'Fe³⁺',
+  F:'F⁻',Cl:'Cl⁻',Br:'Br⁻',I:'I⁻',NO3:'NO₃⁻',SO4:'SO₄²⁻',PO4:'PO₄³⁻'
+};
+const colors=['#2563eb','#16a34a','#d97706','#9333ea','#0891b2'];
+
+let iv='',running=false,paused=false,timer=null,t=0,data=[],run=null,results=[],boot=true;
+
+function sel(n){return document.querySelector(`input[name="${n}"]:checked`).value}
+function state(){
+  return{
+    group1Cation:sel('group1Cation'),group7Anion:sel('group7Anion'),
+    cationCharge:sel('cationCharge'),anionCharge:sel('anionCharge'),
+    temp:+$('temp').value,vol:+$('vol').value,mass:+$('mass').value,
+    rpm:+$('rpm').value,grain:+$('grain').value,height:+$('height').value
+  }
+}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function st(c,a){const g=gcd(c.z,a.z);return{nc:a.z/g,na:c.z/g}}
+function sub(n){return n===1?'':String(n).replaceAll('2','₂').replaceAll('3','₃')}
+function form(c,a){
+  const s=st(c,a),
+  cf=c.f==='NH₄'&&s.nc>1?'('+c.f+')':c.f,
+  af=['NO₃','SO₄','PO₄'].includes(a.f)&&s.na>1?'('+a.f+')':a.f;
+  return cf+sub(s.nc)+af+sub(s.na)
+}
+function pair(s){
+  if(iv==='cationCharge')return{c:s.cationCharge,a:'NO3'};
+  if(iv==='anionCharge')return{c:'NH4',a:s.anionCharge};
+  return{c:s.group1Cation,a:s.group7Anion}
+}
+function calc(s){
+  const p=pair(s),c=ions[p.c],a=ions[p.a],q=st(c,a),
+  mm=q.nc*c.m+q.na*a.m,
+  conc=(s.mass/mm)/(s.vol/1000),
+  plateau=(q.nc*c.l+q.na*a.l)*conc*Math.max(.65,1+.02*(s.temp-25)),
+  k=.045*Math.pow(1.5,(s.temp-25)/10)*(.35+1.65*Math.sqrt(s.rpm/600))*Math.pow(.8/s.grain,.8),
+  delay=s.rpm===0?.8*s.height*s.height:.06*s.height*s.height/(1+s.rpm/40),
+  tau=s.rpm===0?4+2*s.height*s.height:1+.18*s.height*s.height/(1+s.rpm/35);
+  let sensorTime=.5;
+  for(;sensorTime<5000;sensorTime+=.5){
+    if(read(sensorTime,s,plateau,k,delay,tau)>=.999*plateau)break
+  }
+  return{plateau,k,delay,tau,sensorTime,formula:form(c,a)}
+}
+function read(tt,s,plateau,k,delay,tau){
+  if(arguments.length<6){
+    const p=calc(s);plateau=p.plateau;k=p.k;delay=p.delay;tau=p.tau
+  }
+  const local=Math.max(0,tt-delay),
+  transport=tt<delay?0:1-Math.exp(-local/tau);
+  return plateau*(1-Math.exp(-k*tt))*transport
+}
+function chargeText(key,x){
+  if(key==='cationCharge')return x==='Na'||x==='NH4'?'+1':x==='Cu'?'+2':'+3';
+  return x==='Cl'||x==='NO3'?'−1':x==='SO4'?'−2':'−3'
+}
+function ionParts(s){
+  let key='';
+  if(iv==='group1Cation')key=s.group1Cation;
+  else if(iv==='group7Anion')key=s.group7Anion;
+  else if(iv==='cationCharge')key=s.cationCharge;
+  else if(iv==='anionCharge')key=s.anionCharge;
+  const map={
+    Li:['Li','+'],Na:['Na','+'],K:['K','+'],Rb:['Rb','+'],NH4:['NH₄','+'],
+    Cu:['Cu','2+'],Fe:['Fe','3+'],F:['F','−'],Cl:['Cl','−'],Br:['Br','−'],I:['I','−'],
+    NO3:['NO₃','−'],SO4:['SO₄','2−'],PO4:['PO₄','3−']
+  };
+  return{key,base:map[key]?.[0]||key,charge:map[key]?.[1]||''}
+}
+function ionAxisHtml(s){
+  const p=ionParts(s),extra=(iv==='cationCharge'||iv==='anionCharge')?' ('+chargeText(iv,p.key)+')':'';
+  return `<span style="direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap">${p.base}<sup style="font-size:.7em;line-height:0;vertical-align:super">${p.charge}</sup>${extra}</span>`
+}
+function ivText(s){
+  if(iv==='group1Cation')return labels[s.group1Cation];
+  if(iv==='group7Anion')return labels[s.group7Anion];
+  if(iv==='cationCharge')return labels[s.cationCharge]+' ('+chargeText(iv,s.cationCharge)+')';
+  if(iv==='anionCharge')return labels[s.anionCharge]+' ('+chargeText(iv,s.anionCharge)+')';
+  if(iv==='temp')return s.temp+' °C';
+  if(iv==='vol')return s.vol+' mL';
+  if(iv==='mass')return s.mass.toFixed(2)+' g';
+  if(iv==='rpm')return s.rpm+' סל״ד';
+  if(iv==='grain')return s.grain.toFixed(1)+' mm';
+  if(iv==='height')return s.height.toFixed(1)+' cm'
+}
+function num(s){return+s[iv]}
+function categorical(){return radios.includes(iv)}
+function inputs(){return[...document.querySelectorAll('input[type=radio],input[type=range]')]}
+function scrollToId(id){setTimeout(()=>$((id))?.scrollIntoView({behavior:'smooth',block:'start'}),40)}
+function variableTarget(){return 'var-'+iv}
+
+function lock(k){
+  if(boot||iv)return;
+  if(k==='height')$('rpm').value=0;
+  iv=k;
+  inputs().forEach(el=>el.disabled=(el.type==='radio'?el.name:el.dataset.var)!==iv);
+  $('ivAlert').classList.remove('hidden');
+  $('ivAlert').textContent='המשתנה הבלתי תלוי: '+ivNames[iv]+'. כל שאר המשתנים ננעלו.'+(iv==='height'?' מהירות הערבוב נקבעה ל־0 סל״ד.':'');
+  $('ivHeader').textContent=ivNames[iv];
+  update();wording();btnState()
+}
+function update(){
+  const s=state(),p=calc(s);
+  $('tempOut').textContent=s.temp+' °C';
+  $('volOut').textContent=s.vol+' mL';
+  $('massOut').textContent=s.mass.toFixed(2)+' g';
+  $('rpmOut').textContent=s.rpm+' סל״ד';
+  $('grainOut').textContent=s.grain.toFixed(1)+' mm';
+  $('heightOut').textContent=s.height.toFixed(1)+' cm';
+  $('formula').textContent=p.formula;
+  $('chemistryInfo').textContent=
+    iv==='cationCharge'?'סדרת החקר: NaNO₃, NH₄NO₃, Cu(NO₃)₂, Fe(NO₃)₃.':
+    iv==='anionCharge'?'סדרת החקר: NH₄Cl, NH₄NO₃, (NH₄)₂SO₄, (NH₄)₃PO₄.':
+    'החומר הנוכחי: '+p.formula+'.';
+  render()
+}
+function x(v,m){return 75+595*v/m}
+function y(v,m){return 295-250*v/m}
+function nice(v){return Math.ceil(Math.max(180,v*1.08)/60)*60}
+
+function render(){
+  const a=run||state(),p=calc(a);
+  let mt=Math.max(180,p.sensorTime,t),mc=p.plateau;
+  results.forEach(r=>{mt=Math.max(mt,r.sensorTime);mc=Math.max(mc,r.plateau)});
+  const xm=nice(mt),ym=Math.max(.25,mc*1.15);
+  $('xMaxLabel').textContent=xm;
+  $('yMaxLabel').textContent=ym.toFixed(2);
+  const old=$('storedCurves');old.innerHTML='';
+  results.forEach((r,i)=>{
+    let pts=[];
+    for(let j=0;j<=130;j++){
+      const tt=r.sensorTime*j/130;
+      pts.push(x(tt,xm)+','+y(read(tt,r.state),ym))
+    }
+    const pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    pl.setAttribute('points',pts.join(' '));
+    pl.setAttribute('fill','none');
+    pl.setAttribute('stroke',colors[i%colors.length]);
+    pl.setAttribute('stroke-width','2.2');
+    old.appendChild(pl)
+  });
+  $('liveCurve').setAttribute('points',data.map(d=>x(d.t,xm)+','+y(d.k,ym)).join(' '));
+  const cur=data.at(-1)||{t:0,k:0};
+  $('livePoint').setAttribute('cx',x(cur.t,xm));
+  $('livePoint').setAttribute('cy',y(cur.k,ym));
+  $('legend').innerHTML=results.map((r,i)=>`<span style="color:${colors[i%colors.length]}">■ הרצה ${i+1}: ${ivText(r.state)}</span>`).join(' ')
+}
+function btns(a){return[...document.querySelectorAll(`[data-action="${a}"]`)]}
+function btnState(){
+  btns('start').forEach(b=>{
+    const target=b.dataset.iv||'';
+    b.disabled=running||Boolean(iv&&target&&target!==iv);
+    b.textContent=paused?'המשך':results.length?'הפעלה נוספת':'הפעלה'
+  });
+  btns('pause').forEach(b=>b.disabled=!running);
+  btns('cancel').forEach(b=>b.disabled=!(running||paused))
+}
+function start(forced=''){
+  if(running)return;
+  if(!iv&&forced)lock(forced);
+  if(!iv){
+    $('status').textContent='תחילה יש לשנות את המשתנה שרוצים לחקור, או להשתמש בכפתור ההפעלה של קבוצת היונים הרצויה.';
+    return
+  }
+  if(paused){
+    running=true;paused=false;btnState();timer=setInterval(tick,55);scrollToId('measurementSection');return
+  }
+  run={...state()};t=0;data=[];running=true;
+  $('nextRunBtn').classList.add('hidden');
+  inputs().forEach(e=>e.disabled=true);
+  btnState();
+  timer=setInterval(tick,55);
+  scrollToId('measurementSection')
+}
+function tick(){
+  const p=calc(run),step=Math.max(.5,p.sensorTime/320);
+  t=Math.min(p.sensorTime,t+step);
+  const k=read(t,run);
+  data.push({t,k});
+  $('meter').textContent=k.toFixed(3)+' mS/cm';
+  $('clock').textContent='t = '+t.toFixed(1)+' s';
+  render();
+  if(t>=p.sensorTime)finish()
+}
+function restoreLock(){inputs().forEach(el=>el.disabled=(el.type==='radio'?el.name:el.dataset.var)!==iv)}
+function pause(){
+  if(!running)return;
+  running=false;paused=true;clearInterval(timer);timer=null;btnState();
+  $('status').textContent='ההרצה הופסקה. התוצאה לא נוספה לטבלה.'
+}
+function cancel(){
+  if(timer)clearInterval(timer);
+  running=false;paused=false;timer=null;run=null;t=0;data=[];
+  restoreLock();btnState();render();
+  $('status').textContent='ההרצה בוטלה ולא נוספה לטבלה.'
+}
+function finish(){
+  clearInterval(timer);timer=null;running=false;paused=false;
+  const p=calc(run);
+  results.push({state:{...run},formula:p.formula,conductivity60:read(60,run),plateau:p.plateau,sensorTime:p.sensorTime});
+  run=null;t=0;data=[];
+  restoreLock();btnState();table();render();
+  $('status').textContent='ההרצה הסתיימה והתוצאה נוספה אוטומטית לטבלה.';
+  if(!$('resultGraphBox').classList.contains('hidden')&&$('dvSelect').value)draw();
+  if(results.length>=4){
+    $('addMoreBtn').classList.remove('hidden');
+    $('nextRunBtn').classList.add('hidden');
+    scrollToId('processingSection')
+  }else{
+    $('nextRunBtn').classList.remove('hidden')
+  }
+}
+function returnToVariable(){
+  setTimeout(()=>$(variableTarget())?.scrollIntoView({behavior:'smooth',block:'center'}),20)
+}
+$('nextRunBtn').addEventListener('click',returnToVariable);
+$('addMoreBtn').addEventListener('click',returnToVariable);
+
+function table(){
+  $('resultsBody').innerHTML=results.length?results.map((r,i)=>`
+    <tr>
+      <td>${i+1}</td><td dir="ltr">${r.formula}</td><td>${ivText(r.state)}</td>
+      <td>${r.conductivity60.toFixed(3)} mS/cm</td>
+      <td>${r.plateau.toFixed(3)} mS/cm</td>
+      <td>${r.sensorTime.toFixed(1)} s</td>
+    </tr>`).join(''):
+    `<tr><td colspan="6" style="text-align:center;color:#667085">עדיין אין תוצאות.</td></tr>`;
+  graphReady()
+}
+function wording(){
+  const d=$('dvSelect').value;
+  if(!iv||!d){
+    $('wording').textContent='לאחר בחירת המשתנה התלוי יופיעו כאן שאלת החקר וכותרת הגרף.';
+    graphReady();return
+  }
+  const q='כיצד ישפיע שינוי '+ivNames[iv]+' על '+dvNames[d]+'?',
+  title='השפעת '+ivNames[iv]+' על '+dvNames[d];
+  $('wording').innerHTML='<strong>שאלת החקר:</strong> '+q+'<br><strong>כותרת הגרף:</strong> '+title;
+  $('resultTitle').textContent=title;
+  graphReady()
+}
+function graphReady(){
+  $('drawBtn').disabled=!(iv&&$('dvSelect').value&&results.length>=4);
+  $('graphPlaceholder').textContent=
+    results.length<4?'יש להשלים לפחות ארבע תוצאות. כרגע קיימות '+results.length+'.':
+    !$('dvSelect').value?'יש לבחור משתנה תלוי.':
+    'אפשר לצייר גרף מכל '+results.length+' התוצאות.'
+}
+function value(r,d){return d==='sensorTime'?r.sensorTime:d==='conductivity60'?r.conductivity60:r.plateau}
+
+function draw(){
+  if($('drawBtn').disabled)return;
+  const d=$('dvSelect').value,shown=[...results],ym=Math.max(...shown.map(r=>value(r,d)))*1.15||1;
+  $('graphPlaceholder').classList.add('hidden');
+  $('resultGraphBox').classList.remove('hidden');
+  $('resultXLabel').textContent=ivNames[iv];
+  $('resultYLabel').textContent=dvNames[d]+(d==='sensorTime'?' (s)':' (mS/cm)');
+  const m=$('resultMarks');m.innerHTML='';
+  if(categorical()){
+    const gap=585/shown.length,bw=Math.min(70,gap*.6);
+    shown.forEach((r,i)=>{
+      const v=value(r,d),xx=80+gap*i+gap/2,yy=320-275*v/ym;
+      const bar=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      const fo=document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
+      const div=document.createElementNS('http://www.w3.org/1999/xhtml','div');
+      bar.setAttribute('x',xx-bw/2);bar.setAttribute('y',yy);bar.setAttribute('width',bw);bar.setAttribute('height',320-yy);
+      bar.setAttribute('fill',colors[i%colors.length]);
+      fo.setAttribute('x',xx-gap/2+2);fo.setAttribute('y',325);fo.setAttribute('width',Math.max(30,gap-4));fo.setAttribute('height',38);
+      div.setAttribute('dir','ltr');div.style.textAlign='center';div.style.fontSize=shown.length>6?'9px':'10px';div.style.lineHeight='18px';div.style.color='#667085';
+      div.innerHTML=ionAxisHtml(r.state);
+      fo.appendChild(div);m.append(bar,fo)
+    })
+  }else{
+    const o=[...shown].sort((a,b)=>num(a.state)-num(b.state)),
+    xs=o.map(r=>num(r.state)),mn=Math.min(...xs),mx=Math.max(...xs);
+    o.forEach(r=>{
+      const xx=mx===mn?372:80+(num(r.state)-mn)/(mx-mn)*585,
+      yy=320-275*value(r,d)/ym,
+      c=document.createElementNS('http://www.w3.org/2000/svg','circle'),
+      tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+      c.setAttribute('cx',xx);c.setAttribute('cy',yy);c.setAttribute('r',6);c.setAttribute('fill','#2563eb');
+      tx.setAttribute('x',xx);tx.setAttribute('y',342);tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','10');tx.setAttribute('fill','#667085');
+      tx.textContent=ivText(r.state).replace(/ (°C|mL|g|סל״ד|mm|cm)$/,'');
+      m.append(c,tx)
+    })
+  }
+}
+function reset(){
+  if(timer)clearInterval(timer);
+  iv='';running=false;paused=false;timer=null;t=0;data=[];run=null;results=[];
+  inputs().forEach(e=>e.disabled=false);
+  document.querySelector('input[name=group1Cation][value=Na]').checked=true;
+  document.querySelector('input[name=group7Anion][value=Cl]').checked=true;
+  document.querySelector('input[name=cationCharge][value=Na]').checked=true;
+  document.querySelector('input[name=anionCharge][value=Cl]').checked=true;
+  $('temp').value=25;$('vol').value=250;$('mass').value=1;$('rpm').value=300;$('grain').value=.8;$('height').value=5;
+  $('ivAlert').classList.add('hidden');$('ivHeader').textContent='המשתנה הבלתי תלוי';$('dvSelect').value='';
+  $('wording').textContent='לאחר בחירת המשתנה התלוי יופיעו כאן שאלת החקר וכותרת הגרף.';
+  $('resultGraphBox').classList.add('hidden');$('graphPlaceholder').classList.remove('hidden');
+  $('nextRunBtn').classList.add('hidden');$('addMoreBtn').classList.add('hidden');
+  $('meter').textContent='0.000 mS/cm';$('clock').textContent='t = 0.0 s';
+  $('status').textContent='שינוי ראשון באחד המשתנים יקבע את המשתנה הבלתי תלוי.';
+  btnState();table();update()
+}
+
+radios.forEach(n=>document.querySelectorAll(`input[name="${n}"]`).forEach(e=>e.addEventListener('change',()=>{if(!iv)lock(n);update()})));
+sliders.forEach(id=>$(id).addEventListener('input',()=>{if(!iv)lock(id);update()}));
+btns('start').forEach(b=>b.addEventListener('click',()=>start(b.dataset.iv||'')));
+btns('pause').forEach(b=>b.addEventListener('click',pause));
+btns('cancel').forEach(b=>b.addEventListener('click',cancel));
+btns('reset').forEach(b=>b.addEventListener('click',reset));
+$('resetTop').addEventListener('click',reset);
+$('dvSelect').addEventListener('change',()=>{wording();if(!$('resultGraphBox').classList.contains('hidden')&&results.length>=4)draw()});
+$('drawBtn').addEventListener('click',draw);
+
+boot=false;btnState();update();table()
+})();
+</script>
+</body>
+</html>

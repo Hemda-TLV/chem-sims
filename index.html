@@ -1,6 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סימולציות בכימיה – חמד״ע</title>
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#18282d;--muted:#5b6d72;--line:#d3dde0;--acc:#19576c;--soft:#e1eef1}
+@media (prefers-color-scheme:dark){:root{--bg:#10181a;--card:#172225;--ink:#e3ecee;--muted:#9db0b5;--line:#2c3c40;--acc:#5fb3cc;--soft:#1d3238}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Assistant",Arial,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 16px}
+h1,h2,h3{font-family:"Rubik","Assistant",Arial,sans-serif;line-height:1.25;margin:0}
+h1{font-size:1.9rem}h2{font-size:1.3rem;color:var(--acc)}h3{font-size:1.05rem}
+.eyebrow{color:var(--acc);font-weight:700;font-size:.9rem}
+header p{color:var(--muted);margin:.4em 0 0}
+section{margin-top:32px;scroll-margin-top:16px}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:10px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.exp p{margin:.15em 0 0;color:var(--muted);font-size:.95rem}
+.exp>div:first-child{flex:1 1 300px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--soft);color:var(--acc);font-weight:700;text-decoration:none;border-radius:8px;padding:8px 14px}
+.links a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #e0a040;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">חמד״ע · כימיה</div><h1>סימולציות ומעבדות וירטואליות</h1><p>לפי פרקי הלימוד</p></header>
+<div id="list"></div>
+<noscript><p>כדי להציג את הרשימה צריך להפעיל ‎JavaScript‎ בדפדפן.</p></noscript>
+</main>
+<script>
+// הפרקים, לפי הסדר בתוכנית הלימודים. פרק בלי סימולציות לא מוצג.
+var CHAPTERS = [
+  ["basic-concepts", "מושגי יסוד"],
+  ["atomic-structure", "מבנה האטום"],
+  ["bonding", "מבנה וקישור"],
+  ["stoichiometry", "חישובים בכימיה"],
+  ["redox", "חמצון חיזור"],
+  ["acids-bases", "חומצות ובסיסים"],
+  ["food", "כימיה של מזון"],
+  ["sugars", "סוכרים"],
+  ["energy", "אנרגיה ודינמיקה"],
+  ["rate-equilibrium", "קצב תגובה ושיווי משקל"],
+  ["thermodynamics", "מושגי יסוד בתרמודינמיקה"]
+];
+// סימולציה חדשה: מוסיפים שורה. [פרק, תיקיית הניסוי, שם, תיאור, [[תיקיית הגרסה, שם הגרסה], ...]]
+var SIMS = [
+  ["basic-concepts", "candle", "הנר הבוער", "מה קורה למסת הנר בזמן הבעירה?", [["level1", "מעבדה מודרכת"]]],
+  ["basic-concepts", "candle-beaker", "בעירת נר מתחת לכוס", "כיצד נפח הכוס משפיע על זמן הבעירה?", [["level1", "מעבדה מודרכת"]]],
+  ["basic-concepts", "flame", "בתוך להבת הנר", "סדרה של תשע מעבדות חקר על הלהבה", [["", "לכל הסדרה"]]],
+  ["bonding", "evaporation", "אידוי נוזלים", "כיצד משתנה מסת הנוזל בכלי פתוח?", [["level1", "מעבדה מודרכת"], ["inquiry-grade10", "חקר לכיתה י׳"], ["inquiry-grade11", "חקר לכיתה י״א"]]],
+  ["bonding", "conductivity", "מוליכות והמסה", "מה קורה למוליכות החשמלית כשממיסים חומר יוני במים?", [["level1", "מעבדה מודרכת"], ["inquiry", "מעבדת חקר"]]],
+  ["energy", "hess", "אנתלפיית המסה וסתירה", "חוק הס", [["level1", "מעבדה"], ["guided", "חישוב מודרך"]]],
+  ["energy", "hydration", "אנתלפיית ההידרציה של מגנזיום גופרתי", "חוק הס", [["level1", "מעבדה"], ["guided", "חישוב מודרך"]]]
+];
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+CHAPTERS.forEach(function (ch) {
+  var sims = SIMS.filter(function (s) { return s[0] === ch[0]; });
+  if (!sims.length) return;
+  var sec = el("section"); sec.id = ch[0]; sec.append(el("h2", "", ch[1]));
+  sims.forEach(function (s) {
+    var card = el("div", "exp"), info = el("div"), links = el("div", "links");
+    info.append(el("h3", "", s[2]), el("p", "", s[3]));
+    s[4].forEach(function (v) {
+      var a = el("a", "", v[1]); a.href = s[0] + "/" + s[1] + "/" + (v[0] ? v[0] + "/" : "");
+      a.setAttribute("aria-label", s[2] + " – " + v[1]); links.append(a);
+    });
+    card.append(info, links); sec.append(card);
+  });
+  document.getElementById("list").append(sec);
+});
+if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+</script>
+<script data-hemda-brand>
 /*!
  * רכיב מיתוג משותף לסימולציות חמד״ע
- * באתר: <script src="../shared/brand.js" defer></script>
+ * באתר: <script src="../shared/brand.js" defer><\/script>
  * בקובץ להפצה עצמאית: python3 tools/inline-brand.py input.html output.html
  * אפשרויות (מאפייני data בתגית ה־script):
  *   data-theme="dark" | "light"  – כפיית ערכת צבעים (ברירת מחדל: זיהוי אוטומטי)
@@ -67,3 +143,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();
+
+</script>
+</body>
+</html>
