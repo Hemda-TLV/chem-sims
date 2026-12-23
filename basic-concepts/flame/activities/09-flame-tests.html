@@ -585,7 +585,7 @@ if (location.protocol === "file:") {
 })();
 
 } else {
-  for (const src of ["../sources/shared/brand.js", "../shared/series-nav.js"]) {
+  for (const src of ["../shared/brand.js", "../shared/series-nav.js"]) {
     const script = document.createElement("script");
     script.src = src;
     document.head.appendChild(script);

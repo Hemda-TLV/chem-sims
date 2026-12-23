@@ -2,7 +2,7 @@
 שימוש: python3 inline-brand.py input.html output.html [path/to/brand.js]"""
 import re, sys, pathlib
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-brand = pathlib.Path(sys.argv[3] if len(sys.argv) > 3 else pathlib.Path(__file__).parent.parent / "shared" / "brand.js").read_text(encoding="utf-8")
+brand = pathlib.Path(sys.argv[3] if len(sys.argv) > 3 else pathlib.Path(__file__).parent / "brand.js").read_text(encoding="utf-8")
 html = src.read_text(encoding="utf-8")
 tag = '<script data-hemda-brand>\n' + brand.replace("</script", "<\\/script") + '\n</script>'
 html, n = re.subn(r'<script[^>]*src="[^"]*brand\.js"[^>]*>\s*</script>', lambda m: tag, html)

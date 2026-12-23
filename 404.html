@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדף לא נמצא – הסימולציות של חמד״ע</title>
+<script>
+// אין למחוק את הקובץ הזה: הוא מעביר קישורים ישנים (גיליון, פטל, דפי עבודה) לכתובות החדשות.
+// העברתם סימולציה? הוסיפו כאן שורה: "נתיב ישן": "נתיב חדש"
+(function () {
+  var BASE = "/chem-sims/";
+  var MOVED = {
+    "evaporation/ethanol-level1": "bonding/evaporation/level1/",
+    "evaporation/inquiry-grade10": "bonding/evaporation/inquiry-grade10/",
+    "evaporation/inquiry-grade11": "bonding/evaporation/inquiry-grade11/",
+    "solutions/conductivity-level1": "bonding/conductivity/level1/",
+    "energy/hess": "energy/hess/level1/",
+    "energy/hess/guided.html": "energy/hess/guided/",
+    "energy/hess-hydration": "energy/hydration/level1/",
+    "energy/hess-hydration/guided.html": "energy/hydration/guided/",
+    "combustion/candle-level1": "basic-concepts/candle/level1/",
+    "combustion/candle-beaker": "basic-concepts/candle-beaker/level1/",
+    "flame": "basic-concepts/flame/",
+    // תיקיות של פרק או של ניסוי, שאין בהן דף: מעבר לפרק בדף השער
+    "evaporation": "#bonding", "solutions": "#bonding", "combustion": "#basic-concepts",
+    "bonding": "#bonding", "bonding/evaporation": "#bonding", "bonding/conductivity": "#bonding",
+    "energy": "#energy", "energy/hydration": "#energy",
+    "basic-concepts": "#basic-concepts", "basic-concepts/candle": "#basic-concepts", "basic-concepts/candle-beaker": "#basic-concepts"
+  };
+  var path = location.pathname;
+  if (path.indexOf(BASE) !== 0) return;
+  var old = path.slice(BASE.length).replace(/index\.html$/, "").replace(/\/+$/, "");
+  var to = Object.prototype.hasOwnProperty.call(MOVED, old) ? MOVED[old] : null;
+  if (!to && old.indexOf("flame/") === 0) to = "basic-concepts/" + old;
+  if (to) location.replace(BASE + (to.charAt(0) === "#" ? to : to + location.search + location.hash));
+})();
+</script>
+<style>
+body{font:17px/1.6 "Assistant",Arial,sans-serif;max-width:34rem;margin:4rem auto;padding:0 1rem;background:#f3f6f6;color:#18282d}
+a{color:#19576c;font-weight:700}
+@media (prefers-color-scheme:dark){body{background:#10181a;color:#e3ecee}a{color:#5fb3cc}}
+</style>
+</head>
+<body>
+<h1>הדף לא נמצא</h1>
+<p>ייתכן שהסימולציה עברה למקום אחר.</p>
+<p><a href="/chem-sims/">לרשימת כל הסימולציות</a></p>
+</body>
+</html>
