@@ -12,6 +12,7 @@
 |---|---|---|
 | מושגי יסוד | הנר הבוער | [basic-concepts/candle/level1/](https://hemda-tlv.github.io/chem-sims/basic-concepts/candle/level1/) |
 | מושגי יסוד | בעירת נר מתחת לכוס | [basic-concepts/candle-beaker/level1/](https://hemda-tlv.github.io/chem-sims/basic-concepts/candle-beaker/level1/) |
+| מושגי יסוד | בלונים מתנפחים | [basic-concepts/balloons/level1/](https://hemda-tlv.github.io/chem-sims/basic-concepts/balloons/level1/) |
 | מושגי יסוד | בתוך להבת הנר, סדרה | [basic-concepts/flame/](https://hemda-tlv.github.io/chem-sims/basic-concepts/flame/) |
 | מבנה וקישור | אידוי אתאנול, רמה 1 | [bonding/evaporation/level1/](https://hemda-tlv.github.io/chem-sims/bonding/evaporation/level1/) |
 | מבנה וקישור | אידוי נוזלים, חקר לכיתה י׳ | [bonding/evaporation/inquiry-grade10/](https://hemda-tlv.github.io/chem-sims/bonding/evaporation/inquiry-grade10/) |

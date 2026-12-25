@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בלונים מתנפחים – מעבדה וירטואלית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#18282d;--muted:#5b6d72;--line:#d3dde0;--acc:#19576c;--acc-soft:#e1eef1;--acc-ink:#fff;
+--ok:#1f7a45;--ok-bg:#e3f4ea;--warn:#8a5a00;--warn-bg:#fdf1d8;--err:#a8322d;--err-bg:#fbe6e4;
+--lcd:#0f1d1f;--lcd-ink:#8ff0c8;--glass:#7f97a0;--liquid:rgba(225,240,245,.55);--meniscus:#6d8790;--grid:#e6edef;
+--rubber:#e2554f;--rubber-d:#b93c37;--powder:#f6f6f2;--vinegar:rgba(214,232,240,.75);--foam:#f4f7f7;
+--fh:"Rubik","Assistant",Arial,sans-serif;--fb:"Assistant",Arial,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#10181a;--card:#172225;--ink:#e3ecee;--muted:#9db0b5;--line:#2c3c40;--acc:#5fb3cc;--acc-soft:#1d3238;--acc-ink:#0c1618;
+--ok:#7fd3a0;--ok-bg:#16332a;--warn:#f0c46a;--warn-bg:#3a2f15;--err:#f19b93;--err-bg:#3d1d1b;
+--lcd:#0a1214;--glass:#8fa9b2;--grid:#24353a;--rubber:#d8605a;--rubber-d:#a94540;--powder:#d9dcd8;--vinegar:rgba(120,160,180,.45);--foam:#c9d3d5}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--fb)}
+h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.7rem}h2{font-size:1.2rem}h3{font-size:1.02rem;font-weight:500;margin-top:.8em}
+p{margin:.35em 0 .7em}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1240px;margin:auto;padding:16px}
+header .eyebrow{color:var(--acc);font-weight:700;font-size:.88rem;margin-bottom:4px}
+header p{color:var(--muted);margin:0 0 8px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0;margin:6px 0 10px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{flex:0 0 auto;font:600 .95rem var(--fb);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tab .d{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.7}
+.tab .d.done{background:var(--ok);border-color:var(--ok);opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.card.cur{border:2px solid var(--acc)}
+.btn{font:700 1rem var(--fb);border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink)}
+.btn.sec{background:transparent;color:var(--acc)}
+.btn.full{width:100%}.btn.sm{font-size:.9rem;padding:6px 12px}
+.btn:disabled{opacity:.4;cursor:not-allowed;animation:none!important}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e0a040;outline-offset:2px}
+.btn.pulse:not(:disabled){animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:600 .92rem var(--fb);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.lab{background:var(--acc-soft);border-radius:8px;padding:10px 12px;margin:10px 0}
+.lab b{display:block;font-size:.85rem;color:var(--acc);margin-bottom:2px}
+.sim-h{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;font-size:.88rem;margin:14px 0 6px}
+.sim-h::before,.sim-h::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.status{display:inline-block;font-weight:600;font-size:.92rem;border-radius:8px;padding:4px 11px;margin:4px 0}
+.st-ok{background:var(--ok-bg);color:var(--ok)}.st-warn{background:var(--warn-bg);color:var(--warn)}.st-err{background:var(--err-bg);color:var(--err)}.st-info{background:var(--acc-soft);color:var(--acc)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--acc)}
+.stepline{font-size:.88rem;color:var(--muted);font-weight:700}
+.checks{list-style:none;padding:0;margin:6px 0}.checks li{margin:3px 0}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.confirm{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 10px;margin-top:8px}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.part{display:grid;grid-template-columns:390px minmax(0,1fr);grid-template-areas:"card bench" "card table";gap:12px;align-items:start}
+.a-card{grid-area:card;position:sticky;top:62px}.a-bench{grid-area:bench}.a-table{grid-area:table}
+@media (max-width:900px){.part{grid-template-columns:minmax(0,1fr);grid-template-areas:"bench" "card" "table"}.a-card{position:static}}
+.bench svg{width:100%;height:auto;display:block;direction:ltr;max-height:330px}
+.instr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#instr.photo #lcdMassBox{display:none}#instr.photo .lcd small,#instr.photo .lcd strong{display:none}#instr.photo{grid-template-columns:1fr}
+.sideph{margin:10px 0 0}.sideph img{width:100%;max-width:420px;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--line)}.sideph figcaption{text-align:center;font-size:.85rem;color:var(--muted);margin-top:4px}
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:8px;padding:8px 10px;direction:ltr;text-align:center}
+.lcd small{display:block;font:600 .78rem var(--fb);color:#a9c7c0;direction:rtl}
+.lcd strong{font:500 1.5rem var(--fm);font-variant-numeric:tabular-nums}
+.speed{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px;direction:rtl;align-items:center}
+.lcd .chip{background:#1b2b2e;color:#cfe;border-color:#33494d;padding:2px 9px;font-size:.82rem}.lcd .chip[aria-pressed="true"]{background:#2b5a52;color:#fff;border-color:#8ff0c8}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:10px;align-items:center;margin-top:10px}
+.zoom canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block;direction:ltr}
+@media (max-width:560px){.zoom{grid-template-columns:1fr}}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px;max-height:420px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:center;font-size:.95rem;vertical-align:top}
+th{background:var(--acc-soft);font-weight:700}
+td.num{font-family:var(--fm);direction:ltr}
+tr.hl td{background:var(--warn-bg)}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text],input[type=date],textarea,select{font:400 1rem var(--fb);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+select{width:auto;min-width:150px}
+input.num{font-family:var(--fm);direction:ltr;text-align:center;max-width:120px;padding:5px 8px}
+textarea{min-height:76px;resize:vertical}
+.obs td{text-align:right}.obs textarea{min-height:70px;font-size:.95rem}
+.obs th:first-child,.obs td:first-child{width:110px}
+@media (max-width:760px){.obs thead{display:none}.obs tr{display:block;border-bottom:2px solid var(--line);padding:6px 0}.obs td{display:block;border:0;padding:4px 6px}.obs td[data-h]::before{content:attr(data-h);display:block;font-weight:700;font-size:.85rem;color:var(--acc)}.obs td:first-child{width:auto;font-weight:700}}
+.fb{font-size:.92rem;border-radius:8px;padding:6px 10px;margin:6px 0}
+.fb.st-warn,.need{font-size:1rem;font-weight:600;border:2px solid var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 12px;margin:8px 0}.need:empty{display:none}
+.narrow{max-width:900px}
+.gate{max-width:460px;margin:20px auto}
+.eqbox{direction:ltr;text-align:center;background:var(--bg);border-radius:8px;padding:12px;margin:8px 0;font-size:1.05rem}
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;margin:8px 0;direction:ltr;align-items:center}.pick .box{direction:rtl}.parrow{font-size:1.6rem}@media (max-width:600px){.pick{grid-template-columns:1fr}.parrow{text-align:center;transform:rotate(90deg)}}
+.pick .box{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.pick .box b{display:block;margin-bottom:6px}
+.chartbox canvas{width:100%;height:auto;aspect-ratio:900/440;display:block;direction:ltr;background:var(--card)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.form2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}@media (max-width:560px){.form2{grid-template-columns:minmax(0,1fr)}.form2 select{width:100%}}
+.report{background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;padding:18px;max-height:520px;overflow:auto;font:400 15px/1.5 Arial,sans-serif}
+.report table{border-collapse:collapse;width:100%;margin:6px 0}.report th,.report td{border:1px solid #888;padding:5px;text-align:right;color:#111;background:#fff}
+.report th{background:#eee}.report h1{font-size:1.3rem}.report h2{font-size:1.05rem;margin-top:1em}
+.report img{max-width:100%}
+ol.steps li{margin:4px 0}
+.checklist{list-style:none;padding:0}.checklist li{margin:6px 0}
+#measStatus .status{display:block;width:fit-content}
+.svg-glass{stroke:var(--glass);fill:none;stroke-width:3}
+.svg-bal{fill:var(--acc-soft);stroke:var(--glass);stroke-width:2}
+.svg-txt{fill:var(--muted);font:600 13px var(--fb)}
+.zoomwrap{margin-top:10px}
+.meas,.nudge{user-select:none;-webkit-user-select:none}
+.bench .meas svg{max-height:none}
+.meas svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}
+.nudge{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0;align-items:center}
+.sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:10px}
+.sk svg{width:96px;height:64px;direction:ltr}
+.ck{list-style:none;padding:0;margin:6px 0}.ck li{margin:3px 0;font-size:.95rem}.ck li.done{color:var(--ok)}
+.think{border:1px solid var(--ok);background:var(--ok-bg);border-radius:8px;padding:10px 12px;margin-top:10px}
+.think b.t{color:var(--ok)}
+.formula{direction:ltr;text-align:center;background:var(--bg);border-radius:8px;padding:10px;margin:8px 0;font:500 1.02rem var(--fm)}
+.repban{background:var(--acc);color:#fff;border-radius:8px;padding:8px 12px;margin:6px 0 10px;font:600 1rem var(--fh,inherit);text-align:center}.repban small{font-weight:400;font-size:.9rem;opacity:.92}
+.repend{border:2px solid var(--acc);background:var(--acc-soft);border-radius:8px;padding:10px 12px;margin:12px 0 8px}
+.actdone{color:var(--ok);font-size:.95rem;margin:6px 0}.actlater{color:var(--muted);font-size:.92rem;margin:6px 0;padding:8px 12px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+.calcgrid{display:grid;grid-template-columns:auto 110px minmax(0,1fr);gap:8px 12px;align-items:center;margin:8px 0}.calcgrid .fm{direction:ltr;text-align:left;font:500 .98rem var(--fm);color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.calcgrid{grid-template-columns:minmax(0,1fr) 100px}.calcgrid .fm{grid-column:1/-1;margin-top:-4px}}
+.watch{border-inline-start:4px solid var(--acc);padding:6px 12px;margin:6px 0 10px}
+.stopask{border-top:1px dashed var(--line);margin-top:12px;padding-top:4px}.stopask p{margin:6px 0;font-size:.95rem}
+.fspan{grid-column:1/-1}.fspan:empty{display:none}
+input.byme:disabled{color:var(--ok);opacity:1;font-weight:700;-webkit-text-fill-color:var(--ok)}
+input.byauto:disabled{color:var(--err,#c0392b);opacity:1;font-weight:700;-webkit-text-fill-color:var(--err,#c0392b)}
+.a-bench,.a-card,#stepCard{scroll-margin-top:64px}
+input.num{background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:6px}
+
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}header h1{font-size:1.4rem;margin:0;order:1}header .eyebrow{order:2;margin:0;color:var(--muted)}header p{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:12px;align-items:start}
+.datap{position:sticky;top:62px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:calc(100vh - 74px);overflow:auto}
+.datap details{margin:0}.datap .inner{margin-top:10px}.datap table{margin-top:8px}.datap th,.datap td{padding:4px 6px;font-size:.88rem}
+@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}.datap{order:-1;position:static;max-height:none}}
+.vid{border:1px solid var(--acc);background:var(--acc-soft);border-radius:8px;padding:10px 12px;margin-top:14px}.vid>b{color:var(--acc)}.vid a.btn{display:inline-block;text-decoration:none}
+.ord{display:inline-block;min-width:1.45em;text-align:center;background:var(--acc);color:var(--acc-ink);border-radius:999px;font-size:.85em;margin-inline-start:4px}
+a{color:var(--acc)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">חמד״ע · כימיה · מעבדה וירטואלית</div>
+  <h1>בלונים מתנפחים</h1>
+  <p>בדקו כיצד מסת הסודה לשתייה משפיעה על נפח הבלון, כשנפח החומץ זהה.</p>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+
+<section id="t-intro" class="narrow" hidden>
+  <div class="card">
+    <h2>על הניסוי</h2>
+    <p>מכניסים סודה לשתייה לבלון, ומלבישים אותו על ארלנמאייר עם חומץ. כשמרימים את הבלון, הסודה לשתייה נופלת לחומץ, והבלון מתנפח:</p>
+    <div class="eqbox" style="direction:ltr">NaHCO<sub>3(s)</sub> + CH<sub>3</sub>COOH<sub>(aq)</sub> → Na<sup>+</sup><sub>(aq)</sub> + CH<sub>3</sub>COO<sup>−</sup><sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub></div>
+    <svg id="introSvg" viewBox="20 95 600 205" style="width:100%;max-width:560px;display:block;margin:6px auto;direction:ltr" aria-label="ציור של הציוד: בקבוקון עם סודה לשתייה, בקבוק חומץ, משורה, ארלנמאייר ובלון"></svg>
+    <p><b>מטרת הניסוי:</b> לבדוק כיצד מסת הסודה לשתייה משפיעה על נפח הבלון, כשנפח החומץ זהה.</p>
+    <p>בודקים שבע מסות של סודה לשתייה. מערכת אחת תבצעו ותמדדו בעצמכם, ואת השאר תבצע הסימולציה.</p>
+    <button class="btn full pulse" data-go="exp">המשך לניסוי</button>
+    <p class="muted small" style="margin-top:10px">כל ריצה של הסימולציה שונה מעט מהקודמת, כמו ניסוי אמיתי. העבודה נשמרת בדפדפן הזה. מומלץ לעבוד במחשב או בטאבלט.</p>
+    <details><summary>סדר העבודה</summary>
+    <ol class="steps">
+      <li><b>ניסוי</b> – תצפית והשערה, ביצוע ומדידה של מערכת אחת בשתי חזרות, ואחר כך שאר המערכות.</li>
+      <li><b>תצפיות ופרשנות</b> – השלימו את טבלת התצפיות, והוסיפו פרשנות לכל תצפית.</li>
+      <li><b>תוצאות</b> – זהו את המשתנים, חשבו את נפח הבלון, בנו גרף ובדקו אם כל הנקודות סבירות.</li>
+      <li><b>ניתוח ומסקנות</b> – תארו את המגמה והסבירו אותה.</li>
+      <li><b>דיון מסכם</b> – מקורות שגיאה ומגבלות הניסוי.</li>
+      <li><b>שאלות לניסוי (רשות)</b> – שאלות להעמקה, לפי הנחיית המורה.</li>
+      <li><b>הגשה</b> – העתיקו את הדו״ח והגישו אותו.</li>
+    </ol>
+    </details>
+    <details><summary>חומרים וציוד</summary>
+    <ul>
+      <li>סודה לשתייה, <span class="ltr">NaHCO<sub>3</sub></span></li>
+      <li>חומץ 5%, 30 מ״ל בכל חזרה</li>
+      <li>ארלנמאייר של 250 מ״ל</li>
+      <li>בלון</li>
+      <li>בקבוקון עם מנה שקולה של סודה לשתייה, ומשפך</li>
+            <li>משורה של 50 מ״ל</li>
+      <li>סרגל</li>
+    </ul>
+    </details>
+  </div>
+</section>
+
+<section id="t-gate" hidden>
+  <div class="card gate">
+    <h2>לפני שמתחילים</h2>
+    <p>הקלידו את שמכם. השם יופיע בדו״ח.</p>
+    <label class="f" for="nm">שם מלא</label><input type="text" id="nm" autocomplete="name">
+    <label class="f" for="sch">בית ספר</label><input type="text" id="sch">
+    <button class="btn full pulse" id="gateGo" style="margin-top:12px" disabled>התחלת הניסוי</button><div class="need" id="gateNeed"></div>
+  </div>
+</section>
+
+<section id="t-exp" hidden>
+  <div class="part">
+    <div class="a-card"><div class="card cur" id="stepCard"></div></div>
+    <div class="a-bench card bench">
+      <svg id="bench" viewBox="0 0 640 300" aria-label="ציור של הציוד בשלב הנוכחי"></svg>
+      <div id="benchCtl"></div>
+      <div id="zoom" class="zoomwrap" hidden></div>
+      <div id="benchCtl2"></div>
+    </div>
+    <div class="a-table card">
+      <h2>טבלת מדידות</h2>
+      <p class="small muted">המערכת שביצעתם צעד אחר צעד: המסה, נפח החומץ והמידות של הבלון שרשמתם בכל חזרה.</p>
+      <div class="tablewrap"><table><thead><tr><th>חזרה</th><th>מסת הסודה לשתייה <span class="ltr">(g)</span></th><th>נפח החומץ <span class="ltr">(mL)</span></th><th>רוחב הבלון <span class="ltr">w (cm)</span></th><th>גובה הבלון <span class="ltr">h (cm)</span></th></tr></thead><tbody id="tbodyExp"></tbody></table></div>
+      <div id="tableNext"></div>
+    </div>
+  </div>
+</section>
+
+<section id="t-obs" class="narrow" hidden><div id="obsBox"></div></section>
+<section id="t-res" class="narrow" hidden><div id="resBox"></div></section>
+<section id="t-ana" hidden><div id="anaBox"></div></section>
+<section id="t-disc" hidden><div id="discBox"></div></section>
+<section id="t-q" hidden><div id="qBox"></div></section>
+<section id="t-sub" class="narrow" hidden><div id="subBox"></div></section>
+<div class="narrow" style="margin:28px auto 0;text-align:center">
+  <div id="whoLine" class="small" style="margin-bottom:10px"></div>
+  <button class="btn sec sm" id="resetAll" style="font-size:.85rem;opacity:.85">↻ איפוס כל הסימולציה</button>
+  <div id="resetAllConfirm" class="confirm" hidden style="text-align:right">השם, כל המדידות וכל התשובות יימחקו, והסימולציה תתחיל מההתחלה. להמשיך?
+    <div class="row" style="margin-top:6px"><button class="btn" id="resetAllYes">כן, למחוק הכול</button><button class="btn sec" id="resetAllNo">ביטול</button></div></div>
+</div>
+</div>
+<script data-hemda-brand>
+/*!
+ * רכיב מיתוג משותף לסימולציות חמד״ע
+ * באתר: <script src="../shared/brand.js" defer><\/script>
+ * בקובץ להפצה עצמאית: python3 tools/inline-brand.py input.html output.html
+ * אפשרויות (מאפייני data בתגית ה־script):
+ *   data-theme="dark" | "light"  – כפיית ערכת צבעים (ברירת מחדל: זיהוי אוטומטי)
+ */
+(function () {
+  "use strict";
+  var script = document.currentScript;
+  var LOGO_VIEWBOX = "-25 -20 1176 1477";
+  var LOGO_PATH = "M31.2 1382.8C29.5 1381.1 29.5 1294.9 31.2 1293.2C31.9 1292.5 35.2 1292.0 39.0 1292.0C42.8 1292.0 46.1 1291.5 46.8 1290.8C47.7 1289.9 48.0 1273.9 48.0 1224.9C48.0 1169.5 48.2 1160.1 49.5 1159.0C51.0 1157.7 143.1 1157.3 147.0 1158.5C149.9 1159.4 150.2 1162.1 149.1 1175.3C148.5 1183.0 148.5 1189.7 149.2 1194.3C149.7 1198.1 149.9 1204.7 149.6 1208.9C149.2 1213.1 149.1 1219.9 149.2 1224.0C149.3 1228.1 149.3 1233.6 149.2 1236.2C149.1 1238.9 149.1 1242.6 149.1 1244.5C149.2 1251.8 149.1 1274.1 149.0 1276.8C148.9 1281.3 150.1 1289.4 151.2 1290.8C152.0 1291.6 156.4 1292.0 167.0 1292.0L181.9 1292.0L183.7 1289.6C185.3 1287.6 185.5 1285.9 185.2 1275.9C183.9 1242.1 184.0 1160.2 185.3 1159.2C187.5 1157.4 201.2 1156.1 207.1 1157.2C210.0 1157.7 215.1 1157.9 218.4 1157.5C221.8 1157.2 236.9 1156.7 252.1 1156.4L279.6 1155.9L281.8 1157.7L283.9 1159.5L284.2 1269.7C284.4 1344.6 284.2 1380.2 283.5 1380.9C282.6 1381.8 199.5 1383.2 171.5 1382.8C169.3 1382.8 165.9 1382.8 164.0 1382.9C162.1 1383.0 131.7 1383.3 96.5 1383.6C46.8 1383.9 32.2 1383.8 31.2 1382.8ZM485.2 1380.8C484.3 1379.9 484.0 1364.4 484.0 1314.5L484.0 1249.3L482.2 1247.7L480.4 1246.0L423.0 1245.8L365.6 1245.5L365.5 1201.7C365.4 1170.2 365.7 1157.7 366.5 1157.0C367.2 1156.4 408.2 1155.8 469.1 1155.5C524.9 1155.3 573.6 1155.0 577.5 1154.9C585.0 1154.7 590.7 1155.6 592.8 1157.2C594.5 1158.7 594.6 1241.0 592.8 1242.8C592.1 1243.5 588.8 1244.0 585.0 1244.0C581.2 1244.0 577.9 1244.5 577.2 1245.2C576.3 1246.1 576.0 1262.3 576.0 1312.1C576.0 1364.5 575.7 1378.0 574.7 1378.8C573.9 1379.5 559.4 1380.0 531.5 1380.2C508.4 1380.4 488.8 1380.9 488.0 1381.3C487.1 1381.7 485.9 1381.5 485.2 1380.8ZM621.2 1378.7C620.4 1377.8 620.1 1344.8 620.0 1267.4L620.0 1157.3L621.8 1155.7L623.6 1154.1L721.5 1153.6C775.4 1153.4 821.1 1153.2 823.0 1153.2C828.1 1153.2 830.9 1153.1 836.5 1152.5C840.5 1152.0 842.2 1152.3 844.8 1153.9L848.0 1156.0L848.0 1189.7C848.1 1217.3 848.8 1298.6 849.1 1317.0C849.2 1319.5 849.2 1322.8 849.2 1324.5C849.2 1326.2 849.4 1338.0 849.6 1350.9C850.0 1370.2 849.8 1374.6 848.6 1376.5L847.2 1378.7L819.8 1379.0C804.8 1379.3 780.8 1379.4 766.5 1379.5L740.5 1379.5L740.2 1335.1C740.1 1303.2 740.3 1290.3 741.1 1289.4C741.9 1288.5 744.5 1288.0 748.9 1288.0C752.8 1288.0 756.1 1287.5 756.8 1286.8C757.7 1285.9 758.0 1279.9 758.0 1266.0C758.0 1252.1 757.7 1246.1 756.8 1245.2C755.0 1243.4 714.7 1243.5 713.2 1245.3C712.0 1246.7 712.3 1342.9 713.5 1364.3C714.1 1374.8 714.0 1376.3 712.5 1378.1L710.7 1380.0L666.5 1380.0C631.3 1380.0 622.0 1379.7 621.2 1378.7ZM875.2 1376.8C874.3 1375.9 874.0 1349.8 874.0 1265.4L874.0 1155.1L876.1 1153.6C878.0 1152.3 892.5 1152.1 988.4 1152.1C1049.8 1152.0 1099.1 1152.4 1099.9 1152.9C1100.9 1153.6 1101.2 1156.6 1101.1 1165.6C1101.1 1172.2 1101.1 1182.7 1101.2 1189.0C1101.4 1195.3 1101.3 1204.1 1101.1 1208.5C1101.0 1212.9 1100.9 1219.2 1100.9 1222.5C1102.0 1289.5 1101.9 1373.8 1100.8 1374.8C1099.4 1375.9 1086.1 1376.5 1040.4 1377.6C1020.5 1378.0 1011.0 1377.9 1010.6 1377.1C1010.2 1376.6 1010.0 1346.5 1010.0 1310.4C1010.0 1262.8 1009.7 1244.4 1008.9 1243.4C1007.3 1241.5 976.8 1241.4 975.2 1243.3C974.3 1244.3 974.3 1327.9 975.1 1369.3C975.3 1378.7 979.3 1378.0 924.6 1378.0C888.4 1378.0 876.1 1377.7 875.2 1376.8ZM303.1 1210.7C301.4 1208.6 301.1 1124.5 302.8 1122.8C304.9 1120.7 317.8 1121.3 320.0 1123.6L321.8 1125.5L321.1 1138.5C320.7 1145.6 320.7 1153.5 321.1 1156.0C322.4 1163.9 322.2 1209.4 320.8 1210.8C319.1 1212.5 304.6 1212.4 303.1 1210.7ZM330.0 1211.4C330.0 1211.1 329.8 1198.6 329.5 1183.7C328.9 1152.3 328.9 1155.8 329.6 1145.1C330.0 1139.9 329.8 1134.5 329.0 1130.8C327.9 1125.8 327.9 1124.7 329.1 1123.4C331.0 1121.5 345.4 1121.0 347.1 1122.7C348.6 1124.2 349.1 1208.7 347.6 1210.8C346.7 1212.0 330.0 1212.6 330.0 1211.4ZM27.2 1080.7C26.4 1079.7 25.9 1053.0 25.7 985.4C25.5 933.8 25.2 890.8 25.2 890.0C24.9 886.6 24.8 866.9 25.0 858.0C25.3 837.9 25.4 832.0 25.3 816.5C25.1 784.4 25.1 734.3 25.2 727.0C25.3 720.2 25.0 674.7 24.7 644.0C24.7 637.1 24.7 626.5 24.8 620.5C24.9 614.5 24.8 481.0 24.5 323.9C24.1 88.9 24.2 38.1 25.3 37.2C26.2 36.4 58.4 36.0 134.5 35.9C193.9 35.8 243.2 35.4 244.1 34.9C245.0 34.5 316.7 33.9 403.6 33.6C563.4 33.1 575.3 33.0 578.0 32.9C578.8 32.8 641.1 32.6 716.5 32.4C812.5 32.2 855.0 31.7 858.5 30.9C861.6 30.3 867.6 30.1 874.0 30.4C883.6 31.0 891.3 31.1 908.2 31.0C911.7 30.9 923.6 31.2 934.8 31.5C948.1 32.0 956.1 31.8 958.1 31.1C963.0 29.4 1096.9 29.5 1098.6 31.2C1099.7 32.3 1100.0 66.1 1100.4 216.5C1100.7 317.7 1101.0 401.9 1101.0 403.5C1101.1 406.3 1101.1 410.2 1100.9 422.0C1100.8 424.5 1100.8 428.5 1100.9 431.0C1102.5 603.7 1102.5 1073.0 1100.9 1074.1C1098.7 1075.4 1042.6 1076.1 890.0 1076.6C805.6 1076.8 679.6 1077.4 610.0 1077.9C540.4 1078.4 482.4 1078.8 481.0 1078.8C473.0 1078.6 441.7 1078.6 437.5 1078.7C434.8 1078.8 428.7 1079.0 424.0 1079.0C419.3 1079.0 355.2 1079.5 281.5 1080.0C207.8 1080.5 120.7 1081.2 87.9 1081.5C38.5 1082.0 28.1 1081.8 27.2 1080.7ZM806.2 1000.8C811.1 995.4 812.0 992.6 809.8 989.9C809.1 989.0 800.6 981.0 791.0 972.0C781.4 963.0 767.9 950.2 761.0 943.6C741.7 925.0 713.3 898.1 707.2 892.5C704.2 889.8 695.4 881.4 687.6 873.9C679.8 866.5 665.4 852.8 655.5 843.5C645.6 834.3 632.5 821.9 626.5 816.1C611.9 801.9 583.1 774.8 575.0 767.4C571.4 764.2 565.6 758.6 561.9 755.0C554.5 747.6 548.0 742.0 546.9 742.0C545.7 742.0 536.0 753.1 536.0 754.5C536.0 755.3 539.7 759.4 544.1 763.7C548.6 768.0 557.1 776.2 563.1 782.0C569.0 787.8 576.7 795.0 580.1 798.0C592.3 808.8 601.7 817.6 612.5 828.6C618.6 834.8 625.6 841.4 628.0 843.5C631.9 846.6 647.0 860.8 666.5 879.5C669.4 882.2 673.5 886.1 675.7 888.0C677.8 889.9 680.2 892.4 681.0 893.5C681.8 894.6 684.4 897.0 686.8 898.9C689.1 900.7 697.5 908.5 705.5 916.3C713.4 924.1 723.1 933.4 727.1 937.0C731.0 940.6 741.3 950.3 749.9 958.7C758.5 967.0 766.6 974.7 768.0 975.8C769.4 976.9 776.8 984.1 784.5 991.8C792.2 999.5 799.2 1005.9 800.0 1005.9C800.8 1006.0 803.6 1003.6 806.2 1000.8ZM463.5 962.5C464.6 962.0 465.7 961.3 466.0 960.8C466.9 959.7 465.0 943.6 462.0 926.5C461.5 923.2 460.5 916.9 460.0 912.5C458.9 903.2 456.7 888.4 454.1 872.0C452.5 862.5 451.0 851.8 449.9 844.0C448.8 835.8 447.5 826.7 446.0 817.5C444.4 807.6 443.3 800.3 441.0 784.5C439.8 776.2 438.5 767.0 438.0 764.0C436.0 751.6 434.8 743.2 434.0 737.5C432.6 727.5 431.1 717.9 430.1 711.0C429.5 707.4 428.6 700.5 428.1 695.5C427.5 690.5 426.6 684.9 426.1 683.0C425.5 681.1 424.6 675.7 424.0 671.0C422.7 660.9 421.5 652.8 420.0 644.0C419.4 640.4 418.5 633.7 418.1 629.0C417.2 619.7 416.2 615.1 414.8 613.4C413.9 612.2 406.2 612.6 402.2 614.1L399.9 615.0L400.3 624.3C400.8 633.0 401.6 639.4 404.0 652.0C404.6 655.0 405.5 661.5 406.0 666.5C407.0 676.7 408.3 685.2 410.0 692.5C410.7 695.2 411.5 701.1 412.0 705.5C412.5 709.9 413.4 716.0 414.0 719.0C414.6 722.0 415.5 728.8 415.9 734.0C416.4 739.2 417.3 745.5 418.0 748.0C418.7 750.5 419.6 755.9 420.1 760.0C421.3 770.7 424.2 791.0 426.0 801.5C426.7 805.4 427.6 811.4 428.1 815.0C428.5 818.6 429.4 824.2 429.9 827.5C430.4 830.8 431.4 836.9 431.9 841.0C432.5 845.1 433.5 851.2 434.1 854.5C434.7 857.8 435.5 864.8 436.0 870.0C436.5 875.2 437.4 882.0 438.0 885.0C438.6 888.0 439.5 893.4 440.0 897.0C440.5 900.6 441.4 906.2 442.0 909.5C445.0 926.3 446.0 933.5 447.8 952.2C448.8 963.3 450.1 964.9 456.7 964.0C459.4 963.6 462.4 962.9 463.5 962.5ZM729.3 738.6C742.7 736.1 743.2 735.8 750.6 728.5C759.2 720.0 760.6 717.9 762.5 710.6C766.5 695.3 762.8 678.8 753.4 669.5C750.4 666.6 745.9 663.2 743.3 662.0C740.6 660.8 737.4 658.9 736.1 657.9C732.0 654.6 720.3 655.8 710.2 660.6C708.4 661.4 703.9 665.2 700.1 669.0C691.1 678.1 688.8 684.1 688.3 699.5L687.9 710.5L692.8 718.7C695.5 723.2 699.0 728.0 700.6 729.4C705.9 733.9 722.2 740.4 725.8 739.4C726.6 739.2 728.2 738.8 729.3 738.6ZM628.2 728.1C647.5 723.8 657.9 701.3 648.9 683.5C644.1 674.0 639.5 669.9 629.0 665.8C623.4 663.6 618.3 663.5 611.7 665.7C589.6 672.9 580.8 699.9 595.0 717.4C603.4 727.9 614.0 731.3 628.2 728.1ZM857.2 678.0C860.1 676.9 863.4 676.0 864.5 676.0C865.6 676.0 869.2 674.0 872.5 671.5C875.8 669.0 879.2 666.8 880.0 666.5C882.5 665.6 889.1 655.6 892.2 647.8C900.4 627.8 897.9 609.8 884.6 592.5C878.8 584.9 867.7 577.7 858.5 575.4C854.2 574.4 838.3 574.5 832.9 575.7C820.0 578.4 804.0 593.7 798.4 608.7C791.9 626.3 797.2 651.6 810.0 664.0C823.7 677.1 843.8 683.1 857.2 678.0ZM559.7 674.3C570.5 669.2 575.7 649.3 569.5 637.0C565.0 628.1 557.1 622.0 550.2 622.0C540.8 622.0 530.4 631.5 527.8 642.5C524.8 654.8 529.5 668.7 538.4 674.1C542.5 676.6 554.7 676.7 559.7 674.3ZM335.2 607.4C337.6 604.9 341.3 601.6 343.5 600.1C345.7 598.5 350.4 594.4 354.0 590.9C357.6 587.4 362.6 582.9 365.0 581.0C367.4 579.1 372.4 574.6 376.0 571.1C379.6 567.6 384.5 563.1 387.0 561.2C389.5 559.2 394.7 554.6 398.5 551.0C414.9 535.8 418.8 532.3 423.0 529.0C425.5 527.1 429.8 523.2 432.6 520.5C435.4 517.8 440.1 513.5 442.9 511.0C450.0 504.9 457.4 498.4 463.5 493.0C466.2 490.5 470.1 487.3 472.0 485.8C473.9 484.4 478.4 480.4 482.0 476.9C485.6 473.4 490.6 468.9 493.0 467.0C495.4 465.1 500.3 460.7 503.9 457.2C507.4 453.8 510.6 451.0 511.1 451.0C512.6 451.0 514.2 446.9 513.6 444.6C513.3 443.4 511.7 441.0 509.9 439.2C504.9 434.1 502.8 434.7 492.5 444.8C482.3 454.7 476.4 459.9 470.0 465.0C467.6 466.9 464.4 469.6 462.9 471.0C461.4 472.4 458.7 474.9 456.8 476.5C449.7 482.8 436.4 494.7 430.0 500.5C420.6 509.1 410.1 518.4 398.0 529.0C392.2 534.0 384.4 541.0 380.5 544.5C376.6 548.0 371.0 553.0 368.0 555.7C365.0 558.3 362.3 560.8 362.0 561.1C361.7 561.4 360.5 562.3 359.3 563.1C358.1 564.0 353.3 568.2 348.7 572.6C344.0 576.9 337.0 583.4 333.0 587.0C321.7 597.1 318.0 600.7 318.0 601.8C318.0 603.7 326.9 612.0 328.9 612.0C330.0 612.0 332.8 609.9 335.2 607.4ZM523.4 604.5C534.4 601.3 540.5 593.1 539.8 582.1C539.0 568.5 531.5 560.0 520.2 560.0C505.7 560.0 498.0 568.0 498.0 583.3C498.0 593.3 500.6 598.3 508.0 602.7C514.3 606.4 516.1 606.6 523.4 604.5ZM644.0 590.8C645.9 590.7 649.1 591.0 651.0 591.4C654.1 592.1 654.9 591.8 657.3 589.4C659.2 587.5 659.8 586.2 659.3 585.1C658.9 584.2 658.3 568.4 658.0 550.0L657.5 516.5L619.1 516.2C594.6 516.1 580.3 516.3 579.6 517.0C578.2 518.4 578.7 589.0 580.2 590.7C581.2 592.0 597.4 592.0 644.0 590.8ZM141.4 571.4C155.2 562.2 168.4 553.4 170.8 551.9C173.1 550.3 175.4 549.0 175.7 549.0C176.1 549.0 177.5 548.0 178.9 546.7C180.4 545.4 186.0 541.5 191.5 538.0C197.0 534.5 201.7 531.4 202.0 531.0C202.5 530.4 213.6 523.0 221.0 518.5C223.5 517.0 225.7 515.4 226.0 515.0C226.5 514.4 245.0 501.8 248.9 499.5C249.8 498.9 255.2 495.4 260.9 491.5C272.8 483.3 276.6 480.9 285.2 475.6C293.7 470.3 315.4 455.9 316.0 455.1C316.5 454.5 331.7 444.5 335.1 442.5C340.1 439.7 355.6 429.6 356.0 429.0C356.3 428.5 361.2 425.4 367.0 422.0C372.8 418.5 377.7 415.4 378.0 415.1C378.3 414.7 380.1 413.3 382.0 412.0C383.9 410.7 385.7 409.3 386.0 408.9C386.3 408.6 388.0 407.5 389.7 406.6C392.8 405.1 399.3 400.9 401.5 399.2C402.1 398.8 404.1 397.4 406.0 396.0C414.4 390.2 415.1 386.9 409.9 379.3C405.4 372.8 407.8 371.7 373.2 394.9C360.4 403.5 348.5 411.4 346.7 412.5C344.9 413.6 340.4 416.6 336.8 419.2C333.1 421.9 329.9 424.0 329.6 424.0C328.8 424.0 321.0 429.1 244.0 480.2C209.6 503.0 180.1 522.4 178.4 523.3C176.7 524.2 174.8 525.6 174.1 526.4C173.3 527.3 170.5 529.4 167.6 531.0C164.8 532.7 157.8 537.4 152.0 541.5C146.2 545.6 136.9 551.7 131.2 555.2C112.6 566.6 108.5 570.0 108.2 574.3C108.0 576.8 108.5 578.9 109.9 580.9C111.1 582.5 112.0 584.2 112.0 584.7C112.0 585.9 114.2 588.0 115.4 588.0C115.9 588.0 127.6 580.5 141.4 571.4ZM692.7 578.2C695.8 575.1 701.0 568.9 704.3 564.5C707.7 560.1 711.6 555.4 713.0 554.0C714.4 552.6 716.7 549.9 718.1 548.0C719.6 546.1 722.6 542.5 724.8 540.1C733.9 530.2 734.0 526.0 725.5 520.4C722.6 518.4 719.7 517.1 719.1 517.4C718.6 517.8 715.1 522.0 711.4 526.8C705.3 534.6 692.6 549.8 679.8 564.8C673.9 571.6 673.5 574.8 678.2 578.2C680.0 579.4 682.4 581.2 683.4 582.2C686.2 584.8 686.5 584.6 692.7 578.2ZM931.5 543.3C939.1 540.0 944.2 536.5 950.7 530.1C957.4 523.5 960.4 518.3 964.6 506.2L968.0 496.5L968.0 484.7C968.0 475.0 967.6 471.9 965.9 467.7C964.7 464.8 963.1 460.7 962.2 458.5C961.3 456.3 958.6 451.3 956.1 447.3C950.4 438.3 940.7 431.6 926.9 426.9L917.8 423.9L908.2 425.0C894.9 426.6 884.7 431.5 876.0 440.7C867.4 449.9 865.1 454.4 859.0 474.5C856.4 483.4 859.5 505.2 865.0 516.0C870.8 527.6 885.0 540.8 895.5 544.3C905.2 547.5 922.7 547.1 931.5 543.3ZM551.0 542.7C558.7 540.0 560.9 537.1 562.1 528.1C563.8 515.8 559.5 506.4 551.2 504.3C547.1 503.3 539.9 507.6 537.5 512.5C535.3 517.0 534.9 531.6 537.0 535.4C537.7 536.9 546.8 544.2 547.5 544.0C547.5 544.0 549.1 543.4 551.0 542.7ZM683.8 500.1C690.7 491.7 690.2 490.8 672.1 478.0C660.7 470.0 651.3 463.1 643.1 456.7C640.2 454.4 636.3 451.6 634.5 450.5C632.7 449.4 628.6 446.5 625.5 444.0C619.8 439.5 611.6 433.6 600.9 426.2C595.1 422.2 580.7 411.5 568.2 402.1C546.0 385.2 545.2 384.9 540.8 391.7C536.1 399.2 536.0 399.2 537.4 401.1C539.1 403.6 556.1 417.2 563.5 422.1C573.5 428.6 580.2 433.4 582.4 435.5C583.5 436.7 588.8 440.6 594.0 444.2C599.2 447.9 604.6 451.9 606.0 453.2C607.4 454.5 610.8 457.1 613.5 459.0C622.7 465.2 635.5 474.4 639.4 477.7C641.5 479.4 644.7 481.6 646.6 482.5C648.4 483.4 652.0 485.9 654.5 488.0C657.1 490.2 659.5 492.0 659.9 492.0C660.3 492.0 662.0 493.2 663.6 494.8C668.5 499.5 677.4 506.0 678.5 505.7C679.0 505.5 681.4 503.0 683.8 500.1ZM589.5 500.4C595.0 497.8 596.5 494.6 596.3 486.3C596.1 478.0 595.1 475.6 590.7 473.0C584.1 469.0 577.5 471.5 573.9 479.4C571.5 484.8 571.5 488.4 574.1 493.8C576.3 498.2 581.0 502.0 584.3 502.0C585.4 502.0 587.7 501.3 589.5 500.4ZM731.7 474.9C733.0 473.6 732.4 421.8 731.0 414.5C730.5 411.8 729.8 398.0 729.4 384.0C728.7 350.6 726.6 299.9 724.5 259.2L723.7 244.8L721.3 243.3C718.5 241.5 710.5 242.0 708.5 244.1C707.5 245.2 707.4 250.7 708.1 271.0C708.6 285.0 709.3 308.6 709.6 323.5C709.9 338.3 710.6 351.2 711.1 352.1C711.6 353.1 712.0 363.8 712.0 376.0C712.0 388.2 712.4 398.9 712.9 399.9C713.4 400.8 714.1 413.5 714.4 428.0C715.0 459.3 715.9 473.0 717.2 474.8C718.5 476.3 730.2 476.4 731.7 474.9ZM900.4 387.1C902.1 386.6 906.0 385.6 909.0 385.0C920.0 382.6 937.1 372.6 945.7 363.4C962.9 345.0 969.5 328.6 969.3 304.5C969.3 290.7 968.4 285.1 964.8 276.0C963.4 272.4 962.0 268.7 961.6 267.7C959.3 260.9 942.7 242.4 933.7 236.7C924.3 230.7 911.8 224.7 906.5 223.7C899.9 222.4 874.7 222.4 869.0 223.7C855.8 226.7 842.5 234.6 830.2 246.8C819.4 257.5 812.8 268.0 809.2 280.0C808.6 281.9 807.7 285.1 807.1 287.1C805.8 291.4 805.6 319.9 806.9 323.2C807.4 324.5 808.4 327.5 809.1 330.0C809.8 332.5 810.9 335.6 811.6 337.0C812.3 338.4 814.0 342.1 815.4 345.2C816.8 348.4 818.3 351.0 818.9 351.0C819.4 351.0 820.9 352.8 822.2 354.9C831.2 370.0 856.5 385.7 872.3 386.1C874.1 386.1 876.4 386.5 877.5 387.0C880.2 388.2 896.6 388.2 900.4 387.1ZM544.2 334.2C545.1 333.3 546.0 330.9 546.4 329.0C548.2 318.6 548.2 318.4 546.6 317.1C545.8 316.4 541.3 314.9 536.8 313.9C532.2 312.8 526.7 311.5 524.5 310.9C522.3 310.3 518.7 309.5 516.5 309.0C510.1 307.6 492.1 303.3 485.0 301.4C471.9 298.0 454.3 293.8 447.5 292.3C439.3 290.6 437.0 290.0 422.9 286.0C417.0 284.4 411.4 283.0 410.4 283.0C409.4 283.0 406.1 282.2 403.1 281.1C400.0 280.1 395.0 278.8 392.0 278.1C389.0 277.4 384.9 276.5 383.0 276.0C373.5 273.5 362.8 270.9 353.0 268.7C349.4 267.9 343.8 266.4 340.5 265.5C332.0 263.2 328.7 262.3 318.5 260.1C306.0 257.3 282.5 251.4 270.5 248.0C265.0 246.5 258.2 244.7 255.5 244.0C245.2 241.6 243.3 241.2 236.5 239.1C219.6 234.1 219.6 234.2 216.3 250.3C215.6 253.9 217.2 255.6 222.3 256.4C231.7 258.0 240.0 259.8 248.0 261.9C265.0 266.4 271.6 268.0 273.3 268.0C274.4 268.0 278.8 269.2 282.9 270.7C290.6 273.3 295.3 274.5 304.5 275.9C307.2 276.3 310.6 277.2 312.0 278.0C313.4 278.7 316.5 279.7 319.0 280.2C336.4 283.3 339.5 284.1 349.6 287.6C353.5 288.9 357.7 290.0 359.0 290.0C360.3 290.0 362.7 290.4 364.4 290.9C382.1 296.1 389.9 298.0 393.2 298.0C395.4 298.0 397.8 298.7 408.1 302.1C411.2 303.2 414.7 304.0 415.8 304.0C417.0 304.0 418.9 304.4 420.2 304.9C421.5 305.4 425.2 306.3 428.5 307.0C431.8 307.6 436.8 308.9 439.5 309.7C442.2 310.6 446.3 311.6 448.5 312.1C450.7 312.5 454.5 313.4 457.0 314.0C459.5 314.5 463.1 315.3 465.0 315.6C466.9 315.9 470.8 317.0 473.5 318.0C476.2 319.0 481.2 320.3 484.5 321.0C487.8 321.7 493.6 323.1 497.5 324.2C504.6 326.2 506.4 326.6 518.0 329.5C527.6 332.0 531.5 332.9 536.0 333.9C538.3 334.4 540.4 335.0 540.7 335.4C541.7 336.4 542.6 336.1 544.2 334.2ZM647.5 328.7C653.9 322.6 653.7 320.1 646.2 312.5C638.2 304.3 623.5 288.6 612.0 276.0C606.8 270.2 597.3 260.1 591.0 253.5C584.7 246.8 576.4 237.9 572.5 233.5C568.6 229.2 562.8 223.0 559.5 219.6C556.2 216.3 552.8 212.6 552.0 211.3C551.1 210.1 548.0 206.5 545.0 203.3C529.2 186.3 526.1 183.0 521.5 178.0C508.3 163.5 492.9 147.0 487.5 141.5C481.8 135.6 471.1 124.1 457.0 108.6C453.4 104.7 445.7 96.3 439.9 90.0C434.1 83.7 427.1 76.0 424.4 73.0C416.7 64.4 416.0 64.2 409.9 69.7C401.9 76.9 402.2 77.8 420.0 96.0C425.7 101.9 436.6 114.1 438.6 116.9C439.3 117.8 446.5 125.3 454.6 133.5C462.8 141.8 471.5 151.0 474.0 154.0C476.5 157.0 480.1 161.1 482.0 163.0C483.9 164.9 488.4 169.8 492.0 173.9C495.6 178.0 502.3 185.2 507.0 189.9C511.7 194.6 516.6 199.8 517.9 201.5C519.1 203.2 525.0 209.4 530.8 215.5C536.7 221.6 542.6 227.8 543.8 229.5C545.1 231.2 552.1 238.8 559.3 246.5C566.6 254.2 575.2 263.4 578.5 267.0C581.8 270.5 587.1 276.1 590.2 279.3C593.3 282.5 596.6 286.3 597.5 287.6C598.3 288.9 603.9 295.1 609.9 301.2C615.8 307.4 624.9 317.1 630.0 322.8C635.4 328.7 640.0 333.0 641.1 333.0C642.1 333.0 645.0 331.1 647.5 328.7Z";
+  var TITLE = "הפעילות פותחה בחמד״ע";
+  var SUBTITLE = "המרכז לחינוך מדעי בתל אביב-יפו";
+
+  function luminance(rgb) {
+    var m = rgb.match(/\d+(\.\d+)?/g);
+    if (!m) return 1;
+    var c = m.slice(0, 3).map(function (v) {
+      v = Number(v) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+
+  function detectTheme() {
+    var forced = script && script.dataset.theme;
+    if (forced === "dark" || forced === "light") return forced;
+    // טקסט בהיר פירושו רקע כהה. בודקים את צבע הטקסט ולא את הרקע,
+    // כי רקע של הדרגתיות אינו מחזיר צבע אחד.
+    return luminance(getComputedStyle(document.body).color) > 0.5 ? "dark" : "light";
+  }
+
+  var CSS =
+    ".hemda-brand{display:flex;justify-content:center;margin:28px auto 6px;padding:0 12px}" +
+    ".hemda-brand__tag{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;" +
+    "border-radius:12px;border:1px solid var(--hemda-brand-line);background:var(--hemda-brand-bg);" +
+    "font:14px/1.35 Arial,sans-serif;direction:rtl;text-align:start}" +
+    ".hemda-brand svg{height:44px;width:auto;flex:none;display:block}" +
+    ".hemda-brand__title{display:block;font-weight:bold;color:var(--hemda-brand-ink)}" +
+    ".hemda-brand__sub{display:block;font-size:12.5px;color:var(--hemda-brand-dim)}" +
+    ".hemda-brand--dark{--hemda-brand-ink:#eef2f0;--hemda-brand-dim:#aebcbe;" +
+    "--hemda-brand-line:rgba(255,255,255,.16);--hemda-brand-bg:transparent}" +
+    ".hemda-brand--light{--hemda-brand-ink:#1f2937;--hemda-brand-dim:#4b5563;" +
+    "--hemda-brand-line:rgba(0,0,0,.14);--hemda-brand-bg:transparent}" +
+    "@media print{.hemda-brand{margin-top:12px}}";
+
+  function build() {
+    if (document.querySelector(".hemda-brand")) return;
+    var style = document.createElement("style");
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var theme = detectTheme();
+    var footer = document.createElement("footer");
+    footer.className = "hemda-brand hemda-brand--" + theme;
+    footer.innerHTML =
+      '<div class="hemda-brand__tag">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + LOGO_VIEWBOX + '" role="img" aria-label="לוגו חמד״ע">' +
+      '<rect x="-25" y="-20" width="1176" height="1477" rx="40" fill="#fff"/><path fill="#05702a" fill-rule="evenodd" d="' + LOGO_PATH + '"/></svg>' +
+      '<span><span class="hemda-brand__title">' + TITLE + "</span>" +
+      '<span class="hemda-brand__sub">' + SUBTITLE + "</span>" +
+      "</span></div>";
+    (document.querySelector("main") || document.body).appendChild(footer);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
+
+</script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const KEY='hemda-balloons-level1-v5';
+/* ===== המודל =====
+   חומץ 5%: כ־0.050 g חומצת חומץ ב־1 mL (שונה מעט בכל בקבוק, ±3%). 30 mL ≈ 0.025 mol, מגיב עם כ־2.1 g סודה לשתייה.
+   גז: מספר המולים של התוצר לפי הגורם המגביל, כפול הנפח המולרי בטמפרטורת החדר (כ־24.3 L/mol).
+   הפסדים (שיטתיים, משתנים מעט): לחץ הבלון, התקררות התמיסה והסוף האיטי של התגובה (פקטור כ־0.82), פחמן דו־חמצני שמתמוסס בחומץ (15–20 mL),
+   ובלון שלא הולבש היטב (15%–30% מהגז בורח). צורת הבלון: גוף מוארך (אליפסואיד) וצוואר. חישוב כדור לפי קוטר ממוצע נותן כ־5%–10% יותר;
+   מדידת הגובה מפי הארלנמאייר (כולל הצוואר) נותנת יותר. שגיאה אקראית: ריכוז החומץ, טמפרטורה, המנה השקולה (±0.02 g), קריאת המשורה, מיקום הסמנים בסרגל. */
+/* שבע מסות קבועות. התלמיד מבצע אחת מארבע הראשונות, רואה את ארבעתן, חוזה, ואז רואה את שלוש הגדולות */
+const MASSES=[0.5,1,1.5,2,2.5,3,3.5],SMALL=MASSES.filter(m=>m<=2),BIG=MASSES.filter(m=>m>2);
+const MM=84.01,MA=60.05,PX=24;
+const TABS=[['intro','מבוא'],['exp','ניסוי'],['obs','תצפיות ופרשנות'],['res','תוצאות'],['ana','ניתוח ומסקנות'],['disc','דיון מסכם'],['q','שאלות לניסוי (רשות)'],['sub','הגשה']];
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+const rnd=(a,b)=>a+(b-a)*Math.random();
+const r2=x=>Math.round(x*100)/100;
+const nowS=()=>Date.now()/1000;
+const TAU=4.5;
+function newEnv(){return {c:0.050*(1+.03*gauss()),T:273.15+rnd(22,26),boat:r2(rnd(1.80,1.95)),uc:rnd(5.8,7.2),vlip:rnd(1.9,2.6),Ln:rnd(2.6,3.4),a0:1.12+.03*gauss()};}
+function freshRun(){return {tare:0,soda:0,massRec:'',massOk:false,massFb:'',pours:0,cyl:0,cylRec:'',cylOk:false,cylFb:'',vinIn:false,vin:0,sodaIn:false,sodaBal:0,
+  fit:'',refits:0,lifted:false,t0:0,Vfin:0,lostFrac:0,stopped:false,touched:false,shape:null,mk:{L:1.3,R:13.2,T:16.4,B:0.6},ro:{h:0,v:0},sel:'L',wRec:'',hRec:'',measOk:false,measFb:'',inclNeck:false};}
+function fresh(){return {v:1,name:'',school:'',tab:'intro',seen:{},mass:null,quick:{},redo:[],redoMode:'',step:1,rep:1,phase:'pre',env:newEnv(),runs:[freshRun(),freshRun()],
+  obs:{before:'',during:'',after:'',cmp:''},interp:{before:'',during:'',after:'',cmp:''},hyp:{shape:'',why:''},
+  eq:{s:['','','','','',''],ok:false,fb:'',revealed:false,askReveal:false},
+  pred:'',
+  res:{iv:'',dv:'',rq:'',consts:[],ttl:'',calc:{wa:'',ha:'',d:'',r:'',V:''},calcOk:false,calcTry:0,calcFb:'',auto:{},tl:{up:[],flat:[]},out:{ans:'',k:'',why:''},gx:'',gy:'',gtype:'',gOk:false},
+  ana:{cmp:'',shape:'',stopM:'',stopOk:false,real:'',trend:'',who:'',whoWhy:'',whoChk:false,expl:'',explHint:0,explAdd:'',concl:''},
+  disc:{err:'',hint:false},
+  q:{rep:'',err:'',errV:'',errVOk:false,exp:'',expOk:false,expTxt:'',neck:'',neckTxt:'',tr:'',trM:'',trMOk:false,trTxt:'',na:'',naTxt:'',naHint:0},
+  staleAna:false,staleDisc:false,staleQ:false};}
+function merge(def,obj){if(obj===undefined||obj===null)return def;if(typeof obj!=='object'||Array.isArray(obj))return obj;
+  for(const k in def){if(obj[k]===undefined)obj[k]=def[k];else if(def[k]&&typeof def[k]==='object'&&!Array.isArray(def[k]))obj[k]=merge(def[k],obj[k]);}return obj;}
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
+S=(!S||S.v!==1)?fresh():merge(fresh(),S);
+if(!Array.isArray(S.runs)||S.runs.length!==2)S.runs=[freshRun(),freshRun()];
+S.runs=S.runs.map(r=>{const m=merge(freshRun(),r);m.mk=merge(freshRun().mk,m.mk);m.ro=merge(freshRun().ro,m.ro);return m;});
+if(!Array.isArray(S.eq.s)||S.eq.s.length!==6)S.eq.s=['','','','','',''];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+const L=s=>`<span class="ltr">${s}</span>`;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parseNum=s=>{s=String(s??'').trim().replace(',','.').replace(/[^\d.\-]/g,'');if(s===''||s==='-'||s==='.')return NaN;return +s;};
+const filled=s=>!!String(s??'').trim();
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const mmss=s=>{s=Math.floor(Math.max(0,s)+1e-6);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+const fmtM=m=>(+m).toFixed(1);
+const INTERP_WORDS=['פחמן','הגיב','בגלל','מולקול','חומצ','גז '];
+const looksInterp=s=>/(^|\s)כי\s/.test(String(s))||INTERP_WORDS.some(w=>String(s).includes(w));
+const why=()=>String(S.hyp.why||'').trim().replace(/^כי[\s,:…]+/,'');
+const toCard=()=>{if(innerWidth<900){const c=$('stepCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}};
+const toEl=id=>{const e=$(id);if(e)e.scrollIntoView({behavior:'smooth',block:'center'});};
+const R=()=>S.runs[S.rep-1];
+
+/* ---------- model ---------- */
+function gasFinal(run,env){ // mL of gas in the balloon at the end
+  const nS=run.sodaBal/MM,nA=run.vin*env.c/MA,n=Math.min(nS,nA),Vm=22.414*env.T/273.15*1000;
+  let V=n*Vm*(.82*(1+.025*gauss()))-rnd(15,20);
+  return Math.max(18,V);}
+function makeShape(V,rep,env){const Ln=env.Ln+(rep===2?rnd(-.1,.15):0),neckV=Math.PI*.8*.8*Ln,Vb=Math.max(10,V-neckV);
+  let a=env.a0+.35*Math.exp(-Vb/150);if(rep===2)a*=.965;
+  const w=Math.cbrt(6*Vb/(Math.PI*a)),h=a*w;
+  return {w,h,Ln,uc:env.uc+(rep===2?rnd(-.4,.4):0),vlip:env.vlip};}
+const sphereV=(w,h)=>4/3*Math.PI*((w+h)/4)**3;
+/* ---------- data helpers ---------- */
+/* אחרי ארבע המערכות הקטנות ולפני הגדולות */
+const half=()=>S.phase!=='done'&&S.step===6&&SMALL.every(m=>m===S.mass||S.quick[String(m)]);
+function tested(){const ks=new Set();if(S.mass!=null&&(S.phase==='done'||half()))ks.add(S.mass);for(const k in S.quick)ks.add(+k);return [...ks].sort((a,b)=>a-b);}
+const mean2=a=>(a[0]+a[1])/2;
+function ownWH(){return [0,1].map(i=>[parseNum(S.runs[i].wRec),parseNum(S.runs[i].hRec)]);}
+function classRows(){return tested().map(m=>{const k=String(m),mine=m===S.mass;
+  if(mine){const c=S.res.calc,V=S.res.calcOk?parseNum(c.V):NaN;return {m,k,mine,w:parseNum(c.wa),h:parseNum(c.ha),V,ok:!isNaN(V)};}
+  const q=S.quick[k],w=mean2(q.w),h=mean2(q.h);return {m,k,mine,w,h,V:Math.round(sphereV(w,h)),ok:true};});}
+const usedRows=()=>classRows();
+const myKey=()=>S.mass==null?'':String(S.mass);
+const repV=i=>{const o=ownWH()[i];return Math.round(sphereV(o[0],o[1]));};
+const ownV=()=>{const o=ownWH();return Math.round(sphereV((o[0][0]+o[1][0])/2,(o[0][1]+o[1][1])/2));};
+const ownBad=()=>S.runs.some(r=>r.inclNeck||r.lostFrac>.1);
+const rowV=k=>{const x=classRows().find(y=>y.k===k);return x&&!isNaN(x.V)?x.V:NaN;};
+function classFilled(){const u=usedRows();return S.res.calcOk&&u.length>=4&&u.every(x=>x.ok);}
+function quickRun(m){const env=S.env,w=[],h=[];
+  for(let k=1;k<=2;k++){const run={sodaBal:(m+.015*gauss())*(1-rnd(0,.02)),vin:30+.4*gauss()};let V=gasFinal(run,env);if(Math.random()<.05)V*=1-rnd(.1,.2);
+    const sh=makeShape(V,k,env);w.push(Math.round((sh.w+.06*gauss())*10)/10);h.push(Math.round((sh.h+.06*gauss())*10)/10);}
+  return {w,h};}
+function pts(){return usedRows().filter(x=>x.ok).map(x=>({m:x.m,y:x.V,k:x.k}));}
+/* נקודה שהתלמיד סימן כחריגה ונימק: לא נכללת בחישוב המשמש למשוב בלבד. היא נשארת בגרף, בטבלה ובדו״ח */
+const outK=()=>{const o=S.res.out;return o.ans==='yes'&&o.k&&filled(o.why)?o.k:'';};
+function estStop(){const P=pts().filter(p=>p.k!==outK());const A=P.filter(p=>p.m<=1.5),B=P.filter(p=>p.m>=2.5);if(!A.length||!B.length)return null;
+  const slope=A.reduce((s,p)=>s+p.m*p.y,0)/A.reduce((s,p)=>s+p.m*p.m,0),pl=B.reduce((s,p)=>s+p.y,0)/B.length;return {slope,pl,m:pl/slope};}
+function trendFit(){const P=pts(),tl=S.res.tl,U=P.filter(p=>tl.up.includes(p.k)),F=P.filter(p=>tl.flat.includes(p.k));
+  if(U.length<2||!F.length)return null;const n=U.length,mx=U.reduce((s,p)=>s+p.m,0)/n,my=U.reduce((s,p)=>s+p.y,0)/n;
+  const sxx=U.reduce((s,p)=>s+(p.m-mx)**2,0);if(sxx<=0)return null;const a=U.reduce((s,p)=>s+(p.m-mx)*(p.y-my),0)/sxx,b=my-a*mx,c=F.reduce((s,p)=>s+p.y,0)/F.length;
+  return {a,b,c,x:a>0?(c-b)/a:NaN};}
+
+/* ---------- tabs ---------- */
+function obsDone(){return ['before','during','after','cmp'].every(k=>filled(S.obs[k])&&filled(S.interp[k]));}
+const CONSTS=[['mass','מסת הסודה לשתייה'],['vin','נפח החומץ'],['bal','סוג הבלון'],['vol','נפח הבלון'],['vtype','סוג החומץ'],['flask','סוג הכלי'],['way','דרך המדידה של הבלון']];
+const constsBad=()=>S.res.consts.some(k=>k==='mass'||k==='vol');
+const constsOk=()=>{const c=S.res.consts;return !constsBad()&&c.includes('vin')&&c.length>=3;};
+function resDone(){const r=S.res;return r.iv==='mass'&&r.dv==='vol'&&constsOk()&&filled(r.rq)&&filled(r.ttl)&&r.calcOk&&classFilled()&&r.gOk&&(r.out.ans==='no'||(r.out.ans==='yes'&&!!r.out.k&&filled(r.out.why)));}
+function anaDone(){const a=S.ana;return !S.staleAna&&filled(a.cmp)&&a.shape==='plat'&&a.stopOk&&filled(a.trend)&&a.who==='dana'&&a.whoChk&&filled(a.whoWhy)&&filled(a.expl)&&filled(a.concl);}
+function discDone(){return !S.staleDisc&&filled(S.disc.err);}
+function qDone(){const q=S.q;return !S.staleQ&&filled(q.rep)&&filled(q.err)&&q.errVOk&&q.expOk&&filled(q.expTxt)&&q.neck&&filled(q.neckTxt)&&q.tr==='a'&&q.trMOk&&filled(q.trTxt);}
+function tabDone(id){switch(id){case 'intro':return !!S.seen.intro;case 'exp':return S.phase==='done';case 'obs':return obsDone();case 'res':return resDone();case 'ana':return anaDone();case 'disc':return discDone();case 'q':return qDone();case 'sub':return !!S.seen.sub;}}
+function renderTabs(){$('tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${S.tab===id||(S.tab==='gate'&&id==='exp')}"><span class="d ${tabDone(id)?'done':''}"></span>${n}</button>`).join('');}
+function renderWho(){const w=$('whoLine');w.innerHTML=filled(S.name)?`העבודה של: <b>${esc(S.name)}</b>${filled(S.school)?' · '+esc(S.school):''} · <a href="#" id="nmEdit">שינוי השם</a>`:'';
+  if($('nmEdit'))$('nmEdit').onclick=e=>{e.preventDefault();w.innerHTML=`<div class="row" style="justify-content:center"><input type="text" id="nm2" aria-label="שם מלא" value="${esc(S.name)}" style="max-width:180px"><input type="text" id="sch2" aria-label="בית ספר" value="${esc(S.school)}" style="max-width:180px"><button class="btn sm" id="nmSave">שמירה</button></div>`;
+    $('nmSave').onclick=()=>{const v=$('nm2').value.trim();if(!v){$('nm2').focus();return;}S.name=v;S.school=$('sch2').value.trim();$('nm').value=S.name;$('sch').value=S.school;save();renderWho();if(S.tab==='sub')renderSub();};};}
+function go(id){
+  if(id!=='intro'&&!filled(S.name))id='gate';
+  if(S.tab==='intro')S.seen.intro=true;
+  S.tab=id;if(id==='sub')S.seen.sub=true;
+  for(const t of [...TABS.map(x=>x[0]),'gate'])$('t-'+t).hidden=t!==id;
+  renderTabs();renderWho();
+  ({intro:renderIntro,exp:()=>{renderStep();renderBench();renderTables();},obs:renderObs,res:renderRes,ana:renderAna,disc:renderDisc,q:renderQ,sub:renderSub}[id]||(()=>{}))();
+  save();scrollTo({top:0});scanShort();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){e.preventDefault();go(t.dataset.tab);}const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);});
+const needExp=()=>S.phase!=='done'?`<div class="card"><div class="need">⚠ השלימו קודם את הניסוי.</div><button class="btn" data-go="exp">חזרה לניסוי</button></div>`:'';
+$('resetAll').onclick=()=>{$('resetAllConfirm').hidden=false;};
+$('resetAllNo').onclick=()=>{$('resetAllConfirm').hidden=true;};
+$('resetAllYes').onclick=()=>{S=fresh();$('nm').value='';$('sch').value='';gateCheck();$('resetAllConfirm').hidden=true;save();go('intro');};
+$('nm').value=S.name;$('sch').value=S.school;
+const gateCheck=()=>{const ok=filled($('nm').value);$('gateGo').disabled=!ok;$('gateNeed').innerHTML=ok?'':'⚠ כדי להתחיל, כתבו את שמכם.';};$('nm').oninput=gateCheck;gateCheck();
+$('gateGo').onclick=()=>{S.name=$('nm').value.trim();S.school=$('sch').value.trim();go('exp');};
+
+/* ---------- short-answer warning (not blocking) ---------- */
+const wc=v=>String(v??'').trim().split(/\s+/).filter(Boolean).length;
+const SHORT_IDS=['o-before','o-during','o-after','hypWhy','trend','expl','concl','derr','cmp','whoWhy'];
+function shortWarn(el){if(!el||el.tagName!=='TEXTAREA')return;const want=SHORT_IDS.includes(el.id)||el.hasAttribute('data-ob')||el.hasAttribute('data-in');if(!want)return;
+  const n=wc(el.value);let w=el.nextElementSibling&&el.nextElementSibling.classList.contains('shortw')?el.nextElementSibling:null;
+  if(n>0&&n<4){if(!w){w=document.createElement('div');w.className='status st-warn shortw';w.textContent='האם התשובה מלאה? אפשר להמשיך, אבל כדאי לבדוק שכתבתם את כל מה שנדרש.';el.after(w);}}
+  else if(w)w.remove();}
+document.addEventListener('input',e=>shortWarn(e.target));
+const scanShort=()=>document.querySelectorAll('textarea').forEach(shortWarn);
+
+/* ---------- bench drawing (1 px = 1 mm) ---------- */
+const FEND=.955,BASE=290,FX=400,FB=BASE-2.6;
+function fracAt(run,t){return run.lifted?1-Math.exp(-Math.max(0,t)/TAU):0;}
+let REP=0;
+function runT(run){if(REP&&run.stopped){const t=nowS()-REP;if(fracAt(run,t)<.975)return t;REP=0;}return run.lifted?(run.stopped?run.tStop:nowS())-run.t0:0;}
+function liqH(V){if(V<=0)return 0;let h=0;for(let y=0;y<95;y+=.25){const r=42-25*y/95;V-=Math.PI*r*r*.25/1000;if(V<=0)return y;}return 95;}
+function flaskSVG(run,t){const glass=cssv('--glass'),cx=FX,BASE=FB;let s='';
+  const pts=`M${cx-17},${BASE-128} L${cx-17},${BASE-95} L${cx-40},${BASE-5} Q${cx-42},${BASE} ${cx-35},${BASE} L${cx+35},${BASE} Q${cx+42},${BASE} ${cx+40},${BASE-5} L${cx+17},${BASE-95} L${cx+17},${BASE-128}`;
+  if(run.vinIn){const h=liqH(run.vin),r=42-25*h/95,y=BASE-h;
+    s+=`<path d="M${cx-42},${BASE} L${cx-r},${y} L${cx+r},${y} L${cx+42},${BASE} Z" fill="${cssv('--vinegar')}"/>`;
+    if(run.lifted){const k=Math.max(0,Math.exp(-t/TAU)-(1-FEND))*1.08,fh=Math.min(40,24*k*(run.sodaBal>.3?1:.6));
+      if(fh>1){const r2_=42-25*Math.min(95,h+fh)/95;s+=`<path d="M${cx-r},${y} L${cx-r2_},${y-fh} L${cx+r2_},${y-fh} L${cx+r},${y} Z" fill="${cssv('--foam')}" opacity=".9"/>`;}
+      const nb=Math.ceil(30*k);for(let i=0;i<nb;i++){const yy=BASE-Math.random()*Math.max(2,h),rr=42-25*(BASE-yy)/95;s+=`<circle cx="${cx+(Math.random()*2-1)*(rr-5)}" cy="${yy}" r="${1+Math.random()*1.6}" fill="none" stroke="${glass}" stroke-width=".8"/>`;}
+      if(t<.9)for(let i=0;i<14;i++){const yy=BASE-128+Math.random()*(128-h)*Math.min(1,t/.9+.2);s+=`<circle cx="${cx+(Math.random()*2-1)*9}" cy="${yy}" r="1.4" fill="${cssv('--powder')}" stroke="${glass}" stroke-width=".4"/>`;}
+    }}
+  s+=`<path d="${pts}" fill="none" stroke="${glass}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  s+=`<rect x="${cx-20}" y="${BASE-133}" width="40" height="5" rx="2.5" fill="none" stroke="${glass}" stroke-width="2"/>`;
+  s+=`<text x="${cx}" y="${BASE-40}" text-anchor="middle" class="svg-txt" style="direction:ltr">250 mL</text>`;
+  return s;}
+function collar(cx,yl,loose,sc=1){const rub=cssv('--rubber'),rd=cssv('--rubber-d');
+  return loose?`<path d="M${cx-19*sc},${yl-2*sc} L${cx-21*sc},${yl+3*sc} L${cx+12*sc},${yl+3*sc} L${cx+21*sc},${yl-1*sc} Z" fill="${rub}" stroke="${rd}" stroke-width="${1.2*sc}"/>`
+   :`<rect x="${cx-21*sc}" y="${yl-3*sc}" width="${42*sc}" height="${18*sc}" rx="${4*sc}" fill="${rub}" stroke="${rd}" stroke-width="${1.2*sc}"/><line x1="${cx-21*sc}" y1="${yl+13*sc}" x2="${cx+21*sc}" y2="${yl+13*sc}" stroke="${rd}" stroke-width="${2*sc}"/>`;}
+function powderDots(cx,cy,rx,ry,n){let s='';for(let i=0;i<n;i++){const a=i*2.4,rr=Math.sqrt((i+.5)/n);s+=`<circle cx="${cx+Math.cos(a)*rr*rx}" cy="${cy+Math.sin(a)*rr*ry}" r="1.3" fill="${cssv('--powder')}" stroke="${cssv('--glass')}" stroke-width=".4"/>`;}return s;}
+function balloonSVG(run,t){const rub=cssv('--rubber'),rd=cssv('--rubber-d'),cx=FX,yl=FB-130;let s='';
+  const nDots=run.sodaIn?Math.round(6+run.sodaBal*8):0;
+  if(!run.fit){ // lying on the table
+    const x0=505,y0=BASE-14;
+    s+=`<path d="M${x0},${y0} L${x0+16},${y0-3} C${x0+22},${y0-14} ${x0+70},${y0-16} ${x0+74},${y0-2} C${x0+74},${y0+12} ${x0+24},${y0+12} ${x0+16},${y0+3} Z" fill="${rub}" stroke="${rd}" stroke-width="1.4" opacity=".92"/><ellipse cx="${x0}" cy="${y0}" rx="2.5" ry="4" fill="${rd}"/>`;
+    if(nDots)s+=powderDots(x0+48,y0,16,5,nDots);
+    return s;}
+  s+=collar(cx,yl,run.fit==='loose');
+  if(!run.lifted){ // hanging over the side
+    s+=`<path d="M${cx-10},${yl-3} C${cx-12},${yl-26} ${cx+30},${yl-34} ${cx+36},${yl-6} C${cx+58},${yl+10} ${cx+60},${yl+56} ${cx+44},${yl+66} C${cx+30},${yl+74} ${cx+22},${yl+40} ${cx+24},${yl+10} C${cx+22},${yl-8} ${cx+6},${yl-16} ${cx+10},${yl-3} Z" fill="${rub}" stroke="${rd}" stroke-width="1.4" opacity=".92"/>`;
+    if(nDots)s+=powderDots(cx+42,yl+46,9,14,nDots);
+    return s;}
+  const sh=run.shape,f=fracAt(run,t),g=Math.min(1,f/FEND);
+  const w=Math.max(26,sh.w*10*g),h=Math.max(52,sh.h*10*g),Ln=Math.max(22,sh.Ln*10*(.75+.25*g)),vb=yl-3-Ln;
+  s+=`<path d="M${cx-15},${yl-1} C${cx-9},${yl-Ln*.4} ${cx-8},${vb+6} ${cx-w*.16},${vb+2} L${cx+w*.16},${vb+2} C${cx+8},${vb+6} ${cx+9},${yl-Ln*.4} ${cx+15},${yl-1} Z" fill="${rub}" stroke="${rd}" stroke-width="1.4" opacity=".92"/>`;
+  s+=`<ellipse cx="${cx}" cy="${vb-h/2+3}" rx="${w/2}" ry="${h/2}" fill="${rub}" stroke="${rd}" stroke-width="1.4" opacity=".92"/><ellipse cx="${cx-w*.18}" cy="${vb-h*.68}" rx="${w*.08}" ry="${h*.12}" fill="#fff" opacity=".35"/>`;
+  if(run.fit==='loose'&&f<FEND){const k=1-f;for(let i=0;i<3;i++)s+=`<path d="M${cx+22+i*6},${yl+2-i*5} q6,-3 10,1" fill="none" stroke="${cssv('--muted')}" stroke-width="1.4" opacity="${k}"/>`;}
+  return s;}
+function insetSVG(run){if(!run.fit)return '';const cx=566,cy=92,r=58,sc=2.6,glass=cssv('--glass');
+  let s=`<defs><clipPath id="ic"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="${cssv('--card')}" stroke="${glass}" stroke-width="2"/><g clip-path="url(#ic)">`;
+  const yl=cy-8;
+  s+=`<line x1="${cx-17*sc/1.3}" y1="${yl}" x2="${cx-17*sc/1.3}" y2="${cy+r}" stroke="${glass}" stroke-width="3"/><line x1="${cx+17*sc/1.3}" y1="${yl}" x2="${cx+17*sc/1.3}" y2="${cy+r}" stroke="${glass}" stroke-width="3"/>`;
+  s+=`<rect x="${cx-20*sc/1.3}" y="${yl-5*sc/1.3}" width="${40*sc/1.3}" height="${5*sc/1.3}" rx="3" fill="none" stroke="${glass}" stroke-width="2.4"/>`;
+  const lo=run.fit==='loose',dx=lo?4:0;
+  s+=`<path d="M${cx-36+dx},${yl-4} C${cx-40+dx},${yl-44} ${cx+6},${yl-70} ${cx+70},${yl-62} L${cx+70},${yl-26} C${cx+44},${yl-30} ${cx+36},${yl-18} ${cx+34+dx},${yl-4} Z" fill="${cssv('--rubber')}" stroke="${cssv('--rubber-d')}" stroke-width="1.6" opacity=".92"/>`;
+  s+=collar(cx,yl-2,lo,sc/1.3);
+  s+=`</g><text x="${cx}" y="${cy+r+14}" text-anchor="middle" class="svg-txt">תקריב: פי הארלנמאייר</text>`;
+  s+=`<line x1="${FX+22}" y1="${FB-126}" x2="${cx-r*.7}" y2="${cy+r*.7}" stroke="${glass}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  return s;}
+function cylSVG(run){if(run.vinIn)return '';const glass=cssv('--glass'),cx=250,w=24;let s='';const yb=BASE-10;
+  s+=`<rect x="${cx-22}" y="${BASE-8}" width="44" height="8" rx="2" fill="none" stroke="${glass}" stroke-width="2"/>`;
+  if(run.cyl>0){const hh=Math.min(run.cyl,56)*3;s+=`<rect x="${cx-w/2+1}" y="${yb-hh}" width="${w-2}" height="${hh}" fill="${cssv('--vinegar')}"/>`;}
+  s+=`<path d="M${cx-w/2},${yb-172} L${cx-w/2},${yb} L${cx+w/2},${yb} L${cx+w/2},${yb-172}" fill="none" stroke="${glass}" stroke-width="2.2"/>`;
+  for(let v=10;v<=50;v+=10)s+=`<line x1="${cx-w/2}" y1="${yb-v*3}" x2="${cx-w/2+9}" y2="${yb-v*3}" stroke="${cssv('--muted')}" stroke-width="1"/>`;
+  s+=`<text x="${cx+16}" y="${yb-150}" class="svg-txt" style="direction:ltr">50 mL</text>`;
+  return s;}
+function bottleSVG(run){if(run.cylOk||run.vinIn)return '';const glass=cssv('--glass'),cx=170;
+  return `<rect x="${cx-20}" y="${BASE-62}" width="40" height="44" fill="${cssv('--vinegar')}"/><path d="M${cx-20},${BASE} L${cx-20},${BASE-80} Q${cx-20},${BASE-92} ${cx-8},${BASE-98} L${cx-8},${BASE-112} L${cx+8},${BASE-112} L${cx+8},${BASE-98} Q${cx+20},${BASE-92} ${cx+20},${BASE-80} L${cx+20},${BASE} Z" fill="none" stroke="${glass}" stroke-width="2.2"/>
+  <rect x="${cx-9}" y="${BASE-121}" width="18" height="10" rx="2" fill="${cssv('--acc')}"/><rect x="${cx-17}" y="${BASE-50}" width="34" height="22" rx="2" fill="${cssv('--card')}" stroke="${glass}"/><text x="${cx}" y="${BASE-35}" text-anchor="middle" class="svg-txt">חומץ</text>`;}
+function vialSVG(run,lab){if(run.sodaIn)return '';const glass=cssv('--glass'),cx=82,m0=S.mass??null,m=m0??2,ph=8+10*m;if(lab===undefined)lab=m0==null?'':fmtM(m0)+' g';
+  return `<rect x="${cx-15}" y="${BASE-ph}" width="30" height="${ph}" fill="${cssv('--powder')}"/><path d="M${cx-16},${BASE} L${cx-16},${BASE-58} L${cx-10},${BASE-64} L${cx+10},${BASE-64} L${cx+16},${BASE-58} L${cx+16},${BASE} Z" fill="none" stroke="${glass}" stroke-width="2.2"/>
+  <rect x="${cx-12}" y="${BASE-74}" width="24" height="11" rx="2" fill="${cssv('--acc')}"/>
+  <rect x="${cx-14}" y="${BASE-44}" width="28" height="16" rx="2" fill="${cssv('--card')}" stroke="${glass}"/><text x="${cx}" y="${BASE-32}" text-anchor="middle" class="svg-txt" style="direction:ltr;font-size:9px">${lab}</text>
+  <text x="${cx}" y="${BASE-82}" text-anchor="middle" class="svg-txt">סודה לשתייה</text>`;}
+function scene(run,t,lab){const muted=cssv('--muted');
+  return `<line x1="10" y1="${BASE}" x2="630" y2="${BASE}" stroke="${muted}" stroke-width="3"/>`+vialSVG(run,lab)+bottleSVG(run)+cylSVG(run)+flaskSVG(run,t)+balloonSVG(run,t)+(run.fit&&!run.lifted?insetSVG(run):'');}
+function systemsSVG(){const T=tested(),n=T.length;if(!n)return '';const slot=600/n,sc=Math.min(.82,(slot-8)/105),glass=cssv('--glass'),rub=cssv('--rubber'),rd=cssv('--rubber-d');
+  let s=`<line x1="10" y1="${BASE}" x2="630" y2="${BASE}" stroke="${cssv('--muted')}" stroke-width="3"/>`;
+  T.forEach((m,i)=>{const cx=20+slot*(i+.5),B=BASE-2.6;let w,h;
+    if(m===S.mass){w=(S.runs[0].shape.w+S.runs[1].shape.w)/2;h=(S.runs[0].shape.h+S.runs[1].shape.h)/2;}else{const q=S.quick[String(m)];w=mean2(q.w);h=mean2(q.h);}
+    const yl=B-130*sc,Ln=S.env.Ln*10*sc,vb=yl-Ln,W=w*10*sc,H=h*10*sc;
+    s+=`<path d="M${cx-17*sc},${yl} L${cx-17*sc},${B-95*sc} L${cx-40*sc},${B-5*sc} Q${cx-42*sc},${B} ${cx-35*sc},${B} L${cx+35*sc},${B} Q${cx+42*sc},${B} ${cx+40*sc},${B-5*sc} L${cx+17*sc},${B-95*sc} L${cx+17*sc},${yl}" fill="none" stroke="${glass}" stroke-width="2"/>`;
+    s+=`<path d="M${cx-19*sc},${yl+2} C${cx-9*sc},${yl-Ln*.4} ${cx-8*sc},${vb+4} ${cx-W*.16},${vb+1} L${cx+W*.16},${vb+1} C${cx+8*sc},${vb+4} ${cx+9*sc},${yl-Ln*.4} ${cx+19*sc},${yl+2} Z" fill="${rub}" stroke="${rd}" stroke-width="1.2" opacity=".92"/>`;
+    s+=`<ellipse cx="${cx}" cy="${vb-H/2+2}" rx="${W/2}" ry="${H/2}" fill="${rub}" stroke="${rd}" stroke-width="1.2" opacity=".92"/>`;
+    s+=`<text x="${cx}" y="${B-(n>5?18:30)*sc}" text-anchor="middle" class="svg-txt" style="direction:ltr;font-size:${n>5?19:14}px">${fmtM(m)} g</text>`;});
+  return s;}
+function renderIntro(){$('introSvg').innerHTML=scene(freshRun(),0,'NaHCO₃');}
+function renderBench(){
+  const svg=$('bench');if(!svg||S.tab!=='exp')return;
+  const run=R(),measOn=S.phase!=='done'&&S.step===5,sys=S.phase==='done'||half();
+  svg.style.display=measOn?'none':'';
+  if(!measOn)svg.innerHTML=sys?systemsSVG():scene(run,runT(run));
+}
+
+/* ---------- measuring cylinder close-up ---------- */
+function drawCyl(){const z=$('zoom'),run=R();
+  if(S.tab!=='exp'||S.phase==='done'){z.hidden=true;return;}
+  if(S.step===5){z.hidden=false;drawMeas();return;}
+  if(S.step!==3||run.cyl<=0||run.vinIn){z.hidden=true;z.innerHTML='';return;}
+  z.hidden=false;const vt=run.cyl,lo=Math.max(0,Math.min(40,Math.floor((vt-7)/5)*5)),hi=lo+15,H=260,y=v=>H-12-(v-lo)/(hi-lo)*(H-24);
+  let s=`<svg viewBox="0 0 300 ${H}" style="width:100%;max-width:320px;display:block;margin:6px auto;direction:ltr" aria-label="תקריב של המשורה"><rect x="70" y="0" width="160" height="${H}" fill="${cssv('--card')}" stroke="${cssv('--glass')}" stroke-width="3"/>`;
+  const vv=Math.min(vt,hi+1.5);
+  s+=`<rect x="72" y="${y(vv)}" width="156" height="${H-y(vv)}" fill="${cssv('--vinegar')}"/><path d="M72,${y(vv)-6} Q150,${y(vv)+5} 228,${y(vv)-6}" fill="none" stroke="${cssv('--meniscus')}" stroke-width="2"/>`;
+  for(let v=lo;v<=hi;v++){const yy=y(v),mj=v%5===0;s+=`<line x1="70" y1="${yy}" x2="${mj?135:105}" y2="${yy}" stroke="${cssv('--ink')}" stroke-width="${mj?2:1.2}"/>`;if(mj)s+=`<text x="142" y="${yy+5}" font-family="IBM Plex Mono,monospace" font-size="15" fill="${cssv('--ink')}">${v}</text>`;}
+  s+=`<text x="238" y="20" font-family="IBM Plex Mono,monospace" font-size="13" fill="${cssv('--muted')}">mL</text></svg><p class="small muted" style="text-align:center">תקריב של המשורה (${'50 מ״ל'}). קראו בגובה העיניים, בתחתית פני החומץ.</p>`;
+  z.innerHTML=s;}
+
+/* ---------- ruler measurement ---------- */
+const MX=u=>40+u*PX,MY=v=>468-v*PX;
+function drawMeas(){const z=$('zoom'),run=R(),sh=run.shape;if(!sh)return;
+  if(!$('measSvg')){z.innerHTML=`<div class="meas"><svg id="measSvg" viewBox="0 0 400 480" tabindex="0" aria-label="תקריב של הבלון עם שני סרגלים וארבעה סמנים שאפשר לגרור"></svg></div>
+   <div class="nudge" id="nudge"></div><p class="small muted" style="text-align:center">גררו סמן, או בחרו סמן והזיזו אותו בכפתורים. כל לחיצה מזיזה אותו חצי מילימטר. אפשר גם לגרור את הסרגלים, בידיות הכחולות.</p>`;bindMeas();}
+  const svg=$('measSvg'),ink=cssv('--ink'),muted=cssv('--muted'),glass=cssv('--glass'),acc=cssv('--acc'),warn=cssv('--warn'),rub=cssv('--rubber'),rd=cssv('--rubber-d');
+  let s=`<rect x="0" y="0" width="400" height="480" fill="${cssv('--card')}"/>`;
+  // flask neck and balloon
+  const cx=MX(sh.uc),yl=MY(sh.vlip),vb=sh.vlip+sh.Ln;
+  s+=`<path d="M${cx-1.7*PX},480 L${cx-1.7*PX},${yl} M${cx+1.7*PX},480 L${cx+1.7*PX},${yl}" stroke="${glass}" stroke-width="3" fill="none"/>`;
+  s+=`<rect x="${cx-1.95*PX}" y="${yl-.1*PX}" width="${3.9*PX}" height="${.32*PX}" rx="4" fill="none" stroke="${glass}" stroke-width="2.4"/>`;
+  s+=`<rect x="${cx-2.05*PX}" y="${yl-.15*PX}" width="${4.1*PX}" height="${.75*PX}" rx="6" fill="${rub}" stroke="${rd}" stroke-width="1.5"/>`;
+  const wj=Math.min(sh.w*.2,1.2);
+  s+=`<path d="M${cx-1.95*PX},${yl-.1*PX} C${cx-1.2*PX},${MY(sh.vlip+sh.Ln*.45)} ${cx-.8*PX},${MY(vb-.2)} ${cx-wj*PX},${MY(vb+.15)} L${cx+wj*PX},${MY(vb+.15)} C${cx+.8*PX},${MY(vb-.2)} ${cx+1.2*PX},${MY(sh.vlip+sh.Ln*.45)} ${cx+1.95*PX},${yl-.1*PX} Z" fill="${rub}" stroke="${rd}" stroke-width="1.5" opacity=".9"/>`;
+  s+=`<ellipse cx="${cx}" cy="${MY(vb+sh.h/2)}" rx="${sh.w/2*PX}" ry="${sh.h/2*PX}" fill="${rub}" stroke="${rd}" stroke-width="1.5" opacity=".9"/><ellipse cx="${cx-sh.w*.18*PX}" cy="${MY(vb+sh.h*.7)}" rx="${sh.w*.08*PX}" ry="${sh.h*.12*PX}" fill="#fff" opacity=".35"/>`;
+  // rulers
+  const wood='#efe3bf',ro=run.ro;
+  s+=`<rect x="${MX(ro.h)-6}" y="4" width="${14*PX+12}" height="36" rx="3" fill="${wood}" stroke="#a8925a"/>`;
+  for(let mm=0;mm<=140;mm++){const x=MX(mm/10+ro.h),len=mm%10===0?14:mm%5===0?10:6;s+=`<line x1="${x}" y1="40" x2="${x}" y2="${40-len}" stroke="#3a3426" stroke-width="${mm%10===0?1.3:.8}"/>`;if(mm%10===0)s+=`<text x="${x}" y="17" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#3a3426">${mm/10}</text>`;}
+  s+=`<rect x="2" y="${MY(17+ro.v)-4}" width="36" height="${17*PX+8}" rx="3" fill="${wood}" stroke="#a8925a"/>`;
+  for(let mm=0;mm<=170;mm++){const y=MY(mm/10+ro.v),len=mm%10===0?14:mm%5===0?10:6;s+=`<line x1="38" y1="${y}" x2="${38-len}" y2="${y}" stroke="#3a3426" stroke-width="${mm%10===0?1.3:.8}"/>`;if(mm%10===0)s+=`<text x="12" y="${y+4}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#3a3426">${mm/10}</text>`;}
+  s+=`<text x="${MX(14+ro.h)+2}" y="34" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#3a3426">cm</text>`;
+  // markers
+  const mk=run.mk,col=k=>run.sel===k?warn:acc,sw=k=>run.sel===k?2.4:1.6;
+  for(const k of ['L','R']){const x=MX(mk[k]);s+=`<line x1="${x}" y1="42" x2="${x}" y2="474" stroke="${col(k)}" stroke-width="${sw(k)}" stroke-dasharray="6 4"/><path d="M${x-7},52 L${x+7},52 L${x},42 Z" fill="${col(k)}"/>`;}
+  for(const k of ['T','B']){const y=MY(mk[k]);s+=`<line x1="40" y1="${y}" x2="398" y2="${y}" stroke="${col(k)}" stroke-width="${sw(k)}" stroke-dasharray="6 4"/><path d="M50,${y-7} L50,${y+7} L40,${y} Z" fill="${col(k)}"/>`;}
+  if(!run.measOk){const hx=Math.min(364,Math.max(36,MX(7+ro.h))),vy=MY(8.5+ro.v),ar=(x,y,rot)=>`<g transform="translate(${x},${y}) rotate(${rot})"><path d="M-22,0 L22,0 M-22,0 l7,-5 M-22,0 l7,5 M22,0 l-7,-5 M22,0 l-7,5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    s+=`<g class="rh" style="cursor:ew-resize"><title>גררו כדי להזיז את הסרגל האופקי</title><rect x="${hx-32}" y="40" width="64" height="20" rx="6" fill="${acc}"/>${ar(hx,50,0)}</g>`;
+    s+=`<g class="rh" style="cursor:ns-resize"><title>גררו כדי להזיז את הסרגל האנכי</title><rect x="38" y="${vy-32}" width="20" height="64" rx="6" fill="${acc}"/>${ar(48,vy,90)}</g>`;}
+  svg.innerHTML=s;
+  const names={L:'סמן שמאלי',R:'סמן ימני',T:'סמן עליון',B:'סמן תחתון'};
+  const vert=run.sel==='T'||run.sel==='B';
+  $('nudge').innerHTML=Object.entries(names).map(([k,n])=>`<button class="chip" data-mk="${k}" aria-pressed="${run.sel===k}">${n}</button>`).join('')+
+   `<span style="flex-basis:100%;height:0"></span>`+(vert?`<button class="btn sec sm" data-nd="1">הזזה למעלה ↑</button><button class="btn sec sm" data-nd="-1">הזזה למטה ↓</button>`:`<button class="btn sec sm" data-nd="-1">← הזזה שמאלה</button><button class="btn sec sm" data-nd="1">הזזה ימינה →</button>`);
+  $('nudge').querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{run.sel=b.dataset.mk;save();drawMeas();});
+  $('nudge').querySelectorAll('[data-nd]').forEach(b=>b.onclick=()=>{moveMk(run.sel,mk[run.sel]+.05*(+b.dataset.nd));});
+}
+function moveMk(k,val){const run=R();if(run.measOk)return;const lim=k==='L'||k==='R'?[0,14]:[.2,17];run.mk[k]=Math.round(Math.min(lim[1],Math.max(lim[0],val))*100)/100;save();drawMeas();}
+function bindMeas(){const svg=$('measSvg');let drag=null,rd=null;
+  const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+  svg.addEventListener('pointerdown',e=>{const run=R();if(run.measOk)return;const p=pt(e),mk=run.mk,ro=run.ro;
+    const hx=MX(7+ro.h),vy=MY(8.5+ro.v);
+    if((p.y<=40&&p.x>=MX(ro.h)-6&&p.x<=MX(14+ro.h)+6)||(p.y<=61&&Math.abs(p.x-hx)<=34)){rd={k:'h',x:p.x,y:p.y,o:ro.h};svg.setPointerCapture(e.pointerId);e.preventDefault();return;}
+    if((p.x<=38&&p.y>=MY(17+ro.v)-4&&p.y<=MY(ro.v)+4)||(p.x<=59&&Math.abs(p.y-vy)<=34)){rd={k:'v',x:p.x,y:p.y,o:ro.v};svg.setPointerCapture(e.pointerId);e.preventDefault();return;}
+    const c=[['L',Math.abs(p.x-MX(mk.L))],['R',Math.abs(p.x-MX(mk.R))],['T',Math.abs(p.y-MY(mk.T))],['B',Math.abs(p.y-MY(mk.B))]].sort((a,b)=>a[1]-b[1])[0];
+    if(c[1]>22||p.y<41)return;drag=c[0];run.sel=drag;svg.setPointerCapture(e.pointerId);e.preventDefault();drawMeas();});
+  svg.addEventListener('pointermove',e=>{if(rd){const p=pt(e),run=R();if(rd.k==='h')run.ro.h=Math.min(8,Math.max(-3,rd.o+(p.x-rd.x)/PX));else run.ro.v=Math.min(8,Math.max(-3,rd.o-(p.y-rd.y)/PX));save();drawMeas();return;}
+    if(!drag)return;const p=pt(e);moveMk(drag,drag==='L'||drag==='R'?(p.x-40)/PX:(468-p.y)/PX);});
+  const end=()=>{drag=null;rd=null;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('keydown',e=>{const run=R(),k=run.sel,d={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[e.key];if(d===undefined)return;
+    const horiz=k==='L'||k==='R';if(horiz!==(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;e.preventDefault();moveMk(k,run.mk[k]+.05*d);});
+}
+
+/* ---------- step card ---------- */
+const STEPS=['בחירת מערכת ותצפית','השערה','הכנת החומרים','התגובה','מדידת הבלון','שאר המערכות'];
+function obsWarn(k){return looksInterp(S.obs[k])?`<div class="status st-warn">ייתכן שכתבתם כאן גם פרשנות. בדקו: האם כל מה שכתבתם נקלט בחושים או נמדד? את ההסבר תכתבו בעמודת הפרשנות.</div>`:'';}
+const obsBox=(k,label)=>`<label class="f" for="o-${k}">${label}</label><textarea id="o-${k}" data-obs="${k}">${esc(S.obs[k])}</textarea><div id="ow-${k}">${obsWarn(k)}</div>`;
+const SHAPES=[['lin','עולה כל הזמן בקו ישר'],['plat','עולה, וממסה מסוימת מפסיק לעלות'],['down','יורד, וממסה מסוימת מפסיק לרדת'],['same','לא משתנה']];
+function sketch(k){const ax=`<line x1="10" y1="56" x2="92" y2="56" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="56" x2="10" y2="4" stroke="currentColor" stroke-width="1.5"/>`;
+  const c={lin:'M10,56 L88,10',plat:'M10,56 L48,20 Q54,15 62,15 L88,15',down:'M10,10 L48,44 Q54,49 62,49 L88,49',same:'M10,32 L88,32'}[k];
+  return `<svg viewBox="0 0 96 64" aria-hidden="true">${ax}<path d="${c}" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;}
+const PRED=[['same','ימשיכו לגדול בקצב דומה לזה שראינו עד עכשיו'],['less','ימשיכו לגדול, אבל פחות'],['eq','יישארו בערך באותו גודל'],['down','יהיו קטנים יותר']];
+const BIGT=BIG.map(fmtM).join(', ').replace(/, ([^,]*)$/,' ו־$1')+' גרם';
+const predTxt=()=>S.pred?`הבלונים של ${BIGT} ${PRED.find(x=>x[0]===S.pred)[1]}`:'';
+const hypTxt=k=>({lin:'יגדל כל הזמן, באופן שווה',plat:'יגדל, וממסה מסוימת יפסיק לגדול',down:'יקטן, וממסה מסוימת יפסיק לקטון',same:'לא ישתנה'})[k]||'';
+/* חזרה על מדידה: 'meas' – מדידה חוזרת של שני הבלונים, 'full' – ביצוע חוזר של כל המערכת. התוצאה הקודמת נשמרת לדו״ח */
+function staleAfter(){const a=S.ana;if([a.cmp,a.trend,a.expl,a.concl].some(filled)||a.shape)S.staleAna=true;a.stopOk=false;
+  if(filled(S.disc.err))S.staleDisc=true;const q=S.q;if([q.rep,q.err,q.exp,q.expTxt,q.neckTxt,q.trM,q.trTxt,q.naTxt].some(filled)||q.tr||q.neck||q.na){S.staleQ=true;q.trMOk=false;}}
+function startRedo(mode){const r=S.res;S.redo.push({k:myKey(),V:ownV(),type:mode,why:r.out.why});r.out={ans:'',k:'',why:''};
+  r.calc={wa:'',ha:'',d:'',r:'',V:''};r.calcOk=false;r.calcTry=0;r.calcFb='';r.auto={};r.gOk=false;staleAfter();
+  S.redoMode=mode;S.phase='run';S.rep=1;if(mode==='meas'){S.step=5;for(const u of S.runs){u.measOk=false;u.measFb='';u.wRec='';u.hRec='';}}else{S.step=3;S.runs=[freshRun(),freshRun()];}
+  save();go('exp');}
+function redoQuick(k){const r=S.res;S.redo.push({k,V:rowV(k),type:'quick',why:r.out.why});r.out={ans:'',k:'',why:''};S.quick[k]=quickRun(+k);staleAfter();save();}
+const redoBtns=()=>`<div class="row"><button class="btn sec sm" data-redo="meas">מדידה חוזרת של שני הבלונים</button><button class="btn sec sm" data-redo="full">ביצוע חוזר של המערכת</button></div>`;
+function bindRedo(el){el.querySelectorAll('[data-redo]').forEach(b=>b.onclick=()=>startRedo(b.dataset.redo));}
+function step1Need(){if(S.mass==null)return '⚠ כדי להמשיך, בחרו את המערכת שתבצעו.';if(!filled(S.obs.before))return '⚠ כדי להמשיך, כתבו תצפית לפני הניסוי.';return '';}
+function step3Need(run){if(!run.cylOk)return '⚠ כדי להמשיך, מדדו 30 mL חומץ ורשמו את הנפח.';if(!run.vinIn)return '⚠ כדי להמשיך, העבירו את החומץ לארלנמאייר.';if(!run.sodaIn)return '⚠ כדי להמשיך, הכניסו את הסודה לשתייה לבלון.';return '';}
+function step4Need(run){if(!run.stopped)return '';if(S.rep===1&&!filled(S.obs.during))return '⚠ כדי להמשיך, כתבו תצפית במהלך התגובה.';if(S.rep===1&&!filled(S.obs.after))return '⚠ כדי להמשיך, כתבו תצפית אחרי התגובה.';return '';}
+function renderStep(){
+  const N=STEPS.length,st=S.step,box=$('stepCard'),run=R();let h='';
+  drawCyl();renderCtl();renderNext();
+  if(S.phase==='done'){
+    box.innerHTML=`<h2>כל המערכות</h2><p class="small">בציור: הבלון בכל אחת מ־${tested().length} המערכות, זה לצד זה, בסוף התגובה. המידות מופיעות בטבלה שמתחת לציור.</p>${predTxt()?`<div class="status st-info">חזיתם: ${predTxt()}.</div>`:''}${obsBox('cmp','תצפית: השוו בין הבלונים בכל המערכות. מה אתם רואים?')}<button class="btn full pulse" data-go="obs">המשך לתצפיות ופרשנות</button>
+    <h3 style="margin-top:16px">חזרה על המדידה</h3><p class="small">אם נדמה לכם שטעיתם במערכת שביצעתם (${(fmtM(S.mass)+' גרם')}), אפשר למדוד שוב את הבלונים או לבצע שוב את המערכת. התשובות שכתבתם יישמרו, והתוצאה הקודמת תופיע בדו״ח.</p>${redoBtns()}`;bindStep();bindRedo(box);scanShort();return;}
+  h+=`<div class="stepline">שלב ${st} מתוך ${N} · ${STEPS[st-1]}${st>=3&&st<=5?` · חזרה ${S.rep} מתוך 2`:''}</div><div class="prog"><i style="width:${((st-1)+(st>=3&&st<=5&&S.rep===2?.5:0))/N*100}%"></i></div>`;
+  if(st>=3&&st<=5)h+=`<div class="repban">חזרה ${S.rep} מתוך 2 · ${fmtM(S.mass)} גרם${S.redoMode?`<br><small>${S.redoMode==='meas'?'מדידה חוזרת של הבלון מחזרה '+S.rep:'ביצוע חוזר של המערכת'}</small>`:S.rep===2?'<br><small>חוזרים על אותו ניסוי, עם אותה מסה ובאותו בלון</small>':''}</div>`;
+  if(st===1){
+    h+=`<p>בודקים שבע מערכות, עם ${MASSES.map(fmtM).join(', ').replace(/, ([^,]*)$/,' ו־$1')} גרם סודה לשתייה. נפח החומץ הוא 30 מ״ל בכולן.</p>
+    <p><b>בחרו את המערכת שתבצעו ותמדדו בעצמכם,</b> בשתי חזרות. את שאר המערכות תבצע הסימולציה.</p><div class="row">${SMALL.map(m=>`<button class="chip" data-mass="${m}" aria-pressed="${S.mass===m}">${fmtM(m)} גרם</button>`).join('')}</div>
+    <p style="margin-top:12px">התבוננו בציור: סודה לשתייה בבקבוקון, חומץ בבקבוק ובלון ריק.</p>`+obsBox('before','תצפית לפני הניסוי');
+    const nd=step1Need();
+    h+=`<button class="btn full pulse" id="next" ${nd?'disabled':''}>שמירה והמשך</button><div class="need" id="need">${nd}</div>`;
+  }else if(st===2){
+    h+=`<p>מה לדעתכם יקרה לנפח הבלון ככל שמסת הסודה לשתייה גדולה יותר? נפח החומץ זהה בכל המערכות.</p>`+
+    `<div class="row" role="group">${SHAPES.map(([k,t])=>`<button class="chip sk" data-hyp="${k}" aria-pressed="${S.hyp.shape===k}">${sketch(k)}<span>${t}</span></button>`).join('')}</div>
+    <p class="small muted">בכל גרף: ציר x – מסת הסודה לשתייה, ציר y – נפח הבלון.</p>
+    <label class="f" for="hypWhy">נמקו את ההשערה ("כי…")</label><textarea id="hypWhy">${esc(S.hyp.why)}</textarea>
+    <button class="btn full pulse" id="next" ${S.hyp.shape&&filled(S.hyp.why)?'':'disabled'}>שמירת ההשערה והמשך</button><div class="need" id="need">${S.hyp.shape&&filled(S.hyp.why)?'':'⚠ כדי להמשיך, בחרו גרף וכתבו נימוק.'}</div>`;
+  }else if(st===3){
+    if(!run.massOk){run.massOk=true;run.massRec=fmtM(S.mass);run.soda=S.mass+.015*gauss();save();}
+    h+=`<p>בבקבוקון יש מנה שקולה של ${fmtM(S.mass)} גרם סודה לשתייה. הכינו את החומץ ואת הבלון:</p>`;
+    const cur=!run.pours?'pour':!run.cylOk?'read':!run.vinIn?'toFlask':!run.sodaIn?'toBalloon':'next';
+    const act=(id,txt,done)=>done?`<div class="actdone">✓ ${txt}</div>`:cur===id?`<button class="btn full pulse" id="${id}">${txt}</button>`:`<div class="actlater">${txt}</div>`;
+    h+=act('pour','מזיגת חומץ למשורה',!!run.pours);
+    if(cur==='read')h+=`<label class="f" for="crec">קראו את נפח החומץ בתקריב המשורה שמתחת לציור, ורשמו אותו <span class="ltr">(mL)</span></label><div class="row"><input class="num" id="crec" value="${esc(run.cylRec)}" inputmode="decimal"><button class="btn pulse" id="ccheck">רישום</button></div><div id="cfb">${run.cylFb}</div>`;
+    else h+=run.cylOk?`<div class="actdone">✓ נפח החומץ נרשם: ${(esc(run.cylRec)+' מ״ל')}</div>`:`<div class="actlater">רישום נפח החומץ</div>`;
+    h+=act('toFlask','העברת החומץ לארלנמאייר',run.vinIn)+act('toBalloon','הכנסת הסודה לשתייה מהבקבוקון לבלון',run.sodaIn);
+    if(cur==='next')h+=`<button class="btn full pulse" id="next" style="margin-top:8px">המשך להלבשת הבלון</button>`;
+  }else if(st===4){
+    if(!run.fit)h+=`<p>הלבישו את הבלון על הארלנמאייר, בלי שהסודה לשתייה תיפול לחומץ.</p><button class="btn full pulse" id="fitB">הלבשת הבלון על הארלנמאייר</button>`;
+    else if(!run.lifted)h+=`<div class="actdone">✓ הבלון מולבש</div><p class="small">התבוננו בתקריב של פי הארלנמאייר. האם הבלון מולבש היטב? אם לא, הלבישו אותו מחדש. אחר כך הרימו את הבלון, כדי שהסודה לשתייה תיפול לחומץ.</p><button class="btn full pulse" id="lift">הרמת הבלון</button><div class="row" style="margin-top:6px"><button class="btn sec sm" id="refit">הלבשת הבלון מחדש</button></div>`;
+    else{
+      const touch=`<div class="row" style="margin:8px 0"><button class="btn sec sm" id="touch">מישוש הדופן של הארלנמאייר</button></div><div id="touchFb">${run.touched?'<div class="status st-info">הדופן של הארלנמאייר קרירה יותר משהייתה לפני ההרמה.</div>':''}</div>`;
+      const dur=obsBox('during',S.rep===1?'תצפית במהלך התגובה – מה קורה בארלנמאייר ובבלון?':'תצפית במהלך התגובה – הוסיפו הבדלים מהחזרה הראשונה, אם יש');
+      if(!run.stopped)h+=`<div id="live"><div class="watch"><b>התבוננו בארלנמאייר ובבלון.</b> אין צורך ללחוץ על דבר כל עוד יש בועות. אפשר לכתוב את התצפית גם אחרי שהתגובה נגמרת, ולצפות בתגובה שוב.</div>${dur}<div class="stopask"><p>כשאין יותר בועות בארלנמאייר, דווחו על כך:</p><button class="btn sec sm" id="stopB">אין יותר בועות</button><div id="stopMsg"></div></div></div>`+touch;
+      else h+=`<div class="status st-ok">✓ התגובה הסתיימה</div><div class="row" style="margin:8px 0"><button class="btn sec sm" id="replay">צפייה חוזרת בתגובה</button></div>`+touch+dur;
+      if(run.stopped){h+=obsBox('after',S.rep===1?'תצפית אחרי התגובה – מה רואים בארלנמאייר ובבלון?':'תצפית אחרי התגובה – הוסיפו הבדלים מהחזרה הראשונה, אם יש');
+        const nd=step4Need(run);h+=`<button class="btn full pulse" id="next" ${nd?'disabled':''}>המשך למדידת הבלון</button><div class="need" id="need">${nd}</div>`;}
+    }
+  }else if(st===5){
+    h+=`<p>מדדו את הרוחב ואת הגובה של הבלון. גררו כל סמן עד שהוא נוגע בשפה של הבלון, קראו את המיקום שלו בסרגל, וחשבו את ההפרש. דייקו עד מילימטר.</p>
+    <div id="measIn"><div class="form2"><label for="wrec">רוחב הבלון <span class="ltr">(cm)</span></label><input class="num" id="wrec" value="${esc(run.wRec)}" inputmode="decimal" ${run.measOk?'disabled':''}>
+    <label for="hrec">גובה הבלון <span class="ltr">(cm)</span></label><input class="num" id="hrec" value="${esc(run.hRec)}" inputmode="decimal" ${run.measOk?'disabled':''}></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="wcheck" ${run.measOk?'disabled':''}>רישום</button></div><p class="small muted">הבדיקה רק מוודאת שהמספרים מתאימים למיקום הסמנים ושהסמנים נוגעים בבלון.</p><div id="wfb">${run.measOk?'<div class="status st-ok">✓ המידות נרשמו</div>':run.measFb}</div>${run.measOk?'<button class="btn sec sm" id="remeas">תיקון המדידה</button>':''}</div>`;
+    if(run.measOk){if(S.redoMode==='meas'&&S.rep===1)h+=`<button class="btn full pulse" id="rep2m" style="margin-top:12px">מדידת הבלון מחזרה 2</button>`;
+      else if(S.redoMode&&S.rep===2)h+=`<button class="btn full pulse" id="finish" style="margin-top:12px">חזרה לחישוב הנפח</button>`;
+      else if(S.rep===1)h+=`<div class="repend"><b>חזרה 1 הסתיימה.</b> חוזרים על אותו ניסוי: אותה מסה של סודה לשתייה, אותו נפח חומץ ואותו בלון. לפני כן שוטפים את הארלנמאייר ומנערים את הבלון.</div><button class="btn full pulse" id="rep2">התחלת חזרה 2</button>`;
+      else h+=`<div class="repend"><b>שתי החזרות הסתיימו.</b></div><button class="btn full pulse" id="finish" style="margin-top:12px">המשך לשאר המערכות</button>`;}
+  }
+  if(st===6){if(!half())h+=`<p>הסימולציה תבצע עכשיו את המערכות של ${SMALL.filter(m=>m!==S.mass).map(fmtM).join(', ').replace(/, ([^,]*)$/,' ו־$1')} גרם, בשתי חזרות לכל מערכת, ותמדוד את הבלונים כמו שמדדתם.</p><button class="btn full pulse" id="runSmall">ביצוע שלוש המערכות</button>`;
+    else h+=`<p>בציור: ארבע המערכות הראשונות, זו לצד זו. עכשיו נשארו המערכות של <b>${BIGT}</b>.</p>
+    <p><b>מה לדעתכם יקרה לבלונים במסות האלה, בהשוואה לבלון של ${fmtM(SMALL[SMALL.length-1])} גרם?</b></p><div class="row">${PRED.map(([k,t])=>`<button class="chip" data-pred="${k}" aria-pressed="${S.pred===k}">${t}</button>`).join('')}</div>
+    <button class="btn full pulse" id="runRest" style="margin-top:12px" ${S.pred?'':'disabled'}>ביצוע המערכות של ${BIGT}</button><div class="need">${S.pred?'':'⚠ כדי להמשיך, בחרו מה לדעתכם יקרה.'}</div>`;}
+  h+=`<details><summary>הוראות הניסוי המלאות</summary><ol class="small">${['בחרו מערכת אחת, ורשמו תצפיות לפני הניסוי.','כתבו השערה.','מדדו במשורה 30 mL חומץ, רשמו את הנפח והעבירו את החומץ לארלנמאייר.','הכניסו את המנה השקולה של הסודה לשתייה מהבקבוקון לבלון בעזרת משפך.','הלבישו את הבלון על פי הארלנמאייר, בלי שהסודה לשתייה תיפול לחומץ.','הרימו את הבלון כך שהסודה לשתייה תיפול לחומץ. רשמו תצפיות.','כשהתסיסה נפסקת, מדדו בסרגל את הרוחב ואת הגובה שלו.','רוקנו ושטפו את הארלנמאייר, וחזרו על הניסוי באותו בלון.','חזרו על הניסוי בשאר המערכות, בשתי חזרות לכל מערכת.'].map(x=>`<li>${x}</li>`).join('')}</ol></details>`;
+  box.innerHTML=h;if(innerWidth<900)for(const id of ['live','measIn'])if($(id))$('benchCtl2').append($(id));
+  bindStep();bindCtl();scanShort();
+}
+function renderCtl(){for(const id of ['benchCtl','benchCtl2']){const c=$(id);if(c)c.innerHTML='';}}
+const toBench=()=>{if(innerWidth<900){const c=document.querySelector('.a-bench');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}};
+function bindCtl(){const run=R();
+  if($('fitB'))$('fitB').onclick=()=>{run.fit=Math.random()<(S.rep===1?.3:.2)?'loose':'good';save();renderStep();renderBench();};
+  if($('lift'))$('lift').onclick=()=>{let V=gasFinal(run,S.env);run.lostFrac=run.fit==='loose'?rnd(.15,.3):rnd(0,.02);V*=1-run.lostFrac;run.Vfin=V;run.shape=makeShape(V,S.rep,S.env);
+    run.lifted=true;run.t0=nowS();run.stopped=false;save();renderStep();renderBench();toBench();};
+  if($('stopB'))$('stopB').onclick=()=>{if(fracAt(run,runT(run))<FEND){$('stopMsg').innerHTML='<div class="status st-warn">עדיין יש תסיסה בארלנמאייר, והבלון עדיין גדל. המשיכו לעקוב.</div>';return;}
+    run.tStop=nowS();run.stopped=true;save();renderStep();renderBench();toCard();};
+}
+function renderNext(){const c=$('tableNext');if(!c)return;const ks=Object.keys(S.quick).map(Number).sort((a,b)=>a-b);
+  c.innerHTML=ks.length?`<h3 style="margin-top:14px">המערכות האחרות</h3><p class="small muted">את המערכות האלה ביצעה ומדדה הסימולציה, בשתי חזרות לכל מערכת.</p><div class="tablewrap"><table><thead><tr><th rowspan="2">מסת הסודה לשתייה <span class="ltr">(g)</span></th><th colspan="2">רוחב הבלון <span class="ltr">w (cm)</span></th><th colspan="2">גובה הבלון <span class="ltr">h (cm)</span></th></tr><tr><th>חזרה 1</th><th>חזרה 2</th><th>חזרה 1</th><th>חזרה 2</th></tr></thead><tbody>${ks.map(m=>{const q=S.quick[String(m)];return `<tr><td class="num">${fmtM(m)}</td><td class="num">${q.w[0].toFixed(1)}</td><td class="num">${q.w[1].toFixed(1)}</td><td class="num">${q.h[0].toFixed(1)}</td><td class="num">${q.h[1].toFixed(1)}</td></tr>`;}).join('')}</tbody></table></div>`:'';}
+function renderTables(){renderNext();
+  $('tbodyExp').innerHTML=[0,1].map(i=>{const r=S.runs[i];return `<tr><td>${i+1}</td><td class="num">${r.massOk?esc(r.massRec):''}</td><td class="num">${r.cylOk?esc(r.cylRec):''}</td><td class="num">${r.measOk?esc(r.wRec):''}</td><td class="num">${r.measOk?esc(r.hRec):''}</td></tr>`;}).join('');}
+function bindStep(){const run=R();
+  document.querySelectorAll('[data-obs]').forEach(t=>t.oninput=()=>{const k=t.dataset.obs;S.obs[k]=t.value;$('ow-'+k).innerHTML=obsWarn(k);save();
+    const nx=$('next'),nd=$('need');
+    if(S.step===1&&nx){const n=step1Need();nx.disabled=!!n;nd.innerHTML=n;}
+    if(S.step===4&&nx){const n=step4Need(run);nx.disabled=!!n;nd.innerHTML=n;}});
+  document.querySelectorAll('[data-mass]').forEach(b=>b.onclick=()=>{S.mass=+b.dataset.mass;save();renderStep();renderBench();});
+  document.querySelectorAll('[data-pred]').forEach(b=>b.onclick=()=>{S.pred=b.dataset.pred;save();renderStep();});
+  const batch=L=>{for(const m of L)if(m!==S.mass)S.quick[String(m)]=quickRun(m);save();};
+  if($('runSmall'))$('runSmall').onclick=()=>{batch(SMALL);renderStep();renderTables();renderBench();toBench();};
+  if($('runRest'))$('runRest').onclick=()=>{batch(BIG);S.phase='done';save();renderTabs();renderStep();renderTables();renderBench();toBench();};
+  document.querySelectorAll('[data-hyp]').forEach(b=>b.onclick=()=>{S.hyp.shape=b.dataset.hyp;save();renderStep();});
+  if($('hypWhy'))$('hypWhy').oninput=e=>{S.hyp.why=e.target.value;const ok=S.hyp.shape&&filled(S.hyp.why);$('next').disabled=!ok;$('need').innerHTML=ok?'':'⚠ כדי להמשיך, בחרו גרף וכתבו נימוק.';save();};
+  const upd3=()=>{save();renderStep();renderBench();};
+  if($('pour'))$('pour').onclick=()=>{run.cyl=30+rnd(-.9,.9);run.pours=1;run.cylFb='';upd3();toEl('zoom');};
+  if($('crec'))$('crec').oninput=e=>{run.cylRec=e.target.value;save();};
+  if($('ccheck'))$('ccheck').onclick=()=>{const x=parseNum($('crec').value);run.cylRec=$('crec').value;let fb='';
+    if(isNaN(x))fb='כתבו מספר.';
+    else if(Math.abs(x-run.cyl)>.6)fb='הקריאה רחוקה מהנפח שבמשורה. קראו בגובה העיניים את תחתית פני החומץ. כמה מ״ל יש בין שתי שנתות קטנות?';
+    if(!fb){run.cylOk=true;run.cylFb='';upd3();return;}
+    run.cylFb=`<div class="status st-warn">${fb}</div>`;save();$('cfb').innerHTML=run.cylFb;};
+  if($('toFlask'))$('toFlask').onclick=()=>{run.vin=run.cyl-rnd(.1,.3);run.cyl=0;run.vinIn=true;upd3();};
+  if($('toBalloon'))$('toBalloon').onclick=()=>{run.sodaBal=run.soda*(1-rnd(0,.02));run.sodaIn=true;S.step=4;upd3();toCard();};
+  if($('refit'))$('refit').onclick=()=>{run.refits++;run.fit=Math.random()<.15?'loose':'good';save();renderStep();renderBench();};
+  if($('replay'))$('replay').onclick=()=>{REP=nowS();renderBench();toBench();};
+  if($('remeas'))$('remeas').onclick=()=>{run.measOk=false;run.measFb='';save();renderStep();renderTables();drawMeas();};
+  if($('rep2m'))$('rep2m').onclick=()=>{S.rep=2;save();renderStep();renderBench();drawMeas();toBench();};
+  if($('touch'))$('touch').onclick=()=>{run.touched=true;save();$('touchFb').innerHTML='<div class="status st-info">הדופן של הארלנמאייר קרירה יותר משהייתה לפני ההרמה.</div>';};
+  if($('wrec'))$('wrec').oninput=e=>{run.wRec=e.target.value;save();};
+  if($('hrec'))$('hrec').oninput=e=>{run.hRec=e.target.value;save();};
+  if($('wcheck'))$('wcheck').onclick=()=>{run.wRec=$('wrec').value;run.hRec=$('hrec').value;const w=parseNum(run.wRec),h=parseNum(run.hRec),mk=run.mk,sh=run.shape;
+    const vb=sh.vlip+sh.Ln,uL=sh.uc-sh.w/2,uR=sh.uc+sh.w/2,vT=vb+sh.h;const lo=Math.min(mk.L,mk.R),hi=Math.max(mk.L,mk.R),bt=Math.min(mk.T,mk.B),tp=Math.max(mk.T,mk.B);
+    const bad=[];if(Math.abs(lo-uL)>.3)bad.push('השמאלי');if(Math.abs(hi-uR)>.3)bad.push('הימני');if(Math.abs(tp-vT)>.3)bad.push('העליון');if(bt<sh.vlip-.3||bt>vb+.3)bad.push('התחתון');
+    let fb='';
+    if(bad.length)fb=`הסמן ${bad.join(', הסמן ')} לא נוגע בשפה של הבלון. גררו אותו עד שהוא נוגע בבלון.`;
+    else if(isNaN(w)||isNaN(h))fb='כתבו את הרוחב ואת הגובה בסנטימטרים.';
+    else if(Math.abs(w-(hi-lo))>.12||Math.abs(h-(tp-bt))>.12)fb=`${Math.abs(w-(hi-lo))>.12?'הרוחב':'הגובה'} לא מתאים למיקום הסמנים. קראו את המיקום של כל סמן בסרגל, וחשבו את ההפרש ביניהם.`;
+    if(fb){run.measFb=`<div class="status st-warn">${fb}</div>`;save();$('wfb').innerHTML=run.measFb;return;}
+    run.measOk=true;run.measFb='';run.inclNeck=bt<vb-.5;save();renderStep();renderTables();drawMeas();toCard();};
+  if($('rep2'))$('rep2').onclick=()=>{S.rep=2;S.step=3;S.runs[1]=freshRun();S.runs[1].ro={...S.runs[0].ro};save();renderStep();renderBench();renderTables();toCard();};
+  if($('finish'))$('finish').onclick=()=>{if(S.redoMode){S.redoMode='';S.step=6;S.phase='done';save();go('res');return;}S.step=6;save();renderTabs();renderStep();renderBench();toCard();};
+  if($('next'))$('next').onclick=()=>{S.step++;if(S.step===3)S.phase='run';REP=0;save();renderStep();renderBench();if(S.step===5)toBench();else toCard();};
+}
+
+/* ---------- live loop ---------- */
+function tick(){const run=R();
+  if(S.tab==='exp'&&S.phase!=='done'&&S.step===4&&run.lifted&&(!run.stopped||REP))renderBench();
+  requestAnimationFrame(tick);}
+
+/* ---------- observations tab ---------- */
+const STATES=['(s)','(l)','(g)','(aq)'];
+const EQ_OK=['(s)','(aq)','(aq)','(aq)','(l)','(g)'];
+const SPEC=['NaHCO<sub>3</sub>','CH<sub>3</sub>COOH','Na<sup>+</sup>','CH<sub>3</sub>COO<sup>−</sup>','H<sub>2</sub>O','CO<sub>2</sub>'];
+const stSel=(i,v)=>`<select id="st${i}" data-st="${i}" style="min-width:66px;direction:ltr" aria-label="מצב צבירה">${['',...STATES].map(s=>`<option ${s===v?'selected':''}>${s}</option>`).join('')}</select>`;
+const EQ_FULL=`<div class="eqbox" style="direction:ltr">NaHCO<sub>3(s)</sub> + CH<sub>3</sub>COOH<sub>(aq)</sub> → Na<sup>+</sup><sub>(aq)</sub> + CH<sub>3</sub>COO<sup>−</sup><sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub></div>`;
+function eqHTMLin(){return `<h3>משוואת התגובה</h3><p class="small">על כל יחידה של סודה לשתייה מגיבה מולקולה אחת של חומצת חומץ.</p>${EQ_FULL}`;}
+function bindEq(){}
+function renderObs(){const b=$('obsBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
+  const rows=[['before','לפני הניסוי','התבוננו בסודה לשתייה, בחומץ ובבלון.'],['during','במהלך הניסוי','הכנסנו סודה לשתייה לבלון, הלבשנו את הבלון על ארלנמאייר עם חומץ והרמנו אותו.'],['after','אחרי הניסוי','חיכינו עד שהתסיסה נפסקה.'],['cmp','השוואה בין המערכות','השווינו בין הבלונים במערכות עם מסות שונות של סודה לשתייה.']];
+  b.innerHTML=`<div class="card"><h2>תצפיות ופרשנות</h2><p class="small">התצפיות שרשמתם בניסוי מופיעות כאן. אפשר לתקן אותן. בעמודת הפרשנות כתבו את ההסבר המדעי של כל תצפית.</p>
+  <div class="tablewrap" style="max-height:none"><table class="obs"><thead><tr><th>מערכת</th><th>פעולות</th><th>תצפיות</th><th>פרשנות</th></tr></thead><tbody>
+  ${rows.map(([k,sys,act])=>`<tr><td><b>${sys}</b></td><td data-h="פעולות" class="small">${act}</td><td data-h="תצפיות"><textarea data-ob="${k}">${esc(S.obs[k])}</textarea></td><td data-h="פרשנות"><textarea data-in="${k}">${esc(S.interp[k])}</textarea></td></tr>`).join('')}</tbody></table></div>
+  <div class="need" id="obsNeed"></div><button class="btn full pulse" data-go="res" style="margin-top:10px">המשך לתוצאות</button></div>`;
+  const upd=()=>{$('obsNeed').innerHTML=obsDone()?'':'⚠ כדי להשלים: מלאו תצפית ופרשנות בכל השורות.';renderTabs();};
+  b.querySelectorAll('[data-ob]').forEach(t=>t.oninput=()=>{S.obs[t.dataset.ob]=t.value;save();upd();});
+  b.querySelectorAll('[data-in]').forEach(t=>t.oninput=()=>{S.interp[t.dataset.in]=t.value;save();upd();});
+  upd();}
+
+/* ---------- results tab ---------- */
+const sel=(id,v,opts)=>`<select id="${id}"><option value=""></option>${opts.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('')}</select>`;
+const VARS=[['vin','נפח החומץ'],['vol','נפח הבלון'],['temp','טמפרטורת החומץ'],['mass','מסת הסודה לשתייה'],['bub','מספר הבועות']];
+const fm=s=>`<span class="fm">${s}</span>`;
+function calcCheck(){const c=S.res.calc,bad=[],hints=[],o=ownWH(),wT=(o[0][0]+o[1][0])/2,hT=(o[0][1]+o[1][1])/2;
+  const wa=parseNum(c.wa),ha=parseNum(c.ha),d=parseNum(c.d),r=parseNum(c.r),V=parseNum(c.V);
+  if(isNaN(wa)||Math.abs(wa-wT)>.011){bad.push('הרוחב הממוצע');hints.push('ממוצע: חברו את שתי החזרות וחלקו ב־2.');}
+  if(isNaN(ha)||Math.abs(ha-hT)>.011){bad.push('הגובה הממוצע');hints.push('ממוצע: חברו את שתי החזרות וחלקו ב־2.');}
+  if(!bad.length){
+    if(isNaN(d)||Math.abs(d-(wa+ha)/2)>.011){bad.push('הקוטר');hints.push('הקוטר: חברו את הרוחב הממוצע ואת הגובה הממוצע, וחלקו ב־2.');}
+    else if(isNaN(r)||Math.abs(r-d/2)>.011){bad.push('הרדיוס');hints.push('הרדיוס הוא חצי מהקוטר.');}
+    else{const VT=4/3*Math.PI*r**3;if(isNaN(V)||Math.abs(V-VT)>.015*VT){bad.push('הנפח');
+      if(!isNaN(V)){if(Math.abs(V-4/3*Math.PI*d**3)<.03*4/3*Math.PI*d**3)hints.push('בדקו באיזה מספר השתמשתם בנוסחה: בקוטר או ברדיוס?');
+        else if(Math.abs(V-4/3*r**3)<.03*4/3*r**3)hints.push('בדקו שלא שכחתם את π.');
+        else if(Math.abs(V-4*Math.PI*r*r)<.03*4*Math.PI*r*r||Math.abs(V-4/3*Math.PI*r*r)<.03*4/3*Math.PI*r*r)hints.push('בנוסחה הרדיוס מועלה בחזקת 3: r · r · r.');
+        else hints.push('חשבו קודם r בחזקת 3, אחר כך כפלו ב־π ובסוף ב־4/3.');}}}}
+  return {bad,hints};}
+const CALC_N={wa:'הרוחב הממוצע',ha:'הגובה הממוצע',d:'הקוטר',r:'הרדיוס',V:'הנפח'};
+function autoComplete(){const c=S.res.calc,au={},o=ownWH(),ok=(x,t,tol)=>!isNaN(x)&&Math.abs(x-t)<=tol;
+  const step=(k,t,tol,dec)=>{const x=parseNum(c[k]);if(ok(x,t,tol))return x;au[k]=true;const v=+t.toFixed(dec);c[k]=dec?v.toFixed(dec):String(Math.round(t));return dec?v:Math.round(t);};
+  const wa=step('wa',(o[0][0]+o[1][0])/2,.011,2),ha=step('ha',(o[0][1]+o[1][1])/2,.011,2),d=step('d',(wa+ha)/2,.011,2),r=step('r',d/2,.011,2);
+  const VT=4/3*Math.PI*r**3;step('V',VT,.015*VT,0);S.res.auto=au;S.res.calcOk=true;S.res.calcFb='';}
+const autoNote=()=>{const k=Object.keys(S.res.auto||{});return k.length?`<div class="status st-info">חושבו אוטומטית: ${k.map(x=>CALC_N[x]).join(', ')}. כך ייכתב גם בדו״ח.</div>`:'';};
+const gValid=()=>{const r=S.res;return r.gtype==='scatter'&&r.gx==='mass'&&r.gy==='vol';};
+function redoLines(){const ks=[...new Set(S.redo.map(x=>x.k))];return ks.map(k=>{const v=rowV(k),old=S.redo.filter(x=>x.k===k).map(x=>x.V);return `<li>מערכת של ${(fmtM(k)+' גרם')}: הנפח שהתקבל קודם ${(old.join(', ')+' סמ״ק')}, הנפח אחרי החזרה ${isNaN(v)?'עוד לא חושב':(v+' סמ״ק')}.</li>`;}).join('');}
+/* בדיקת סבירות: האם יש נקודה שלא מתאימה למגמה, ומה עושים איתה */
+function renderOut(upd){const b=$('outBox');if(!b)return;const o=S.res.out,mine=o.k===myKey();
+  b.innerHTML=`<h3 style="margin-top:16px">בדיקת סבירות</h3>${S.redo.length?`<div class="status st-info">חזרתם על מדידות:<ul style="margin:4px 0">${redoLines()}</ul></div>`:''}
+   <p>האם יש בגרף נקודה שלא מתאימה למגמה של שאר הנקודות?</p>
+   <div class="row">${[['no','לא, כל הנקודות מתאימות'],['yes','כן, יש נקודה כזאת']].map(([k,n])=>`<button class="chip" data-out="${k}" aria-pressed="${o.ans===k}">${n}</button>`).join('')}</div>
+   ${o.ans==='no'&&ownBad()?`<div class="status st-warn">הסתכלו שוב על המערכת שביצעתם (${(fmtM(S.mass)+' גרם')}). השוו את הנפח שלה לנפחים במסות הקרובות אליה.</div>`:''}
+   ${o.ans==='yes'?`<p style="margin-top:10px">באיזו מסה?</p><div class="row">${tested().map(m=>`<button class="chip" data-outk="${m}" aria-pressed="${o.k===String(m)}">${(fmtM(m)+' גרם')}</button>`).join('')}</div>
+    ${o.k?`<label class="f" for="outWhy">מה לדעתכם יכול להסביר את זה?</label><textarea id="outWhy">${esc(o.why)}</textarea>
+    <p style="margin-top:10px">במעבדה לא מוחקים נקודה כזאת. חוזרים על המדידה ובודקים אם התוצאה חוזרת על עצמה. התוצאה הקודמת תופיע בדו״ח.</p>
+    ${mine?`<p class="small">מה כדאי לבדוק: את המדידה בסרגל, או את הניסוי כולו? החליטו לפי ההסבר שכתבתם.</p>${redoBtns()}`:`<div class="row"><button class="btn sec sm" id="outQuick">ביצוע חוזר של המערכת</button></div>`}
+    <p class="small muted">אפשר גם להשאיר את הנקודה, ולהתייחס אליה בדיון המסכם.</p>`:''}`:''}`;
+  b.querySelectorAll('[data-out]').forEach(c=>c.onclick=()=>{o.ans=c.dataset.out;save();renderOut(upd);upd();});
+  b.querySelectorAll('[data-outk]').forEach(c=>c.onclick=()=>{o.k=c.dataset.outk;save();renderOut(upd);upd();});
+  if($('outWhy'))$('outWhy').oninput=e=>{o.why=e.target.value;save();upd();};
+  bindRedo(b);if($('outQuick'))$('outQuick').onclick=()=>{redoQuick(o.k);renderRes();toEl('chart');};}
+function renderRes(){const b=$('resBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
+  const r=S.res,c=r.calc,CR=classRows(),o=ownWH(),dis=r.calcOk?'disabled':'',inp=(k,lab)=>`<input class="num ${r.calcOk?((r.auto||{})[k]?'byauto':'byme'):''}" data-calc="${k}" value="${esc(c[k])}" inputmode="decimal" ${dis} aria-label="${lab}">`;
+  b.innerHTML=`<div class="card"><h2>משתנים ושאלת חקר</h2><div class="form2">
+   <label for="iv">המשתנה הבלתי תלוי</label>${sel('iv',r.iv,VARS)}<div class="fspan" id="ivFb"></div><label for="dv">המשתנה התלוי</label>${sel('dv',r.dv,VARS)}<div class="fspan" id="dvFb"></div></div>
+   <p style="margin-top:10px"><b>גורמים קבועים</b> – סמנו את כל מה שדאגנו שלא ישתנה בין המערכות:</p><div class="row">${CONSTS.map(([k,t])=>`<button class="chip" data-cst="${k}" aria-pressed="${r.consts.includes(k)}">${t}</button>`).join('')}</div><div id="cstFb"></div>
+   <label class="f" for="rq">שאלת החקר <span class="muted small">(במבנה: "כיצד שינוי ב___ ישפיע על ___?")</span></label><input type="text" id="rq" value="${esc(r.rq)}"><div id="rqFb"></div></div>
+  <div class="card"><h2>חישוב נפח הבלון במערכת שביצעתם (${(fmtM(S.mass)+' גרם')})</h2>
+   <p class="small">כדי לחשב את נפח הבלון, נניח שהבלון הוא כדור. חשבו קודם את הרוחב הממוצע ואת הגובה הממוצע של שתי החזרות. עגלו את הממוצעים, את הקוטר ואת הרדיוס לשתי ספרות אחרי הנקודה, ואת הנפח למספר שלם.</p>
+   <div class="tablewrap" style="max-height:none"><table><thead><tr><th></th><th>רוחב הבלון <span class="ltr">w (cm)</span></th><th>גובה הבלון <span class="ltr">h (cm)</span></th></tr></thead><tbody>
+   <tr><td>חזרה 1</td><td class="num">${esc(S.runs[0].wRec)}</td><td class="num">${esc(S.runs[0].hRec)}</td></tr>
+   <tr><td>חזרה 2</td><td class="num">${esc(S.runs[1].wRec)}</td><td class="num">${esc(S.runs[1].hRec)}</td></tr>
+   <tr class="hl"><td><b>ממוצע</b></td><td>${inp('wa','רוחב ממוצע')}</td><td>${inp('ha','גובה ממוצע')}</td></tr></tbody></table></div>
+   <div class="calcgrid"><label>קוטר הכדור <span class="ltr">d (cm)</span></label>${inp('d','קוטר')}${fm('d = (w + h) / 2')}
+   <label>רדיוס <span class="ltr">r (cm)</span></label>${inp('r','רדיוס')}${fm('r = d / 2')}
+   <label>נפח הבלון <span class="ltr">V (cm³)</span></label>${inp('V','נפח')}${fm('V = 4/3 · π · r<sup>3</sup>')}</div>
+   <p class="small muted">${L('1 cm³ = 1 mL')}</p>
+   <div class="row"><button class="btn sm" id="calcCheck" ${dis}>בדיקת החישוב</button>${r.calcOk?'':'<button class="btn sec sm" id="calcAuto">השלמת החישובים אוטומטית</button>'}</div>
+   <div id="calcAutoBox"></div><div id="calcFb">${r.calcOk?(Object.keys(r.auto||{}).length?autoNote()+'<div class="status st-ok">✓ הנפח הועבר לטבלת התוצאות.</div>':'<div class="status st-ok">✓ החישוב נכון. הנפח הועבר לטבלת התוצאות.</div>'):r.calcFb}</div></div>
+  <div class="card"><h2>תוצאות כל המערכות</h2>
+   <label class="f" for="ttl">כותרת לטבלה ולגרף <span class="muted small">(אותה כותרת לשניהם)</span></label><input type="text" id="ttl" value="${esc(r.ttl)}"><div id="ttlFb"></div>
+   <p class="small"><b>השורה המסומנת היא המערכת שביצעתם בעצמכם.</b> את שאר המערכות ביצעה ומדדה הסימולציה, ואת הנפח חישבה באותה דרך.</p>
+   <div class="tablewrap" style="max-height:none"><table><thead><tr><th>מסת הסודה לשתייה <span class="ltr">(g)</span></th><th>רוחב ממוצע <span class="ltr">w (cm)</span></th><th>גובה ממוצע <span class="ltr">h (cm)</span></th><th>נפח הבלון <span class="ltr">V (cm³)</span></th></tr></thead><tbody>
+   ${CR.map(x=>`<tr class="${x.mine?'hl':''}"><td class="num">${fmtM(x.m)}${x.mine?'<br><span class="small" style="font-family:var(--fb)">(ביצעתם)</span>':''}</td><td class="num">${isNaN(x.w)?'':x.w.toFixed(2)}</td><td class="num">${isNaN(x.h)?'':x.h.toFixed(2)}</td><td class="num">${isNaN(x.V)?'':x.V}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2>גרף</h2><p class="small">בחרו את סוג הגרף ואת המשתנים לצירים. הסימולציה תשרטט את הנקודות.</p>
+   <div class="form2"><label>סוג הגרף</label><div class="row">${[['bar','עמודות לפי מסה'],['line','נקודות מחוברות בקו'],['scatter','פיזור (נקודות)']].map(([k,t])=>`<button class="chip" data-gt="${k}" aria-pressed="${r.gtype===k}">${t}</button>`).join('')}</div>
+   <label for="gx">ציר x</label>${sel('gx',r.gx,[['vol','נפח הבלון (cm³)'],['mass','מסת הסודה לשתייה (g)']])}<label for="gy">ציר y</label>${sel('gy',r.gy,[['vol','נפח הבלון (cm³)'],['mass','מסת הסודה לשתייה (g)']])}</div>
+   <div id="gFb"></div><div id="chartWrap" ${r.gOk?'':'hidden'}><div class="chartbox"><canvas id="chart" width="900" height="440"></canvas></div>
+<div id="outBox"></div></div></div>
+  <div class="card"><div class="need" id="resNeed"></div><button class="btn full pulse" data-go="ana">המשך לניתוח ומסקנות</button></div>`;
+  const upd=()=>{const m=[];if(!(r.iv==='mass'&&r.dv==='vol'))m.push('בחרו את המשתנים');if(!constsOk())m.push('סמנו את הגורמים הקבועים');if(!filled(r.ttl))m.push('כתבו כותרת לטבלה ולגרף');if(!filled(r.rq))m.push('כתבו שאלת חקר');if(!r.calcOk)m.push('חשבו את נפח הבלון');if(!r.gOk)m.push('בנו גרף מתאים');else if(!r.out.ans||(r.out.ans==='yes'&&(!r.out.k||!filled(r.out.why))))m.push('בדקו אם כל הנקודות סבירות');$('resNeed').innerHTML=m.length?'⚠ כדי להשלים: '+m.join('; ')+'.':'';renderTabs();};
+  const varFb=()=>{const W=x=>`<div class="status st-warn">${x}</div>`,OK='<div class="status st-ok">✓</div>',fix='את זה השארנו קבוע בכל המערכות. ';
+    $('ivFb').innerHTML=!r.iv?'':r.iv==='mass'?OK:W(r.iv==='vol'?'את זה לא קבענו מראש. המשתנה הבלתי תלוי הוא מה ששינינו בכוונה בין המערכות. מה שינינו?':r.iv==='bub'?'את זה לא שינינו בכוונה. מה שינינו בין המערכות?':fix+'מה שינינו בכוונה בין המערכות?');
+    $('dvFb').innerHTML=!r.dv?'':r.dv==='vol'?OK:W(r.dv==='mass'?'את זה שינינו בכוונה. המשתנה התלוי הוא מה שמדדנו כדי לראות את ההשפעה. מה מדדנו?':r.dv==='bub'?'את זה לא מדדנו. מה מדדנו בסרגל?':fix+'מה מדדנו בסוף התגובה?');};
+  $('iv').onchange=e=>{r.iv=e.target.value;varFb();save();upd();};$('dv').onchange=e=>{r.dv=e.target.value;varFb();save();upd();};varFb();
+  const cstFb=()=>{$('cstFb').innerHTML=!r.consts.length?'':constsBad()?'<div class="status st-warn">גורם קבוע הוא משהו שלא השתנה בין המערכות. האם כל מה שסימנתם נשאר קבוע?</div>':constsOk()?'<div class="status st-ok">✓</div>':'<div class="status st-info">יש עוד גורמים שדאגנו שלא ישתנו.</div>';};cstFb();
+  b.querySelectorAll('[data-cst]').forEach(x=>x.onclick=()=>{const k=x.dataset.cst,i=r.consts.indexOf(k);if(i>=0)r.consts.splice(i,1);else r.consts.push(k);x.setAttribute('aria-pressed',i<0);cstFb();save();upd();});
+  const ttlFb=()=>{const t=r.ttl;$('ttlFb').innerHTML=filled(t)&&(!/מס[הת]/.test(t)||!t.includes('נפח'))?'<div class="status st-warn">הכותרת צריכה לכלול את שני המשתנים.</div>':'';};ttlFb();
+  $('ttl').oninput=e=>{r.ttl=e.target.value;ttlFb();save();upd();if(r.gOk)drawChart();};
+  const rqFb=()=>{const q=r.rq;$('rqFb').innerHTML=!filled(q)?'':(!q.includes('?')?'<div class="status st-warn">שאלת חקר מסתיימת בסימן שאלה.</div>':!(q.includes('מסה')||q.includes('מסת'))||!q.includes('נפח')?'<div class="status st-warn">השאלה צריכה לכלול את שני המשתנים.</div>':q.trim().startsWith('האם')?'<div class="status st-warn">שאלה שמתחילה ב"האם" היא שאלה של כן או לא. השתמשו במבנה "כיצד שינוי ב… ישפיע על …?"</div>':'');};
+  $('rq').oninput=e=>{r.rq=e.target.value;rqFb();save();upd();};rqFb();
+  b.querySelectorAll('[data-calc]').forEach(i=>i.oninput=()=>{c[i.dataset.calc]=i.value;save();});
+  $('calcCheck').onclick=()=>{const {bad,hints}=calcCheck();r.calcTry++;
+    if(!bad.length){r.calcOk=true;r.calcFb='';r.auto={};r.gOk=gValid();save();renderRes();return;}
+    r.calcFb=`<div class="status st-warn">בדקו שוב: ${bad.join(', ')}.${r.calcTry>=2&&hints.length?'<br>'+[...new Set(hints)].join(' '):''}</div>`;save();$('calcFb').innerHTML=r.calcFb;upd();};
+  if($('calcAuto'))$('calcAuto').onclick=()=>{$('calcAutoBox').innerHTML=`<div class="confirm">הערכים שלא השלמתם, או שאינם נכונים, יחושבו אוטומטית. ערכים נכונים שחישבתם בעצמכם יישארו. בדו״ח יסומן בירוק מה שחישבתם בעצמכם, ובאדום מה שחושב אוטומטית.<br><b>מומלץ לשאול קודם את המורה</b> אם צריך לחשב הכול לבד, או שמותר להשלים את החישובים אוטומטית. להמשיך?<div class="row" style="margin-top:6px"><button class="btn sm" id="autoYes">כן, להשלים</button><button class="btn sec sm" id="autoNo">ביטול</button></div></div>`;
+    $('autoNo').onclick=()=>{$('calcAutoBox').innerHTML='';};$('autoYes').onclick=()=>{autoComplete();r.gOk=gValid();save();renderRes();};};
+  const gCheck=()=>{let fb='';if(!r.gtype||!r.gx||!r.gy){r.gOk=false;$('gFb').innerHTML='';$('chartWrap').hidden=true;save();upd();return;}
+    if(r.gtype==='bar')fb='מסת הסודה לשתייה היא משתנה רציף – יש ערכים גם בין המסות שבדקנו. איזה סוג גרף מראה איך הנפח משתנה עם המסה?';
+    else if(r.gtype==='line')fb='בגרף תוצאות לא מחברים את הנקודות בקו. איזה סוג גרף מציג רק את הנקודות שנמדדו?';
+    else if(r.gx!=='mass'||r.gy!=='vol')fb='איזה משתנה שינינו? הוא נמצא על ציר x, והמשתנה שמדדנו על ציר y.';
+    r.gOk=!fb&&r.calcOk;$('gFb').innerHTML=fb?`<div class="status st-warn">${fb}</div>`:!r.calcOk?'<div class="status st-info">הגרף יוצג אחרי שתחשבו את נפח הבלון.</div>':'';$('chartWrap').hidden=!r.gOk;save();upd();if(r.gOk){drawChart();renderOut(upd);}};
+  b.querySelectorAll('[data-gt]').forEach(x=>x.onclick=()=>{r.gtype=x.dataset.gt;b.querySelectorAll('[data-gt]').forEach(y=>y.setAttribute('aria-pressed',y===x));gCheck();});
+  $('gx').onchange=e=>{r.gx=e.target.value;gCheck();};$('gy').onchange=e=>{r.gy=e.target.value;gCheck();};
+  upd();if(r.gOk){drawChart();renderOut(upd);}}
+const LIGHT={'--card':'#ffffff','--grid':'#e3e9eb','--muted':'#5b6d72','--ink':'#18282d','--acc':'#19576c'};
+function paintChart(cv,pal,k=1){const c=x=>pal?pal[x]:cssv(x);const g=cv.getContext('2d'),W=cv.width,H=cv.height,p={l:70*k,r:18*k,t:40*k,b:58*k};
+  const P=pts();const top=Math.max(300,Math.ceil((Math.max(...P.map(q=>q.y),0)+60)/100)*100);
+  g.clearRect(0,0,W,H);g.fillStyle=c('--card');g.fillRect(0,0,W,H);
+  const X=v=>p.l+v/4*(W-p.l-p.r),Y=v=>H-p.b-v/top*(H-p.t-p.b),F=(s,w='')=>`${w}${Math.round(s*k)}px `;
+  g.strokeStyle=c('--grid');g.lineWidth=k;g.font=F(13)+'IBM Plex Mono, monospace';g.fillStyle=c('--muted');g.direction='ltr';
+  const narrow=W/k<560;
+  for(let v=0;v<=4;v+=.5){g.beginPath();g.moveTo(X(v),Y(0));g.lineTo(X(v),Y(top));g.stroke();if(!narrow||v%1===0){g.textAlign='center';g.fillText(v.toFixed(1),X(v),Y(0)+18*k);}}
+  for(let v=0;v<=top;v+=100){g.beginPath();g.moveTo(X(0),Y(v));g.lineTo(X(4),Y(v));g.stroke();g.textAlign='right';g.fillText(v,X(0)-6*k,Y(v)+4*k);}
+  g.fillStyle=c('--ink');g.font=F(15,'600 ')+'Assistant, Arial';g.textAlign='center';g.direction='rtl';
+  g.fillText('מסת הסודה לשתייה (g)',X(2),H-14*k);g.fillText(S.res.ttl||'',W/2,24*k,W-20*k);
+  g.save();g.translate(18*k,Y(top/2));g.rotate(-Math.PI/2);g.fillText('נפח הבלון (cm³)',0,0);g.restore();
+  const f=trendFit();if(f&&!isNaN(f.x)){const xi=Math.min(4,Math.max(0,f.x));g.save();g.strokeStyle=c('--muted');g.lineWidth=2*k;g.setLineDash([8*k,6*k]);
+    const x0=Math.max(0,-f.b/f.a);g.beginPath();g.moveTo(X(x0),Y(Math.max(0,f.a*x0+f.b)));g.lineTo(X(xi),Y(f.a*xi+f.b));g.stroke();
+    g.beginPath();g.moveTo(X(xi),Y(f.c));g.lineTo(X(4),Y(f.c));g.stroke();g.setLineDash([3*k,4*k]);g.lineWidth=k;g.beginPath();g.moveTo(X(xi),Y(f.c));g.lineTo(X(xi),Y(0));g.stroke();g.restore();
+    g.fillStyle=c('--ink');g.font=F(13)+'IBM Plex Mono, monospace';g.direction='ltr';g.textAlign='left';g.fillText(`m = ${f.x.toFixed(2)} g`,X(xi)+6*k,Y(0)-8*k);}
+  g.fillStyle=c('--acc');for(const q of P){g.beginPath();g.arc(X(q.m),Y(q.y),6*k,0,7);g.fill();}}
+function drawChart(id='chart'){const cv=$(id);if(!cv||cv.closest('[hidden]'))return;const cw=cv.parentElement.clientWidth||900,dpr=2,ratio=cw<560?.78:.49;
+  cv.style.aspectRatio=`1/${ratio}`;cv.width=Math.round(cw*dpr);cv.height=Math.round(cw*dpr*ratio);paintChart(cv,null,dpr);}
+function chartPNG(){if(!S.res.gOk)return '';try{const cv=document.createElement('canvas');cv.width=900;cv.height=440;paintChart(cv,LIGHT);return cv.toDataURL('image/png');}catch(e){return '';}}
+
+/* ---------- analysis tab ---------- */
+function ta(id,label,v,extra=''){return `<label class="f" for="${id}">${label}</label>${extra}<textarea id="${id}">${esc(v)}</textarea>`;}
+const needRes=()=>!S.res.calcOk?`<div class="card"><div class="need">⚠ חשבו קודם את נפח הבלון בלשונית התוצאות.</div><button class="btn" data-go="res">לתוצאות</button></div>`:'';
+const HINTS_E=['רמז 1: על כל יחידה של סודה לשתייה מגיבה מולקולה אחת של חומצת חומץ, ונוצרת מולקולה אחת של פחמן דו־חמצני. מה קורה כשיש יותר סודה לשתייה, וחומצת החומץ עוד לא נגמרה?','רמז 2: נפח החומץ היה זהה בכל המערכות. במסות הגדולות, איזה מגיב נגמר ראשון? מה קורה לסודה לשתייה שנשארה?'];
+const WHO_DATA=`<div class="status st-info" style="margin:8px 0;display:block"><b>שתי תוצאות מדומות</b> (חושבו במודל של הסימולציה, לא נמדדו במעבדה). בשתיהן אותו סוג בלון, 3.0 גרם סודה לשתייה, ונמדד רק החלק המעוגל של הבלון, בלי הצוואר:<br>עם 30 מ״ל חומץ: נפח הבלון כ־510 סמ״ק.<br>עם 60 מ״ל חומץ: נפח הבלון כ־740 סמ״ק.</div>`;
+/* לוח הנתונים שלצד הכתיבה: הגרף, הטבלה והתצפיות של התלמיד */
+function dataPanel(id,open){return `<aside class="datap"><details ${open||innerWidth>1000?'open':''}><summary>הנתונים שלי</summary>
+${S.res.gOk?`<div class="chartbox"><canvas id="${id}" aria-label="גרף התוצאות"></canvas></div>`:'<p class="small">הגרף יופיע כאן אחרי שתבנו אותו <a href="#" data-tab="res">בלשונית התוצאות</a>.</p>'}
+<table><thead><tr><th>מסת הסודה לשתייה <span class="ltr">(g)</span></th><th>נפח הבלון <span class="ltr">(cm³)</span></th></tr></thead><tbody>${classRows().map(x=>`<tr class="${x.mine?'hl':''}"><td class="num">${fmtM(x.m)}</td><td class="num">${isNaN(x.V)?'':x.V}</td></tr>`).join('')}</tbody></table>
+<details class="inner"><summary>המדידות בשתי החזרות (${fmtM(S.mass)} גרם)</summary><table><thead><tr><th></th><th>רוחב <span class="ltr">(cm)</span></th><th>גובה <span class="ltr">(cm)</span></th></tr></thead><tbody>${[0,1].map(i=>`<tr><td>חזרה ${i+1}</td><td class="num">${esc(S.runs[i].wRec)}</td><td class="num">${esc(S.runs[i].hRec)}</td></tr>`).join('')}</tbody></table></details>
+<details class="inner"><summary>התצפיות שלי</summary>${[['before','לפני'],['during','במהלך'],['after','אחרי'],['cmp','השוואה בין המערכות']].map(([k,n])=>`<p class="small"><b>${n}:</b> ${esc(S.obs[k])}</p>`).join('')}</details></details></aside>`;}
+const split=(main,id,open)=>`<div class="split"><div>${main}</div>${dataPanel(id,open)}</div>`;
+const drawPanel=()=>{for(const id of ['chartA','chartD','chartQ'])if($(id)&&$(id).offsetParent)drawChart(id);};
+document.addEventListener('toggle',e=>{if(e.target.closest&&e.target.closest('.datap'))drawPanel();},true);
+function renderAna(){const b=$('anaBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}if(needRes()){b.innerHTML=needRes();return;}
+  const a=S.ana,E=estStop();
+  b.innerHTML=split(`${S.staleAna?`<div class="card"><div class="status st-warn">התוצאות השתנו אחרי שהתחלתם את הניתוח. בדקו שהניתוח מתאים לתוצאות החדשות.</div><button class="btn sm" id="staleOk">עדכנתי את הניתוח לפי התוצאות החדשות</button></div>`:''}<div class="card"><h2>השוואה להשערה</h2><p class="small">ההשערה שלכם: נפח הבלון ${hypTxt(S.hyp.shape)||'—'}, כי ${esc(why())}</p>${predTxt()?`<p class="small">אחרי ארבע המערכות הראשונות חזיתם: ${predTxt()}.</p>`:''}
+   <div class="row" style="color:var(--acc)">${S.hyp.shape?sketch(S.hyp.shape).replace('<svg','<svg style="width:120px;height:80px"'):''}</div>
+   
+   ${ta('cmp','השוו את הגרף להשערה שלכם. במה צדקתם, ובמה הופתעתם?',a.cmp)}</div>
+  <div class="card"><h2>ניתוח התוצאות</h2>
+   ${ta('trend','תארו במילים את המגמה בגרף: כיצד נפח הבלון משתנה לאורך תחום המסות שבדקתם?',a.trend)}
+   <p style="margin-top:12px">איזה גרף מתאר את התוצאות?</p><div id="shapeLock"></div>
+   <div class="row">${SHAPES.map(([k,t])=>`<button class="chip sk" data-shape="${k}" aria-pressed="${a.shape===k}">${sketch(k)}<span>${t}</span></button>`).join('')}</div><div id="shapeFb"></div>
+   <div data-after hidden><p style="margin-top:12px">בערך באיזו מסה הנפח מפסיק לעלות?</p><div class="row"><input class="num" id="stopM" value="${esc(a.stopM)}" inputmode="decimal"><span>גרם</span><button class="btn sm" id="stopCheck">בדיקה</button></div>${outK()?`<p class="small muted">הנקודה של ${(fmtM(outK())+' גרם')}, שסימנתם כלא מתאימה למגמה, נשארת בגרף ובדו״ח, אבל לא נכללת בבדיקה הזאת.</p>`:''}<div id="stopFb">${a.stopOk?'<div class="status st-ok">✓ מתאים לגרף שלכם</div>':''}</div>
+   <details id="tlBox" ${S.res.tl.up.length||S.res.tl.flat.length?'open':''}><summary>קווי מגמה – עזרה במציאת הנקודה (רשות)</summary>
+    <p class="small">אפשר להעביר בגרף קו מגמה עולה וקו מגמה אופקי, ולמצוא את נקודת החיתוך שלהם. החליטו אילו נקודות שייכות לכל קו: לקו העולה צריך לפחות שתי נקודות, ולקו האופקי לפחות נקודה אחת.</p>
+    <div class="tablewrap" style="max-height:none"><table><thead><tr><th>מסת הסודה לשתייה <span class="ltr">(g)</span></th><th>קו עולה</th><th>קו אופקי</th></tr></thead><tbody>
+    ${classRows().map(x=>`<tr><td class="num">${fmtM(x.m)}</td><td><input type="checkbox" data-tl="up" data-k="${x.k}" ${S.res.tl.up.includes(x.k)?'checked':''} aria-label="קו עולה ${fmtM(x.m)}"></td><td><input type="checkbox" data-tl="flat" data-k="${x.k}" ${S.res.tl.flat.includes(x.k)?'checked':''} aria-label="קו אופקי ${fmtM(x.m)}"></td></tr>`).join('')}</tbody></table></div><div id="tlOut"></div></details></div></div>
+  <div class="card" data-after hidden><h2>הסבר התוצאות</h2>${eqHTMLin()}<h3 style="margin-top:16px">מי צודקת?</h3>
+   <p>שירה: "ממסה מסוימת הבלון מפסיק לגדול, כי הבלון לא יכול להימתח יותר."<br>דנה: "ממסה מסוימת הבלון מפסיק לגדול, כי כל חומצת החומץ כבר הגיבה, והסודה לשתייה הנוספת לא יכולה להגיב."</p>${WHO_DATA}
+   <div class="row">${[['shira','שירה'],['dana','דנה']].map(([k,t])=>`<button class="chip" data-who="${k}" aria-pressed="${a.who===k}">${t}</button>`).join('')}</div>
+   ${ta('whoWhy','נמקו: אילו נתונים תומכים בתשובה?',a.whoWhy)}<button class="btn sm" id="whoCheck" style="margin-top:8px">בדיקה</button><div id="whoFb"></div>
+   ${ta('expl','הסבירו את התוצאות על סמך ידע מדעי: למה הנפח גדל ככל שמסת הסודה לשתייה גדלה, ולמה ממסה מסוימת הוא כמעט לא משתנה? השתמשו במושגים מגיבים, תוצרים, חומצת חומץ ופחמן דו־חמצני.',a.expl)}<div id="explHint"></div>
+   <div id="vidBox" class="vid" hidden><b>סרטון: מה קורה בתוך הבקבוק?</b><p>כתבתם הסבר משלכם. הסרטון מציג את אותה תגובה ברמה המיקרוסקופית, דרך יוני ההידרוניום. המשוואה שלמעלה מסכמת את השלבים שתראו בו. כשמופיעה בסרטון שאלה, עצרו וענו לפני שאתם ממשיכים.</p><a class="btn sec sm" href="https://www.youtube.com/watch?v=IhSi7ii4CO8" target="_blank" rel="noopener">צפייה בסרטון ביוטיוב</a>
+   ${ta('explAdd','אחרי הצפייה: מה הייתם מוסיפים להסבר שלכם, או מתקנים בו? (רשות)',a.explAdd)}</div></div>
+  <div class="card"><h2>מסקנות</h2>${ta('concl','מה התשובה לשאלת החקר? האם ההשערה שלכם התאימה לתוצאות?',a.concl)}
+   <div class="need" id="anaNeed"></div><button class="btn full pulse" data-go="disc">המשך לדיון מסכם</button></div>`,'chartA',true);
+  const upd=()=>{$('vidBox').hidden=!(filled(a.explAdd)||(a.whoChk&&filled(a.whoWhy)&&wc(a.expl)>=4));const m=[];if(!filled(a.cmp))m.push('השוו להשערה');if(a.shape!=='plat')m.push('בחרו את הגרף המתאים, ואז יופיעו שאר השאלות');if(!filled(a.trend))m.push('תארו את המגמה');
+    if(a.shape==='plat'){if(!a.stopOk)m.push('מצאו את המסה שבה הנפח מפסיק לעלות');if(a.who!=='dana'||!a.whoChk||!filled(a.whoWhy))m.push('ענו מי צודקת, נמקו ובדקו');if(!filled(a.expl))m.push('הסבירו את התוצאות');}if(!filled(a.concl))m.push('כתבו מסקנה');
+    $('anaNeed').innerHTML=m.length?'⚠ כדי להשלים: '+m.join('; ')+'.':'';renderTabs();};
+  const trendOk=()=>wc(a.trend)>=4||!!a.shape;
+  const lockShape=()=>{const ok=trendOk();b.querySelectorAll('[data-shape]').forEach(x=>x.disabled=!ok);$('shapeLock').innerHTML=ok?'':'<div class="status st-info">תארו קודם את המגמה במילים, ואז בחרו גרף.</div>';};
+  const okShape=()=>a.shape==='plat';
+  const shapeFb=()=>{b.querySelectorAll('[data-after]').forEach(x=>x.hidden=!okShape());$('shapeFb').innerHTML=!a.shape?'':a.shape==='plat'?'<div class="status st-ok">✓</div>':a.shape==='lin'?'<div class="status st-warn">הסתכלו על הנקודות של המסות הגדולות. האם הנפח ממשיך לעלות באותו קצב כמו במסות הקטנות?</div>':a.shape==='down'?'<div class="status st-warn">השוו את הנפח במסה הקטנה ביותר לנפח במסות הגדולות. האם הנפח קטן או גדל?</div>':'<div class="status st-warn">השוו את הנפח במסה הקטנה ביותר לנפח במסה הגדולה ביותר.</div>';};shapeFb();
+  lockShape();
+  b.querySelectorAll('[data-shape]').forEach(c=>c.onclick=()=>{a.shape=c.dataset.shape;b.querySelectorAll('[data-shape]').forEach(x=>x.setAttribute('aria-pressed',x===c));shapeFb();save();upd();});
+  $('stopCheck').onclick=()=>{a.stopM=$('stopM').value;const x=parseNum(a.stopM);
+   /* התשובה נבדקת גם מול קווי המגמה שהתלמיד בנה, כדי שנקודת החיתוך שהוצגה לו לא תיפסל */
+   const f=trendFit(),tl=S.res.tl,mine=!!f&&!isNaN(f.x)&&Math.abs(x-f.x)<=.06;
+   const sortOk=!!f&&tl.up.every(k=>+k<=2)&&tl.flat.every(k=>+k>=2.5),fitOk=sortOk&&!isNaN(f.x)&&f.x>=.8&&f.x<=Math.min(...tl.flat.map(Number))+.25;
+   const C=[E&&E.m,fitOk&&f.x].filter(v=>v);a.stopOk=!isNaN(x)&&C.length>0&&x>=Math.min(...C)-.4&&x<=Math.max(...C)+.4;
+   const mineMsg=!mine?'':!sortOk?'זו נקודת החיתוך של הקווים שבחרתם. בדקו את הבחירה: האם כל נקודה שייכת לקו שסימנתם לה?':'זו נקודת החיתוך של הקווים שבחרתם, אבל היא לא מתיישבת עם הנקודות שעל הקו האופקי. האם יש בגרף נקודה שלא מתאימה למגמה?';
+    $('stopFb').innerHTML=a.stopOk?'<div class="status st-ok">✓ מתאים לגרף שלכם</div>':`<div class="status st-warn">${isNaN(x)?'כתבו מספר.':mineMsg?mineMsg:!E&&outK()?'בלי הנקודה שסימנתם אין מספיק נקודות כדי לבדוק את התשובה. חזרו על המדידה בלשונית התוצאות.':'הסתכלו בגרף: איפה נגמר החלק העולה, ואיפה מתחיל החלק שבו הנפח כמעט לא משתנה? הנקודה יכולה להיות גם בין שתי מסות שנבדקו.'}</div>`;save();upd();};
+  $('stopM').oninput=e=>{a.stopM=e.target.value;a.stopOk=false;$('stopFb').innerHTML='';save();upd();};
+  const tlOut=()=>{const f=trendFit(),u=S.res.tl.up.length,fl=S.res.tl.flat.length;
+    $('tlOut').innerHTML=!u&&!fl?'':!f?'<div class="status st-info">כדי להעביר את הקווים, סמנו לפחות שתי נקודות לקו העולה ולפחות נקודה אחת לקו האופקי.</div>':
+      `<div class="status st-info">קו עולה: ${L(`V = ${f.a.toFixed(0)}·m ${f.b<0?'−':'+'} ${Math.abs(f.b).toFixed(0)}`)} · קו אופקי: ${L(`V = ${f.c.toFixed(0)}`)} · ${isNaN(f.x)?'הקו העולה לא עולה, ולכן אין נקודת חיתוך.':`נקודת החיתוך: ${L(`m = ${f.x.toFixed(2)} g`)}`}</div>`;};
+  b.querySelectorAll('[data-tl]').forEach(x=>x.onchange=()=>{const L_=S.res.tl[x.dataset.tl],o2=S.res.tl[x.dataset.tl==='up'?'flat':'up'],k=x.dataset.k;
+    if(x.checked){if(!L_.includes(k))L_.push(k);const j=o2.indexOf(k);if(j>=0){o2.splice(j,1);const other=b.querySelector(`[data-tl="${x.dataset.tl==='up'?'flat':'up'}"][data-k="${k}"]`);if(other)other.checked=false;}}
+    else{const j=L_.indexOf(k);if(j>=0)L_.splice(j,1);}save();tlOut();drawChart('chartA');});
+  tlOut();if(S.res.gOk)drawChart('chartA');
+  if($('staleOk'))$('staleOk').onclick=()=>{S.staleAna=false;save();renderAna();renderTabs();};
+  /* המשוב מופיע רק אחרי בחירה ונימוק */
+  const whoReady=()=>!!a.who&&wc(a.whoWhy)>=4;
+  const whoFb=()=>{$('whoCheck').disabled=!whoReady();$('whoFb').innerHTML=!whoReady()?`<p class="small muted">המשוב יופיע אחרי שתבחרו ותכתבו נימוק.</p>`:!a.whoChk?'':a.who==='dana'?'<div class="status st-ok">✓ דנה צודקת. בדקו שהנימוק שלכם נשען על הנתונים.</div>':'<div class="status st-warn">השוו בין שתי התוצאות המדומות. האם הבלון באמת לא יכול להימתח יותר?</div>';};whoFb();
+  $('whoCheck').onclick=()=>{a.whoChk=true;whoFb();save();upd();};
+  b.querySelectorAll('[data-who]').forEach(c=>c.onclick=()=>{a.who=c.dataset.who;a.whoChk=false;b.querySelectorAll('[data-who]').forEach(x=>x.setAttribute('aria-pressed',x===c));whoFb();save();upd();});
+  const hintUI=()=>{const n=a.explHint;let h=HINTS_E.slice(0,n).map(x=>`<div class="status st-info">${x}</div>`).join('');if(filled(a.expl)&&n<HINTS_E.length)h+=`<button class="btn sec sm" id="hintBtn">${n?'רמז נוסף':'רמז'}</button>`;$('explHint').innerHTML=h;if($('hintBtn'))$('hintBtn').onclick=()=>{a.explHint++;save();hintUI();};};
+  ['cmp','trend','whoWhy','explAdd','concl'].forEach(k=>$(k).oninput=e=>{a[k]=e.target.value;if(k==='trend')lockShape();if(k==='whoWhy')whoFb();save();upd();});
+  $('expl').oninput=e=>{const had=filled(a.expl);a.expl=e.target.value;save();upd();if(had!==filled(a.expl))hintUI();};hintUI();
+  upd();}
+
+/* ---------- discussion ---------- */
+const staleBox=(on,n,id)=>on?`<div class="card"><div class="status st-warn">התוצאות השתנו אחרי שכתבתם את ${n==='הדיון'?'הדיון המסכם':'התשובות לשאלות'}. בדקו אם מה שכתבתם עדיין מתאים לתוצאות החדשות.</div><button class="btn sm" id="${id}">בדקתי, ${n==='הדיון'?'הדיון מתאים':'התשובות מתאימות'} לתוצאות החדשות</button></div>`:'';
+const bindStale=(k,re,id)=>{if($(id))$(id).onclick=()=>{S[k]=false;save();re();renderTabs();};};
+function renderDisc(){const b=$('discBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
+  const d=S.disc;
+  b.innerHTML=split(`${staleBox(S.staleDisc,"הדיון","staleOkD")}<div class="card"><h2>דיון מסכם</h2>${ta('derr','אילו מקורות שגיאה ייחודיים לניסוי הזה, מעבר לדיוק של כלי המדידה? הסבירו איך כל אחד מהם משפיע על נפח הבלון שחישבתם: האם הוא מגדיל אותו או מקטין אותו? ומה המגבלות של הניסוי? היעזרו בתוצאות ובתצפיות שלכם.',d.err)}
+   <div id="discHint"></div><div class="need" id="discNeed"></div><button class="btn full pulse" data-go="q">המשך לשאלות לניסוי (רשות)</button><button class="btn sec full" data-go="sub" style="margin-top:8px">דילוג להגשה</button></div>`,'chartD');drawPanel();bindStale('staleDisc',renderDisc,'staleOkD');
+  const dh=()=>{$('discHint').innerHTML=d.hint?'<div class="status st-info">רמז: עברו שוב על הדרך מהכנסת הסודה לשתייה ועד לחישוב הנפח. באיזה שלב גז יכול ללכת לאיבוד? באיזה שלב הנחתם משהו שאינו מדויק?</div>':filled(d.err)?'<button class="btn sec sm" id="dhB">רמז</button>':'';if($('dhB'))$('dhB').onclick=()=>{d.hint=true;save();dh();};};dh();
+  const upd=()=>{$('discNeed').innerHTML=discDone()?'':'⚠ כדי להשלים, כתבו את הדיון המסכם.';renderTabs();};
+  $('derr').oninput=e=>{d.err=e.target.value;save();upd();dh();};upd();}
+
+/* ---------- experiment questions (optional) ---------- */
+const repClose=()=>Math.abs(repV(0)-repV(1))<=.02*ownV();
+const gasExp=()=>S.mass>2.1?609:290*S.mass;
+const TR=[['a','באותו שיפוע בהתחלה, אבל הנפח יפסיק לעלות במסה גדולה יותר ובנפח גדול יותר'],['b','בשיפוע גדול יותר, והנפח יפסיק לעלות באותה מסה'],['c','אותו גרף בדיוק']];
+const NA=[['early','במסה קטנה יותר'],['same','באותה מסה'],['late','במסה גדולה יותר']];
+const NA_HINTS=['רמז 1: כמה מולקולות של חומצת חומץ מגיבות עם כל יחידה של סודה לשתייה, וכמה עם כל יחידה של נתרן פחמתי?','רמז 2: אם כל יחידה צורכת יותר חומצת חומץ, האם חומצת החומץ תיגמר מוקדם יותר או מאוחר יותר?'];
+function renderQ(){const b=$('qBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}if(needRes()){b.innerHTML=needRes();return;}
+  const q=S.q,E=estStop();
+  b.innerHTML=split(`${staleBox(S.staleQ,"השאלות","staleOkQ")}<div class="card"><h2>שאלות לניסוי</h2><div class="status st-info">השאלות האלה הן רשות – ענו עליהן לפי הנחיית המורה. הן אינן נדרשות כדי להגיש את הדו״ח. בדו״ח הן מופיעות בפרק "שאלות לניסוי".</div></div>
+  <div class="card"><h3>1. ההבדל בין החזרות</h3><p>במערכת של ${(fmtM(S.mass)+' גרם')}, לפי המדידות שלכם, בחזרה הראשונה קיבלתם נפח של ${repV(0)} סמ״ק, ובחזרה השנייה ${repV(1)} סמ״ק.</p>
+   ${ta('qrep',repClose()?'הנפחים כמעט זהים. מה היה יכול לגרום להבדל גדול יותר בין שתי החזרות?':'מה יכול להסביר את ההבדל? היעזרו בתצפיות ובמדידות שלכם.',q.rep)}</div>
+  <div class="card"><h3>2. מצאו את הטעות</h3><p>יואב מדד בלון: רוחב ${'7.9 ס״מ'} וגובה ${'9.5 ס״מ'}. הוא כתב:</p><div class="formula">d = 8.7 cm &nbsp;&nbsp;→&nbsp;&nbsp; V = 4/3 · π · 8.7<sup>3</sup> ≈ 2758 cm<sup>3</sup></div>
+   ${ta('qerr','מה הטעות? איך אפשר לזהות, גם בלי לחשב, שהתוצאה לא סבירה?',q.err)}
+   <p style="margin-top:10px">מה הנפח הנכון?</p><div class="row"><input class="num" id="qerrV" value="${esc(q.errV)}" inputmode="decimal"><span>סמ״ק</span><button class="btn sm" id="qerrCheck">בדיקה</button></div><div id="qerrFb">${q.errVOk?'<div class="status st-ok">✓</div>':''}</div></div>
+  <div class="card"><h3>3. כמה גז היה צריך להיווצר?</h3><p>כל גרם של סודה לשתייה יכול ליצור כ־${'290 סמ״ק'} של פחמן דו־חמצני, אם יש מספיק חומצת חומץ. ב־${'30 מ״ל'} חומץ יש חומצת חומץ שמספיקה לכ־${'2.1 גרם'} סודה לשתייה. לפי זה, איזה נפח של גז היה צריך להיווצר במסה שלכם (${(fmtM(S.mass)+' גרם')})?</p>
+   <div class="row"><input class="num" id="qexp" value="${esc(q.exp)}" inputmode="decimal"><span>סמ״ק</span><button class="btn sm" id="qexpCheck">בדיקה</button></div><div id="qexpFb">${q.expOk?'<div class="status st-ok">✓</div>':''}</div>
+   ${ta('qexpTxt','השוו את התשובה לנפח הבלון שחישבתם. הציעו שתי סיבות להבדל.',q.expTxt)}</div>
+  <div class="card"><h3>4. מאיפה מתחיל הבלון?</h3><p>כשמדדתם את הגובה של הבלון, איפה שמתם את הסמן התחתון?</p>
+   <div class="row">${[['body','בתחתית החלק העגול של הבלון'],['neck','בפי הארלנמאייר, כולל הצוואר של הבלון']].map(([k,t])=>`<button class="chip" data-neck="${k}" aria-pressed="${q.neck===k}">${t}</button>`).join('')}</div>
+   ${ta('qneckTxt','איך ההחלטה הזו משפיעה על הנפח שחישבתם? באיזה כיוון? מה הייתם עושים אם הייתם חוזרים על הניסוי?',q.neckTxt)}</div>
+  <div class="card"><h3>5. פי שניים חומץ</h3><p>תלמידה אחרת חזרה על הניסוי עם ${'60 מ״ל'} חומץ בכל חזרה, ועם מסות של סודה לשתייה עד ${'6 גרם'}. איזה גרף היא תקבל, בהשוואה לגרף שלכם?</p>
+   <div class="row">${TR.map(([k,t])=>`<button class="chip" data-tr="${k}" aria-pressed="${q.tr===k}">${t}</button>`).join('')}</div><div id="trFb"></div>
+   <p style="margin-top:10px">בערך באיזו מסה הנפח שלה יפסיק לעלות?</p><div class="row"><input class="num" id="qtrM" value="${esc(q.trM)}" inputmode="decimal"><span>גרם</span><button class="btn sm" id="qtrCheck">בדיקה</button></div><div id="qtrFb">${q.trMOk?'<div class="status st-ok">✓ סביר לפי התוצאות שלכם</div>':''}</div>
+   ${ta('qtrTxt','נמקו את התשובות.',q.trTxt)}</div>
+  <div class="card"><div class="think"><b class="t">לחשוב יותר</b> <span class="small muted">(לענות לפי הנחיית המורה)</span>
+   <p>מחליפים את הסודה לשתייה בנתרן פחמתי, ${L('Na<sub>2</sub>CO<sub>3</sub>')}. כל יחידה של נתרן פחמתי מגיבה עם שתי מולקולות של חומצת חומץ. נפח החומץ נשאר ${'30 מ״ל'}. באיזו מסה הנפח יפסיק לעלות, בהשוואה לסודה לשתייה?</p>
+   <div class="row">${NA.map(([k,t])=>`<button class="chip" data-na="${k}" aria-pressed="${q.na===k}">${t}</button>`).join('')}</div><div id="naFb"></div>
+   ${ta('qnaTxt','נמקו.',q.naTxt)}<div id="naHint"></div></div>
+   <button class="btn full pulse" data-go="sub" style="margin-top:10px">המשך להגשה</button></div>`,'chartQ');drawPanel();bindStale('staleQ',renderQ,'staleOkQ');
+  [['qerrV','errV','errVOk','qerrFb'],['qexp','exp','expOk','qexpFb'],['qtrM','trM','trMOk','qtrFb']].forEach(([id,k,ok,fb])=>$(id).oninput=e=>{q[k]=e.target.value;q[ok]=false;$(fb).innerHTML='';save();renderTabs();});
+  const upd=()=>renderTabs();
+  [['qrep','rep'],['qerr','err'],['qexpTxt','expTxt'],['qneckTxt','neckTxt'],['qtrTxt','trTxt']].forEach(([id,k])=>$(id).oninput=e=>{q[k]=e.target.value;save();upd();});
+  $('qerrCheck').onclick=()=>{q.errV=$('qerrV').value;const x=parseNum(q.errV),T=4/3*Math.PI*4.35**3;q.errVOk=!isNaN(x)&&Math.abs(x-T)<=.025*T;
+    $('qerrFb').innerHTML=q.errVOk?'<div class="status st-ok">✓</div>':`<div class="status st-warn">${isNaN(x)?'כתבו מספר.':'בדקו באיזה מספר צריך להשתמש בנוסחה.'}</div>`;save();upd();};
+  $('qexpCheck').onclick=()=>{q.exp=$('qexp').value;const x=parseNum(q.exp),T=gasExp();q.expOk=!isNaN(x)&&Math.abs(x-T)<=.04*T;
+    $('qexpFb').innerHTML=q.expOk?'<div class="status st-ok">✓</div>':`<div class="status st-warn">${isNaN(x)?'כתבו מספר.':S.mass>2.1&&Math.abs(x-290*S.mass)<=.04*290*S.mass?'האם הייתה מספיק חומצת חומץ לכל הסודה לשתייה שהכנסתם?':S.mass>2.1?'כמה גרמים של סודה לשתייה יכלו להגיב?':'כמה גרמים של סודה לשתייה הכנסתם? כמה גז יוצר כל גרם?'}</div>`;save();upd();};
+  b.querySelectorAll('[data-neck]').forEach(c=>c.onclick=()=>{q.neck=c.dataset.neck;b.querySelectorAll('[data-neck]').forEach(x=>x.setAttribute('aria-pressed',x===c));save();upd();});
+  const trFb=()=>{$('trFb').innerHTML=!q.tr?'':q.tr==='a'?'<div class="status st-ok">✓</div>':q.tr==='b'?'<div class="status st-warn">במסות הקטנות, מה מגביל את נפח הגז – החומץ או הסודה לשתייה? האם תוספת חומץ תשנה שם משהו?</div>':'<div class="status st-warn">מה נגמר ראשון במסות הגדולות? מה ישתנה אם יהיה פי שניים חומץ?</div>';};trFb();
+  b.querySelectorAll('[data-tr]').forEach(c=>c.onclick=()=>{q.tr=c.dataset.tr;b.querySelectorAll('[data-tr]').forEach(x=>x.setAttribute('aria-pressed',x===c));trFb();save();upd();});
+  $('qtrCheck').onclick=()=>{q.trM=$('qtrM').value;const x=parseNum(q.trM);q.trMOk=!isNaN(x)&&((x>=3.4&&x<=5.2)||(!!E&&Math.abs(x-2*E.m)<=.6)||(S.ana.stopOk&&Math.abs(x-2*parseNum(S.ana.stopM))<=.6));
+    $('qtrFb').innerHTML=q.trMOk?'<div class="status st-ok">✓ סביר לפי התוצאות שלכם</div>':`<div class="status st-warn">${isNaN(x)?'כתבו מספר.':'באיזו מסה הנפח הפסיק לעלות בגרף שלכם? כמה סודה לשתייה יכולה להגיב עם פי שניים חומץ?'}</div>`;save();upd();};
+  const naFb=()=>{$('naFb').innerHTML=!q.na?'':q.na==='early'?'<div class="status st-ok">✓</div>':'<div class="status st-warn">נסו שוב. אפשר להיעזר ברמז.</div>';};naFb();
+  const naHint=()=>{const n=q.naHint;let h=NA_HINTS.slice(0,n).map(x=>`<div class="status st-info">${x}</div>`).join('');if(q.na&&q.na!=='early'&&n<NA_HINTS.length)h+=`<button class="btn sec sm" id="naHintBtn">${n?'רמז נוסף':'רמז'}</button>`;$('naHint').innerHTML=h;if($('naHintBtn'))$('naHintBtn').onclick=()=>{q.naHint++;save();naHint();};};naHint();
+  b.querySelectorAll('[data-na]').forEach(c=>c.onclick=()=>{q.na=c.dataset.na;b.querySelectorAll('[data-na]').forEach(x=>x.setAttribute('aria-pressed',x===c));naFb();naHint();save();upd();});
+  $('qnaTxt').oninput=e=>{q.naTxt=e.target.value;save();};
+}
+
+/* ---------- submission ---------- */
+const MISS='<span style="background:#ffe08a;color:#000;font-weight:bold">חסר</span>';
+const OPT='<span style="color:#888">לא נענתה</span>';
+const M=v=>filled(v)?esc(v):MISS;
+const O=v=>filled(v)?esc(v):OPT;
+function reportHTML(){const a=S.ana,r=S.res,e=S.eq,q=S.q,tb='border="1" cellpadding="5" style="border-collapse:collapse;border:1px solid #888"';
+  const td=s=>`<td style="border:1px solid #888;padding:5px">${s}</td>`,th=s=>`<th style="border:1px solid #888;padding:5px;background:#eee">${s}</th>`;
+  const varN=k=>Object.fromEntries(VARS)[k];
+  const G=x=>`<span style="color:#17752f;font-weight:bold">${x}</span>`,RD=x=>`<span style="color:#c00000;font-weight:bold">${x}</span>`;
+  const isA=k=>!!(r.auto||{})[k],CV_=(k,u='')=>filled(r.calc[k])?(isA(k)?RD:G)(L(esc(r.calc[k])+u))+(isA(k)?' '+RD('(אוטומטי)'):''):MISS;
+  const KS=['wa','ha','d','r','V'],mineK=KS.filter(k=>filled(r.calc[k])&&!isA(k)),autoK=KS.filter(isA),lst=a=>a.map(k=>CALC_N[k]).join(', ');
+  const who=`<table ${tb.replace('1px solid #888','2px solid #444')} width="640"><tr><td style="border:2px solid #444;padding:8px;background:#f7f7f7"><p><b>מי חישב מה</b></p>
+    <p>${G('ירוק: חושב בידי התלמיד/ה')} – ${mineK.length?lst(mineK):'אף אחד מהערכים'}${r.calcOk?'':' (החישוב לא הושלם ולא נבדק)'}.</p>
+    ${autoK.length?`<p>${RD('אדום: חושב אוטומטית לבקשת התלמיד/ה')} – ${lst(autoK)}.</p>`:''}</td></tr></table>`;
+  const CR=usedRows();
+  const anyQ=[q.rep,q.err,q.errV,q.exp,q.expTxt,q.neck,q.neckTxt,q.tr,q.trM,q.trTxt,q.na,q.naTxt].some(filled);
+  const pick=(arr,k)=>{const f=arr.find(x=>x[0]===k);return f?f[1]:OPT;};
+  return `<div dir="rtl"><h1>בלונים מתנפחים – דו״ח מעבדה ברמה 1</h1><p><b>מגיש/ה:</b> ${M(S.name)}${S.school?' · '+esc(S.school):''}</p><p><i>הנתונים נלקחו מהמעבדה הווירטואלית. את המערכת של ${S.mass==null?'':(fmtM(S.mass)+' גרם')} ביצע/ה ומדד/ה התלמיד/ה. את שאר המערכות ביצעה ומדדה הסימולציה.</i></p>${who}
+  <h2>פסקת פתיחה</h2><p><b>משוואת התגובה:</b></p><p dir="ltr" style="text-align:center">NaHCO<sub>3(s)</sub> + CH<sub>3</sub>COOH<sub>(aq)</sub> → Na<sup>+</sup><sub>(aq)</sub> + CH<sub>3</sub>COO<sup>−</sup><sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub></p><p><b>שאלת החקר:</b> ${M(r.rq)}</p><p><b>השערה:</b> ${S.hyp.shape?`ככל שמסת הסודה לשתייה גדולה יותר, נפח הבלון ${hypTxt(S.hyp.shape)}, כי `:''}${M(why())}</p>${predTxt()?`<p><b>חיזוי אחרי ארבע המערכות הראשונות:</b> ${predTxt()}.</p>`:''}
+  <p><b>משתנה בלתי תלוי:</b> ${r.iv?varN(r.iv):MISS}. <b>משתנה תלוי:</b> ${r.dv?varN(r.dv):MISS}. <b>גורמים קבועים:</b> ${r.consts.length?r.consts.map(k=>CONSTS.find(c=>c[0]===k)[1]).join(', '):MISS}.</p>
+  <h2>תצפיות ופרשנות</h2><table ${tb} width="640"><colgroup><col width="100"><col width="270"><col width="270"></colgroup><tr>${th('מערכת')}${th('תצפיות')}${th('פרשנות')}</tr>
+  ${[['before','לפני הניסוי'],['during','במהלך הניסוי'],['after','אחרי הניסוי'],['cmp','השוואה בין המערכות']].map(([k,n])=>`<tr>${td('<b>'+n+'</b>')}${td(M(S.obs[k]))}${td(M(S.interp[k]))}</tr>`).join('')}</table>
+  <h2>תוצאות</h2><p><b>טבלה 1: המדידות במערכת שביצענו צעד אחר צעד (מסת הסודה לשתייה ${S.mass==null?'':(fmtM(S.mass)+' גרם')})</b></p><table ${tb} width="640"><tr>${th('')}${th('נפח החומץ ('+L('mL')+')')}${th('רוחב '+L('w (cm)'))}${th('גובה '+L('h (cm)'))}</tr>
+  ${[0,1].map(i=>{const u=S.runs[i];return `<tr>${td('חזרה '+(i+1))}${td(M(u.cylRec))}${td(M(u.wRec))}${td(M(u.hRec))}</tr>`;}).join('')}<tr>${td('<b>ממוצע</b>')}${td('')}${td(CV_('wa'))}${td(CV_('ha'))}</tr></table>
+  <p><b>חישוב נפח הבלון</b></p><table ${tb} width="640"><tr>${th('גודל')}${th('נוסחה')}${th('תוצאה')}</tr>
+  <tr>${td('קוטר הכדור')}${td(L('d = (w + h) / 2'))}${td(CV_('d',' cm'))}</tr><tr>${td('רדיוס')}${td(L('r = d / 2'))}${td(CV_('r',' cm'))}</tr><tr>${td('נפח הבלון')}${td(L('V = 4/3 · π · r³'))}${td(CV_('V',' cm³'))}</tr></table>
+  <p><b>טבלה 2: ${M(r.ttl)}</b></p><table ${tb} width="640"><tr>${th('מסת הסודה לשתייה ('+L('g')+')')}${th('רוחב ממוצע '+L('w (cm)'))}${th('גובה ממוצע '+L('h (cm)'))}${th('נפח הבלון '+L('V (cm³)'))}</tr>
+  ${CR.map(x=>`<tr>${td(fmtM(x.m)+(x.mine?' (ביצענו בעצמנו)':''))}${[['wa',isNaN(x.w)?'':x.w.toFixed(2)],['ha',isNaN(x.h)?'':x.h.toFixed(2)],['V',isNaN(x.V)?'':x.V]].map(([k,v])=>td(v===''?MISS:x.mine?(isA(k)?RD:G)(v):v)).join('')}</tr>`).join('')}</table>
+  ${CR.some(x=>!x.mine)?`<p><b>טבלה 3: המדידות בשתי החזרות, במערכות שביצעה הסימולציה</b></p><table ${tb} width="640"><tr>${th('מסת הסודה לשתייה ('+L('g')+')')}${th('רוחב, חזרה 1 '+L('(cm)'))}${th('רוחב, חזרה 2 '+L('(cm)'))}${th('גובה, חזרה 1 '+L('(cm)'))}${th('גובה, חזרה 2 '+L('(cm)'))}</tr>${CR.filter(x=>!x.mine).map(x=>{const z=S.quick[x.k];return `<tr>${td(fmtM(x.m))}${[...z.w,...z.h].map(v=>td(v.toFixed(1))).join('')}</tr>`;}).join('')}</table>`:''}
+  ${(()=>{const u=chartPNG();return u?`<p><img src="${u}" width="600" height="293" alt="גרף פיזור: נפח הבלון כתלות במסת הסודה לשתייה"></p>`:'';})()}<p><b>גרף:</b> ${r.gOk?M(r.ttl)+' (גרף פיזור).':MISS}${(()=>{const f=trendFit();return f&&!isNaN(f.x)?` קווי מגמה: קו עולה ${L(`V = ${f.a.toFixed(0)}·m ${f.b<0?'−':'+'} ${Math.abs(f.b).toFixed(0)}`)}, קו אופקי ${L(`V = ${f.c.toFixed(0)}`)}, נקודת החיתוך ${L(`m = ${f.x.toFixed(2)} g`)}.`:'';})()}</p>
+  <p><b>בדיקת סבירות:</b> ${r.out.ans==='no'?'כל הנקודות מתאימות למגמה.':r.out.ans==='yes'?`יש נקודה שלא מתאימה למגמה: ${r.out.k?(fmtM(r.out.k)+' גרם'):MISS}. ${M(r.out.why)}`:MISS}</p>
+  ${S.redo.length?`<p><b>חזרה על מדידות:</b></p><ul>${redoLines()}</ul>${S.redo.filter(x=>filled(x.why)).map(x=>`<p>ההסבר לחזרה (${(fmtM(x.k)+' גרם')}): ${esc(x.why)}</p>`).join('')}`:''}
+  <h2>ניתוח התוצאות</h2><p><b>השוואה להשערה:</b> ${M(a.cmp)}</p><p><b>צורת הגרף:</b> ${a.shape?pick(SHAPES,a.shape):MISS}. <b>הנפח מפסיק לעלות בערך במסה:</b> ${filled(a.stopM)?(esc(a.stopM)+' גרם'):MISS}.</p>
+  <p>${M(a.trend)}</p>
+  <h2>הסבר התוצאות</h2><p><b>מי צודקת:</b> ${a.who==='dana'?'דנה':a.who==='shira'?'שירה':MISS}. ${M(a.whoWhy)}</p><p>${M(a.expl)}${a.explHint?` <i>(נעזר/ה ב־${a.explHint} רמזים)</i>`:''}</p>${filled(a.explAdd)?`<p><b>תוספת להסבר אחרי הצפייה בסרטון:</b> ${esc(a.explAdd)}</p>`:''}
+  <h2>מסקנות</h2><p>${M(a.concl)}</p>
+  <h2>דיון מסכם</h2><p>${M(S.disc.err)}</p>
+  <h2>שאלות לניסוי</h2>${anyQ?'':'<p style="color:#888">שאלות רשות – לא נענו.</p>'}
+  ${anyQ?`<p><b>1. ההבדל בין החזרות</b> (${(repV(0)+' סמ״ק')} בחזרה הראשונה, ${(repV(1)+' סמ״ק')} בחזרה השנייה): ${O(q.rep)}</p>
+  <p><b>2. הטעות של יואב:</b> ${O(q.err)} הנפח הנכון: ${filled(q.errV)?(esc(q.errV)+' סמ״ק'):OPT}.</p>
+  <p><b>3. נפח הגז הצפוי במסה שלנו:</b> ${filled(q.exp)?(esc(q.exp)+' סמ״ק'):OPT}. ${O(q.expTxt)}</p>
+  <p><b>4. הסמן התחתון:</b> ${q.neck==='body'?'בתחתית החלק העגול של הבלון.':q.neck==='neck'?'בפי הארלנמאייר, כולל הצוואר של הבלון.':OPT} ${O(q.neckTxt)}</p>
+  <p><b>5. פי שניים חומץ:</b> ${q.tr?pick(TR,q.tr):OPT}. הנפח יפסיק לעלות בערך במסה ${filled(q.trM)?(esc(q.trM)+' גרם'):OPT}. ${O(q.trTxt)}</p>
+  <p><b>לחשוב יותר – נתרן פחמתי:</b> ${q.na?pick(NA,q.na):OPT}. ${O(q.naTxt)}${q.naHint?` <i>(נעזר/ה ב־${q.naHint} רמזים)</i>`:''}</p>`:''}</div>`;}
+function wordify(html){
+  html=html.replace(/<span class="ltr">/g,'<span dir="ltr" style="direction:ltr;unicode-bidi:embed">');
+  html=html.replace(/<(p|h1|h2|h3|td|th|li)(?![^>]*\bdir=)([^>]*)>/g,(m,t,rest)=>{const st=/style="/.test(rest)?rest.replace(/style="/,'style="direction:rtl;text-align:right;'):rest+' style="direction:rtl;text-align:right"';return `<${t} dir="rtl"${st}>`;});
+  html=html.replace(/<table(?![^>]*\bdir=)/g,'<table dir="rtl"');
+  return `<div dir="rtl" style="direction:rtl">${html}</div>`;}
+
+function reportText(){const t=document.createElement('div');t.innerHTML=reportHTML();return t.innerText;}
+let copying=false;
+document.addEventListener('copy',e=>{if(!copying)return;e.preventDefault();e.clipboardData.setData('text/html',wordify(reportHTML()));e.clipboardData.setData('text/plain',reportText());});
+function renderSub(){const b=$('subBox');const items=[['exp','הניסוי'],['obs','תצפיות ופרשנות'],['res','תוצאות'],['ana','ניתוח ומסקנות'],['disc','דיון מסכם']];
+  b.innerHTML=`<div class="card"><h2>הגשה</h2><p>העתיקו את הדו״ח והגישו אותו. מה שחסר מסומן בדו״ח ברקע צהוב.</p><ul class="checklist">${items.map(([id,n])=>`<li>${tabDone(id)?'✓ '+n:`○ ${n} – <a href="#" data-tab="${id}">להשלמה</a>`}</li>`).join('')}
+  <li>${qDone()?'✓ שאלות לניסוי (רשות)':`○ שאלות לניסוי (רשות, לפי הנחיית המורה) – <a href="#" data-tab="q">מעבר לשאלות</a>`}</li></ul>
+${(()=>{const F=[['הסבר התוצאות',S.ana.expl,'ana'],['מסקנות',S.ana.concl,'ana'],['תיאור המגמה',S.ana.trend,'ana'],['דיון מסכם',S.disc.err,'disc'],['נימוק ההשערה',S.hyp.why,'exp']].filter(x=>wc(x[1])>0&&wc(x[1])<4);
+    return F.length?`<div class="status st-warn">תשובות קצרות מאוד – האם הן מלאות? ${F.map(x=>`<a href="#" data-tab="${x[2]}">${x[0]}</a>`).join(', ')}. אפשר להגיש גם כך.</div>`:'';})()}
+  <ol class="steps"><li>לחצו על "העתקת הדו״ח".</li><li>פתחו את המקום שבו אתם מגישים (מסמך Word, מטלה או דוא״ל).</li><li>הדביקו ושלחו.</li></ol>
+  <button class="btn full pulse" id="copy">העתקת הדו״ח</button><div id="copyFb"></div>
+  <p class="small muted">הגרף נכלל בדו״ח המועתק. אם הוא לא מופיע אחרי ההדבקה, העתיקו אותו בנפרד:</p><button class="btn sec sm" id="copyImg" ${S.res.gOk?'':'disabled'}>העתקת הגרף כתמונה</button><div id="imgFb"></div>
+  <details><summary>הצגת הדו״ח</summary><div class="report" id="rep">${reportHTML()}</div></details></div>`;
+  $('copyImg').onclick=async()=>{try{const u=chartPNG();const blob=await (await fetch(u)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('imgFb').innerHTML='<div class="status st-ok">✓ הגרף הועתק. הדביקו אותו בדו״ח.</div>';}
+    catch(e){$('imgFb').innerHTML='<div class="status st-warn">הדפדפן לא אפשר להעתיק את התמונה. פתחו את "הצגת הדו״ח", לחצו על הגרף בלחצן הימני ובחרו "העתקת תמונה".</div>';}};
+  $('copy').onclick=()=>{copying=true;let ok=false;try{ok=document.execCommand('copy');}catch(e){}copying=false;
+    $('copyFb').innerHTML=ok?'<div class="status st-ok">✓ הדו״ח הועתק. הדביקו אותו במקום ההגשה.</div>':'<div class="status st-warn">ההעתקה האוטומטית לא עבדה. פתחו את "הצגת הדו״ח", סמנו את כל הטקסט והעתיקו ידנית.</div>';};}
+
+/* ---------- start ---------- */
+go(S.tab==='gate'?'exp':S.tab);
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
