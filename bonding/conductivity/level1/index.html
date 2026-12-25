@@ -123,17 +123,217 @@ ol.steps li{margin:4px 0}
 .cylwrap svg{width:100%;max-width:420px;display:block;margin:auto;direction:ltr}
 .eqbox select{min-width:56px;width:auto;padding:4px 6px;direction:ltr}
 
-/* experiment layout: actions and table in the right column, apparatus and chart on the left */
-.part{grid-template-areas:"card bench" "card chart"}
-.a-chart{grid-area:chart}
-.a-card{display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain}
-#tableCard h2{margin-top:0}
-#tableCard table{font-size:.9rem}
-@media (max-width:900px){.part{grid-template-areas:"bench" "card" "chart"}.a-card{max-height:none;overflow:visible}}
-#tbodyExp tr.justrec td{background:var(--acc-soft)}
 .sattag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:0 6px;white-space:nowrap}
 table.obs td:nth-child(2),table.obs td:nth-child(3){width:42%}
 table.obs textarea{width:100%;box-sizing:border-box}
+
+/* header: compact, so the bench fits on one screen */
+.wrap{padding:8px 18px}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}header h1{font-size:1.25rem;margin:0}header .eyebrow{margin:0;font-weight:600;font-size:.8rem;color:var(--muted)}header p{display:none;flex-basis:100%}
+body.intro header p{display:block}
+nav.tabs{padding:5px 0;margin:2px 0 8px;gap:5px}.tab{padding:4px 11px;font-size:.9rem}
+body.exp .wrap{max-width:1440px}
+section.narrow{margin-inline:auto}
+/* writing next to the data */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:14px;align-items:start}
+.datap{position:sticky;top:52px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:calc(100vh - 64px);overflow:auto}
+.datap details{margin:0}.datap h3{margin:.5em 0 .2em;font-size:.95rem}.datap canvas{width:100%;display:block;direction:ltr}.datap canvas.runcv{height:230px}.datap table{margin-top:8px}.datap th,.datap td{padding:4px 6px;font-size:.88rem}.datap .inner{margin-top:8px}
+.datap.flat{position:static;border:0;padding:0;max-height:none;margin:0}
+@media (max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}.split .datap{order:-1;z-index:10;max-height:70vh;box-shadow:0 3px 10px rgba(0,0,0,.08)}}
+.cumt td{vertical-align:middle}.cumt input.num{max-width:96px}.cumt .status{font-size:.85rem;margin:3px 0 0}
+/* before the bench */
+.pre{padding:4px 12px 14px}.pregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}.scene svg{width:100%;height:auto;max-height:46vh;direction:ltr;display:block}
+.preform{display:flex;flex-direction:column;gap:8px;max-width:720px}.preform textarea{min-height:100px;border:2px solid var(--hl)}.preform p{margin:0}.preform label.f{margin:0}.hypo{margin-inline:auto}.hypo .gpick svg{max-height:26vh}
+@media (max-width:700px){.pregrid{grid-template-columns:minmax(0,1fr)}.scene svg{max-height:26vh}}
+.linkb{background:none;border:0;color:var(--muted);font:600 .82rem var(--fb);text-align:start;padding:4px 0;cursor:pointer;text-decoration:underline}
+@media (max-width:760px){table.obs td:nth-child(2),table.obs td:nth-child(3),table.obs td:first-child{width:auto}}
+@media (max-width:600px){#t-res .form2{grid-template-columns:minmax(0,1fr)}#t-res .form2 select{width:100%}}
+/* emphasis: when to record, prediction, speeding time */
+#t-exp .crec .when{font-size:.9rem;color:var(--ink)}
+#t-exp .spd b{color:var(--ink);font-size:.88rem}#t-exp .spd button{border-width:2px;border-color:var(--glass)}#t-exp .spd button[aria-pressed=true]{border-color:var(--acc)}
+#t-exp .spd.cue button:not([aria-pressed=true]){border-color:var(--hl);animation:ring 1.6s infinite}
+#t-exp .bform{background:var(--card);border:3px solid var(--hl);border-radius:12px;padding:8px 12px;box-shadow:0 3px 12px rgba(0,0,0,.12)}#t-exp .bform label{font-weight:700;font-size:.95rem;white-space:nowrap}
+#t-exp .predbox{border:3px solid var(--hl);border-radius:12px;padding:10px 12px}
+#t-exp .rsel .rh{display:block;font-weight:600}
+:root{--water:#d6e9f2;--hl:#f0a23a}
+@media (prefers-color-scheme:dark){:root{--water:#23414d}}
+#t-exp *{min-width:0}
+#t-exp .card{margin:0;padding:0}
+#t-exp .bmain{display:grid;grid-template-columns:minmax(260px,300px) minmax(0,1fr);gap:14px}
+#t-exp .zoom{display:block;margin:0}
+#t-exp .zoom canvas{border:0}
+#t-exp .fb{margin:0}
+#t-exp th{background:none}
+#t-exp table .ltr{font-family:inherit}
+@media (prefers-reduced-motion:reduce){#t-exp *,#t-exp *::before,#t-exp *::after{animation:none!important;transition:none!important}#t-exp .fb{animation:none!important}}
+#t-exp .side{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#t-exp .side .tbl{border:0;padding:0;max-height:none}
+#t-exp .sidecol{display:flex;flex-direction:column;gap:12px;align-self:start}
+#t-exp #sideTbl:empty{display:none}
+#t-exp #sideTbl .tbl{border:0;padding:0;max-height:none}
+#t-exp .stage{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+#t-exp .bar{height:4px;background:var(--grid);border-radius:4px;overflow:hidden}
+#t-exp .bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+#t-exp .side h2{font:700 1.15rem var(--fh);margin:0}
+#t-exp .labtxt{margin:0;font-size:1rem}
+#t-exp .labtxt small{display:block;color:var(--muted);font-size:.78rem}
+#t-exp .checks{list-style:none;margin:0;padding:0;font-size:.9rem;display:flex;flex-direction:column;gap:3px}
+#t-exp .checks li{color:var(--muted)}
+#t-exp .checks li.done{color:var(--ok)}
+#t-exp .checks li.done::before{content:"✓ "}
+#t-exp .checks li.cur{color:var(--ink);font-weight:700}
+#t-exp .checks li.cur::before{content:"← "}
+#t-exp .obs label{font-weight:700;display:block}
+#t-exp .obs p{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+#t-exp .obs textarea{width:100%;min-height:130px;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+#t-exp .btn{font:600 1rem var(--fb);min-height:46px;border-radius:10px;padding:8px 14px;cursor:pointer;border:2px solid var(--acc);width:100%;background:var(--acc);color:var(--acc-ink)}
+#t-exp .btn.sec{background:transparent;color:var(--acc)}
+#t-exp .btn:disabled{opacity:.45;cursor:not-allowed}
+#t-exp .msg{border-radius:8px;padding:8px 12px;font-size:.92rem}
+#t-exp .msg.ok{background:var(--ok-bg);color:var(--ok)}
+#t-exp .msg.warn{background:var(--warn-bg);color:var(--warn);border:2px solid var(--warn);font-weight:600}
+#t-exp details{font-size:.88rem;color:var(--muted)}
+:root{--probe:#2a3a3e;--probe2:#3b4d52}
+@media (prefers-color-scheme:dark){
+:root{--probe:#8fa5ab;--probe2:#a9bcc1}
+}
+#t-exp .work{display:flex;flex-direction:column;gap:12px}
+#t-exp .benchwrap{padding:6px;position:relative}
+#t-exp .now{display:flex;align-items:center;gap:10px;padding:6px 10px 2px;font-weight:700;font-size:1rem;min-height:36px}
+#t-exp .now::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hl);flex:none;animation:pl 1.4s infinite}
+@keyframes pl{50%{transform:scale(1.5);opacity:.5}}
+#t-exp .stagebox{position:relative;width:100%;max-width:min(100%,var(--mw,calc(37vh * 800 / 360)));margin:0 auto 38px;aspect-ratio:var(--ar,800/360)}
+#t-exp .stagebox svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+#t-exp .ctl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:3}
+#t-exp .act{font:700 .92rem var(--fb);min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--hl);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 0 0 0 rgba(240,162,58,.6);animation:ring 1.6s infinite}
+#t-exp .act.small{animation:none;border-color:var(--line);font-weight:600;min-height:40px}
+#t-exp .act:disabled{opacity:.4;cursor:not-allowed;animation:none}
+@keyframes ring{70%{box-shadow:0 0 0 10px rgba(240,162,58,0)}100%{box-shadow:0 0 0 0 rgba(240,162,58,0)}}
+#t-exp .act .ltr{font-family:var(--fm)}
+#t-exp .lcd{position:absolute;background:var(--lcd);color:var(--lcd-ink);border-radius:8px;padding:5px 10px;direction:ltr;text-align:left;z-index:2;transform:translate(-50%,-50%)}
+#t-exp .lcd small{display:block;color:#a9c9bd;font:600 .7rem var(--fb);direction:rtl;text-align:right;white-space:nowrap}
+#t-exp .lcd strong{font:500 1.5rem var(--fm);display:block;line-height:1.2}
+#t-exp .rng{display:flex;gap:3px;margin-top:3px}
+#t-exp .rng button{font:500 .68rem var(--fm);background:transparent;color:#a9c9bd;border:1px solid #3d5a55;border-radius:5px;padding:2px 5px;cursor:pointer;min-height:24px}
+#t-exp .rng button[aria-pressed=true]{background:var(--lcd-ink);color:var(--lcd);border-color:var(--lcd-ink)}
+#t-exp .zoom{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px;transform:translate(-50%,-50%)}
+#t-exp .zoom .ptr{position:absolute;top:24%;right:-17px;width:0;height:0;border:8px solid transparent;border-left-color:var(--line)}
+#t-exp .zoom small{display:block;text-align:center;font-size:.7rem;color:var(--muted)}
+#t-exp .fb{position:absolute;z-index:4;transform:translate(-50%,-100%);background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;animation:fade 1.8s forwards}
+@keyframes fade{0%{opacity:0;margin-top:6px}15%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0}}
+#t-exp .obsnear{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
+#t-exp .obsnear textarea{min-height:80px}
+#t-exp .obs .sub{font-size:.92rem;margin-top:4px}
+#t-exp .obs2 textarea{min-height:76px}
+#t-exp .obsnear .obs2 textarea{min-height:56px}
+#t-exp .obsnear[hidden]{display:none}
+#t-exp .stagebox{transition:max-width .5s}
+body.nobot #t-exp .stagebox{margin-bottom:6px}
+body.meas #t-exp .chart{height:min(46vh,460px)}
+@media (min-width:1251px){
+body.meas #t-exp .work{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:stretch}
+body.meas #t-exp .lower{display:contents}
+body.meas #t-exp .benchwrap{grid-column:1;grid-row:1}
+body.meas #t-exp .tbl{grid-column:2;grid-row:1;max-height:none}
+body.meas #t-exp .chart{grid-column:1/-1;grid-row:2}
+body.meas #t-exp .benchwrap .now{font-size:.92rem}
+}
+#t-exp #lower[hidden],#t-exp .tbl[hidden],#t-exp #sideTbl[hidden]{display:none}
+#t-exp #lower.notbl{grid-template-columns:minmax(0,1fr)}
+#t-exp .recbox{position:absolute;z-index:3;transform:translate(-50%,0);display:flex;flex-direction:column;gap:6px;align-items:stretch;width:max-content}
+#t-exp .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:12px}
+#t-exp .chart{padding:6px 10px;display:flex;flex-direction:column;height:min(37vh,370px);min-height:230px}
+#t-exp .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+#t-exp .chead h3,#t-exp .tbl h3{font:600 .9rem var(--fh);margin:0;color:var(--muted)}
+#t-exp .tm{font-size:.85rem;color:var(--muted)}
+#t-exp .crec{position:absolute;top:2px;left:58px;z-index:2;display:flex;align-items:center;gap:8px;margin:0;padding:2px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08);border:2px solid var(--acc);border-radius:10px;background:var(--acc-soft)}
+#t-exp .crec .now2{font-size:.85rem;color:var(--muted)}
+#t-exp .crec .now2 b{font:600 1.05rem var(--fm);color:var(--ink);margin-inline-start:6px}
+#t-exp .crec .act{position:static;transform:none;min-height:30px;padding:2px 12px;font-size:.85rem}
+#t-exp .crec .hint{font-size:.75rem;color:var(--muted)}
+@media (min-width:821px){
+#t-exp .stagebox{container-type:inline-size}
+#t-exp #ov .ctl.above{transform:translate(-50%,-100%)}
+#t-exp #ov .ctl.above .act{font-size:clamp(12.5px,2.5cqw,16px);min-height:clamp(30px,6cqw,42px);padding:2px clamp(10px,2.4cqw,18px)}
+#t-exp .bform{display:flex;flex-direction:column;gap:6px;align-items:center}
+#t-exp .bform .predrow{margin:0}
+#t-exp .bform input{width:7rem;min-height:38px;border:2px solid var(--hl)}
+#t-exp #ov .endform{transform:translateX(-100%);width:max(46%,235px);height:max(72%,158px);align-items:stretch;gap:5px;flex-direction:column}
+#t-exp .endform label{font-weight:700;font-size:.95rem}
+#t-exp .ctl.above .act:disabled,#t-exp .endform .act:disabled{opacity:1;color:var(--muted);border-color:var(--line);background:var(--card)}
+#t-exp .endform .act{min-height:34px;padding:2px 12px}
+#t-exp .endform textarea{flex:1;min-height:0;resize:none;border:2px solid var(--hl);border-radius:8px;padding:6px 8px;font:inherit;font-size:.95rem;background:var(--card);color:var(--ink)}
+}
+#t-exp .side .obs textarea,#t-exp #side .obs textarea{border:2px solid var(--hl)}
+#t-exp .predrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#t-exp .predrow input{width:9rem;min-height:42px;font:600 1.1rem var(--fm);border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--card);color:var(--ink);direction:ltr}
+#t-exp .predtag{display:block;font:600 .72rem var(--fb);color:var(--muted)}
+#t-exp .crec{flex-wrap:wrap;max-width:calc(100% - 66px)}
+#t-exp .crec .act,#t-exp .crec .now2{flex:none}
+#t-exp .ask[hidden]{display:none!important}
+#t-exp .ask .act{min-height:36px;padding:2px 12px}
+#t-exp .pmsg{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.92rem;margin-top:8px}
+#t-exp .ask{margin-top:4px;background:var(--acc-soft);border-radius:8px;padding:5px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.86rem;font-weight:600}
+body.stopped #t-exp .spd{display:none}
+@media (max-width:820px){
+#t-exp .crec .hint{display:none}
+}
+#t-exp .satbox{display:inline-flex;gap:6px;align-items:center}
+#t-exp .satbox[hidden]{display:none}
+#t-exp .rsel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:.82rem;text-align:center}
+#t-exp .rsel div{display:flex;gap:4px;justify-content:center;margin-top:4px}
+#t-exp .rsel button{direction:ltr;font:600 .8rem var(--fm);min-height:32px;padding:2px 8px;border:2px solid var(--hl);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+#t-exp .rsel button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+#t-exp .svw{position:absolute;inset:0}
+#t-exp #ov2 .tarebtn{position:absolute;transform:translate(-50%,-50%);z-index:4;min-height:30px;padding:1px 9px;font-size:.8rem;border-radius:8px}
+#t-exp #ov2 .tarebtn:disabled{opacity:.6}
+@media (max-width:820px){
+#t-exp .svw{position:relative;inset:auto}
+#t-exp #ov2 .tarebtn.mini{min-height:0;padding:0 3px;font-size:min(2.6vw,.8rem);line-height:1.5;border-width:1px}
+}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--acc)}}
+#t-exp .flash{animation:flash .6s 3}
+#t-exp .spd{margin-inline-start:auto;font-size:.82rem;color:var(--muted);display:flex;gap:4px;align-items:center}
+#t-exp .spd button{direction:ltr;font:600 .82rem var(--fm);min-height:32px;min-width:42px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+#t-exp .spd button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+#t-exp .cwrap{position:relative;flex:1;min-height:0;display:flex}
+#t-exp .cwrap[hidden]{display:none}
+#t-exp .chart canvas{flex:1;width:100%;height:100%;min-height:0}
+#t-exp .tbl{padding:8px 10px;overflow:auto;max-height:min(31vh,300px)}
+#t-exp table{border-collapse:collapse;width:100%;font-size:.85rem}
+#t-exp th{font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:3px;font-size:.8rem}
+#t-exp td{text-align:center;padding:3px;border-bottom:1px solid var(--grid);font-family:var(--fm);font-size:.82rem}
+#t-exp tr.new td{background:var(--acc-soft)}
+#t-exp .sat{font:700 .7rem var(--fb);color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:0 4px;white-space:nowrap}
+#t-exp .ghost{color:var(--muted);font-size:.9rem;display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:10px}
+@media (max-width:1100px){
+#t-exp .lower{grid-template-columns:minmax(0,1fr)}
+#t-exp .tbl{max-height:none}
+}
+@media (max-width:820px){
+#t-exp .stagebox{aspect-ratio:auto;display:flex;flex-direction:column}
+#t-exp .stagebox svg{position:static;height:auto;aspect-ratio:var(--ar,800/360)}
+#t-exp #ov{position:static;inset:auto;pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:6px 2px 2px;order:1}
+#t-exp #ov .ctl,#t-exp #ov .lcd,#t-exp #ov .recbox,#t-exp #ov .zoom{position:static!important;transform:none!important}
+#t-exp #ov .zoom{width:120px!important;order:-1}
+#t-exp #ov .zoom .ptr{display:none}
+#t-exp #ov .ctl{flex-direction:row;flex-wrap:wrap;justify-content:center}
+#t-exp #ov .acts{order:2;width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#t-exp .fb{top:2px!important;left:22%!important;transform:translateX(-50%)}
+#t-exp .stagebox{margin-bottom:6px}
+#t-exp .chart{height:auto!important}
+#t-exp .cwrap{flex:none;height:300px}
+}
+@media (max-width:900px){
+#t-exp .bmain{grid-template-columns:1fr}
+#t-exp .sidecol{order:3}
+#t-exp .work{display:contents}
+#t-exp .benchwrap{order:1}
+#t-exp .lower{order:2}
+#t-exp .stagebox{max-width:none}
+#t-exp .act{font-size:.82rem;padding:4px 10px;min-height:40px}
+#t-exp .lcd strong{font-size:1.15rem}
+}
 </style>
 </head>
 <body>
@@ -148,32 +348,30 @@ table.obs textarea{width:100%;box-sizing:border-box}
 <section id="t-intro" class="narrow" hidden>
   <div class="card">
     <h2>על הניסוי</h2>
-    <p>בניסוי ממיסים נתרן כלורי, <span class="ltr">NaCl<sub>(s)</sub></span>, במים מזוקקים במנות של <span class="ltr">0.1 g</span>, עד <span class="ltr">0.5 g</span> בסך הכול. אחרי כל מנה מודדים את המוליכות החשמלית של התמיסה בעזרת חיישן מוליכות. החיישן מחובר למחשב, והתוכנה מציגה את המוליכות בגרף לאורך זמן.</p>
-    <h3>מטרת הניסוי</h3>
-    <p>לבדוק מה קורה למוליכות החשמלית של מים מזוקקים כשמוסיפים להם בהדרגה נתרן כלורי.</p>
-    <h3>חומרים וציוד</h3>
+    <p>תוסיפו למים מזוקקים נתרן כלורי, <span class="ltr">NaCl<sub>(s)</sub></span>, בחמש מנות של 0.1 גרם. אחרי כל מנה תמדדו את המוליכות החשמלית של התמיסה בעזרת חיישן שמחובר למחשב.</p>
+    <p><b>מטרת הניסוי:</b> לבדוק מה קורה למוליכות החשמלית של מים מזוקקים כשמוסיפים להם בהדרגה נתרן כלורי.</p>
+    <p class="muted small">כל ריצה של הסימולציה שונה מעט מהקודמת, כמו ניסוי אמיתי. העבודה נשמרת בדפדפן הזה. מומלץ לעבוד במחשב או בטאבלט.</p>
+    <button class="btn full pulse" data-go="exp">המשך לניסוי</button>
+    <details><summary>סדר העבודה</summary>
+    <ol class="steps">
+      <li><b>ניסוי</b> – תצפית והשערה, שקילת המנות, מדידת המים, ומדידת המוליכות אחרי כל מנה.</li>
+      <li><b>תצפיות ופרשנות</b> – טבלת התצפיות וניסוח תהליך ההמסה.</li>
+      <li><b>תוצאות</b> – משתנים, שאלת חקר, חישוב המסות, טבלה וגרף.</li>
+      <li><b>ניתוח ומסקנות</b> – תיאור המגמה והסבר התוצאות.</li>
+      <li><b>דיון מסכם</b> – מקורות שגיאה ומגבלות הניסוי.</li>
+      <li><b>שאלות לניסוי (רשות)</b> – לפי הנחיית המורה.</li>
+      <li><b>הגשה</b> – העתקת הדו״ח והגשתו.</li>
+    </ol></details>
+    <details><summary>חומרים וציוד</summary>
     <ul>
       <li>חיישן מוליכות עם מתג תחום, ומחשב עם תוכנה להצגת המדידות</li>
       <li>עמוד עם תפסנית להחזקת החיישן</li>
       <li>בוחש מגנטי ומגנט ערבוב</li>
-      <li>כוס כימית של <span class="ltr">250 mL</span> ומשורה של <span class="ltr">100 mL</span></li>
-      <li>מים מזוקקים, <span class="ltr">H<sub>2</sub>O<sub>(l)</sub></span>, ובקבוק שטיפה</li>
+      <li>כוס כימית של 250 מ״ל, משורה של 100 מ״ל וטפטפת</li>
+      <li>מים מזוקקים, <span class="ltr">H<sub>2</sub>O<sub>(l)</sub></span></li>
       <li>נתרן כלורי, <span class="ltr">NaCl<sub>(s)</sub></span></li>
-      <li>מאזניים בדיוק של <span class="ltr">0.01 g</span>, צלוחית שקילה וספטולה</li>
-    </ul>
-    <h3>סדר העבודה</h3>
-    <ol class="steps">
-      <li><b>ניסוי</b> – תצפית, השערה, הכנת הציוד, ומדידת המוליכות אחרי כל מנת מלח (עם תצפיות).</li>
-      <li><b>תצפיות ופרשנות</b> – השלימו את טבלת התצפיות ונסחו את תהליך ההמסה.</li>
-      <li><b>תוצאות</b> – זהו את המשתנים, נסחו שאלת חקר ובנו טבלה וגרף.</li>
-      <li><b>ניתוח ומסקנות</b> – תארו את המגמה והסבירו את התוצאות.</li>
-      <li><b>דיון מסכם</b> – מקורות שגיאה ומגבלות הניסוי.</li>
-      <li><b>שאלות לניסוי (רשות)</b> – שאלות להעמקה, לפי הנחיית המורה.</li>
-      <li><b>הגשה</b> – העתיקו את הדו״ח והגישו אותו.</li>
-    </ol>
-    <p class="muted small">כל ריצה של הסימולציה שונה מעט מהקודמת, כמו ניסוי אמיתי. העבודה נשמרת בדפדפן הזה.</p>
-    <div class="status st-info">מומלץ לעבוד במחשב או בטאבלט. אפשר גם בטלפון, אבל יהיה צורך לגלול יותר.</div>
-    <div class="row" style="margin-top:12px"><button class="btn pulse" data-go="exp">המשך לניסוי</button></div>
+      <li>מאזניים בדיוק של 0.01 גרם, חמש צלוחיות שקילה וספטולה</li>
+    </ul></details>
   </div>
 </section>
 
@@ -188,38 +386,32 @@ table.obs textarea{width:100%;box-sizing:border-box}
 </section>
 
 <section id="t-exp" hidden>
-  <div class="part">
-    <div class="a-card"><div class="card cur" id="stepCard"></div>
-      <div class="card" id="tableCard">
-        <h2>טבלת מדידות</h2>
-        <p class="small muted">עד שמוסיפים את המנה הבאה, אפשר לרשום שוב, והרישום החדש מחליף את הקודם.</p>
-        <div class="tablewrap"><table><thead><tr><th>מנה</th><th>מסה <span class="ltr">(g)</span></th><th>מסה מצטברת <span class="ltr">(g)</span></th><th>מוליכות <span class="ltr">(µS/cm)</span></th><th>זמן מההוספה <span class="ltr">(s)</span></th></tr></thead><tbody id="tbodyExp"></tbody></table></div>
-        <div id="tableNext"></div>
-      </div>
-      <div class="card" id="obsCard" hidden></div>
-    </div>
-    <div class="a-bench card bench">
-      <svg id="bench" viewBox="0 0 640 300" aria-label="ציור של הציוד בשלב הנוכחי"></svg>
-      <div id="cylZoom" hidden></div>
-      <div class="instr" id="instr">
-        <div class="lcd"><small>מוליכות <span class="ltr">(µS/cm)</span></small><strong id="lcdK">—</strong><div class="lcdsub" id="lcdRange"></div></div>
-        <div class="lcd"><small>זמן <span class="ltr">(s)</span></small><strong id="lcdT">0</strong><div class="speed" id="speed"></div></div>
-        <div class="lcd"><small>מאזניים <span class="ltr">(g)</span></small><strong id="lcdBal">—</strong></div>
-      </div>
-      <div id="benchCtl"></div>
-    </div>
-    <div class="a-chart card">
-      <div class="chartbox live"><canvas id="live" width="900" height="380" aria-label="גרף המוליכות לאורך זמן, כמו בתוכנה"></canvas></div>
-      <p class="small muted" id="liveCap">הגרף מציג את קריאת החיישן לאורך זמן, כמו בתוכנה. אחרי שתתחילו למדוד, העבירו את העכבר מעל הגרף כדי לקרוא ערכים.</p>
-    </div>
+<div class="bmain">
+<div class="sidecol"><aside class="card side" id="side"></aside><div class="card" id="sideTbl" style="padding:8px 10px"></div></div>
+
+
+<section class="work">
+  <div class="card benchwrap">
+    <div class="now" id="now"></div>
+    <div id="pre" class="pre" hidden></div>
+    <div class="stagebox" id="stagebox"><div class="svw"><svg id="svg" viewBox="0 0 800 360" aria-label="שולחן המעבדה"></svg><div id="ov2"></div></div><div id="ov"></div></div>
+    <div id="obsNear" class="obsnear" hidden></div>
   </div>
+
+
+  <div class="lower" id="lower">
+    <div class="card chart"><div class="chead"><h3>מוליכות לאורך זמן</h3><span class="tm">זמן: <b class="ltr" id="tm">0 s</b></span><span class="spd"><b>אפשר להאיץ את הזמן:</b> <button data-s="1" aria-pressed="true">×1</button><button data-s="5">×5</button><button data-s="20">×20</button></span></div><div class="cwrap"><canvas id="cv"></canvas><div class="crec" id="crec" hidden></div></div><div class="ask" id="ask" hidden></div><div class="ghost" id="cvGhost">הגרף יתחיל אחרי שהחיישן יהיה בתוך המים.</div></div>
+    <div class="card tbl"><h3>טבלת מדידות</h3><table><thead><tr><th>מנה</th><th>מסת המנה <span class="ltr">(g)</span></th><th>מוליכות <span class="ltr">(µS/cm)</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+</section>
+</div>
 </section>
 
 <section id="t-obs" class="narrow" hidden><div id="obsBox"></div></section>
 <section id="t-res" class="narrow" hidden><div id="resBox"></div></section>
-<section id="t-ana" class="narrow" hidden><div id="anaBox"></div></section>
-<section id="t-disc" class="narrow" hidden><div id="discBox"></div></section>
-<section id="t-q" class="narrow" hidden><div id="qBox"></div></section>
+<section id="t-ana" hidden><div id="anaBox"></div></section>
+<section id="t-disc" hidden><div id="discBox"></div></section>
+<section id="t-q" hidden><div id="qBox"></div></section>
 <section id="t-sub" class="narrow" hidden><div id="subBox"></div></section>
 <div class="narrow" style="margin:28px auto 0;text-align:center">
   <button class="btn sec sm" id="resetAll" style="font-size:.85rem;opacity:.85">↻ איפוס כל הסימולציה</button>
@@ -303,38 +495,30 @@ table.obs textarea{width:100%;box-sizing:border-box}
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const KEY='hemda-conductivity-v1';
+const KEY='hemda-conductivity-v2';
 /* ===== המודל =====
    מוליכות סגולית של NaCl ב־25°C לפי ערכי מוליכות מולרית מהספרות (Robinson & Stokes), אינטרפולציה לפי שורש הריכוז.
    החיישן מתקן לטמפרטורה (5–35°C), ולכן אין השפעת טמפרטורה.
    כיול: בשלוש קבוצות בחמד״ע החיישנים הראו ערכים גבוהים ב־25%–50% מהספרות. כאן: מקדם חיישן אקראי 1.30–1.50 לכל ריצה.
-   שגיאה אקראית: מקדם החיישן, נפח המים שנמדד במשורה, מסת כל מנה (נשקלת ל־0.01 g), גבישים שנשארים בצלוחית (0–4 mg),
-   רעש החיישן, וההחלטה מתי לרשום (הקריאה עולה בהדרגה עם ההמסה והערבוב).
-   שגיאה שיטתית: רישום לפני ההתייצבות (ערך נמוך), מלח שנשאר בצלוחית (ערך נמוך), בחישה חזקה – בועות ליד האלקטרודות (רעש וירידות),
-   בלי בחישה – התייצבות אחרי דקות. */
+   שגיאה אקראית: מקדם החיישן, נפח המים שנמדד במשורה, מסת כל מנה (נשקלת ל־0.01 g), מלח שנשאר בצלוחית (עד 10%), סטייה של כ־2% בקריאה של כל מנה, רעש החיישן, וההחלטה מתי לרשום.
+   שגיאה שיטתית: רישום לפני ההתייצבות (ערך נמוך). המודל עצמו נמצא במודול Bench. */
 const MNACL=58.44,NP=5;
 const LAMT=[[0,126.39],[0.0005,124.44],[0.001,123.68],[0.005,120.59],[0.01,118.45],[0.02,115.70],[0.05,111.01],[0.1,106.69],[0.2,101.71]];
 function lam(c){const r=Math.sqrt(c);for(let i=1;i<LAMT.length;i++){const [c1,l1]=LAMT[i-1],[c2,l2]=LAMT[i];if(c<=c2){const r1=Math.sqrt(c1),r2=Math.sqrt(c2);return l1+(l2-l1)*(r-r1)/(r2-r1);}}return LAMT[LAMT.length-1][1];}
 const kLit=(mg,VmL)=>{if(mg<=0||VmL<=0)return 0;const c=mg/MNACL/(VmL/1000);return lam(c)*c*1000;};
-const RANGES=[[200,'0–200'],[2000,'0–2000'],[20000,'0–20000']];
-const STIR={off:{t1:25,t2:160,a:.12,n:1,lab:'כבוי'},low:{t1:5,t2:30,a:.4,n:1,lab:'איטית'},med:{t1:2.5,t2:12,a:.55,n:1,lab:'בינונית'},high:{t1:2,t2:10,a:.6,n:4,lab:'מהירה'}};
 const TABS=[['intro','מבוא'],['exp','ניסוי'],['obs','תצפיות ופרשנות'],['res','תוצאות'],['ana','ניתוח ומסקנות'],['disc','דיון מסכם'],['q','שאלות לניסוי (רשות)'],['sub','הגשה']];
-function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
-const U=(a,b)=>a+(b-a)*Math.random();
-function freshRun(){return {step:1,phase:'pre',f:+U(1.30,1.50).toFixed(4),off:Math.round(U(0,22)),wlow:+U(1.5,4).toFixed(2),
-  range:0,rinsed:false,setup:false,cyl:0,V:0,poured:false,probeIn:false,stir:'',collecting:false,t:0,speed:1,log:[],
-  portions:[],recs:[],bal:{dish:+U(1.62,1.95).toFixed(3),salt:0,tare:0},durLen:0};}
-function fresh(){return Object.assign({v:1,name:'',school:'',tab:'intro',seen:{},
+function freshRun(){return {phase:'pre',portions:[],recs:[],bench:null};}
+function fresh(){return Object.assign({v:2,name:'',school:'',tab:'intro',seen:{},
   obs:{before:'',during:'',after:''},interp:{before:'',during:'',after:''},hyp:{g:'',why:''},
   eq:{s1:'',c2:'',s2:'',c3:'',s3:'',ok:false,fb:'',revealed:false},
-  res:{iv:'',dv:'',rq:'',consts:[],ttl:'',gtype:'',gx:'',gy:'',trend:false,trendWhy:''},
-  ana:{dir:'',trend:'',expl:'',concl:''},disc:{err:'',lit:''},
-  q:{q1:'',q2:'',q3:'',q4g:'',q4:'',q5c:'',q5:'',q6g:'',q6:'',q7:'',q8:'',q8ok:false,q8how:'',q9:'',q10:'',q10ok:false,q10how:''},
+  res:{iv:'',dv:'',rq:'',consts:[],ttl:'',gtype:'',gx:'',gy:'',trend:false,trendWhy:'',cum:['','','','',''],cumFb:[]},
+  ana:{dir:'',trend:'',expl:'',concl:'',pred:''},disc:{err:'',lit:''},
+  q:{q1:'',q2:'',q3:'',q4g:'',q4:'',q5c:'',q5:'',q6g:'',q6:'',q7:'',q8:'',q8nd:false,q8ok:false,q8how:'',q9:'',q10:'',q10nd:false,q10ok:false,q10how:''},
   staleAna:false,staleDisc:false},freshRun());}
 function merge(def,obj){if(obj===undefined||obj===null)return def;if(typeof obj!=='object'||Array.isArray(obj))return obj;
   for(const k in def){if(obj[k]===undefined)obj[k]=def[k];else if(def[k]&&typeof def[k]==='object'&&!Array.isArray(def[k]))obj[k]=merge(def[k],obj[k]);}return obj;}
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){S=null;}
-S=(!S||S.v!==1)?fresh():merge(fresh(),S);
+S=(!S||S.v!==2)?fresh():merge(fresh(),S);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
 
@@ -343,8 +527,6 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const parseNum=s=>{s=String(s??'').trim().replace(',','.').replace(/[^\d.\-]/g,'');if(s===''||s==='-'||s==='.')return NaN;return +s;};
 const filled=s=>!!String(s??'').trim();
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const toCard=()=>{if(innerWidth<900){const c=$('stepCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}};
-const toEl=id=>{const e=$(id);if(e)e.scrollIntoView({behavior:'smooth',block:'center'});};
 const f2=x=>(Math.round(x*100)/100).toFixed(2);
 const NACL=L('NaCl<sub>(s)</sub>');
 
@@ -359,6 +541,7 @@ const cumMass=i=>{let m=0;for(let j=0;j<i&&j<S.portions.length;j++)m+=S.portions
 const pts=()=>{const P=[];const w=recOf(0);if(w)P.push({x:0,y:w.val,r:w,sat:!!w.sat});for(let i=1;i<=S.portions.length;i++){const r=recOf(i);if(r)P.push({x:cumMass(i),y:r.val,r,sat:!!r.sat});}return P;};
 const allRec=()=>!!recOf(0)&&S.portions.length===NP&&[1,2,3,4,5].every(i=>recOf(i));
 function interpMass(K){const P=pts();for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if((K-a.y)*(K-b.y)<=0&&b.y!==a.y)return a.x+(K-a.y)/(b.y-a.y)*(b.x-a.x);}return NaN;}
+const q8Lead=()=>{const R=[...new Set(S.recs.map(r=>r.range).filter(Boolean))],r=R.length===1?R[0]:0;return !r||r===20000?`בתחום הרחב ביותר החיישן מודד עד ${L('20000 µS/cm')}.`:`בניסוי מדדתם בתחום של עד ${L(r+' µS/cm')}. דמיינו שאתם עוברים לתחום הרחב ביותר של החיישן, עד ${L('20000 µS/cm')}.`;};
 function q8Limit(){const P=pts();if(P.length<3)return 'אין מספיק מדידות כדי להעריך את השיפוע.';const a=P[P.length-3],b=P[P.length-1];const sl=(b.y-a.y)/(b.x-a.x);
   if(!(sl>0))return `במדידות האחרונות שלכם המוליכות לא עלתה (מ־${L(fmtRec(a.r)+' µS/cm')} ל־${L(fmtRec(b.r)+' µS/cm')}), ולכן אי אפשר להמשיך את המגמה ולהעריך מהנתונים האלה מתי תתקבל קריאה של ${L('20000 µS/cm')}. כתבו זאת בהסבר, ונסו להסביר למה המוליכות לא עלתה.`;
   if(b.y>=20000)return `המדידה האחרונה שלכם כבר הגיעה ל־${L('20000 µS/cm')}, ולכן אין צורך להמשיך את המגמה. כתבו זאת בהסבר.`;return '';}
@@ -372,13 +555,15 @@ function extrapMax(){const P=pts();if(P.length<3)return NaN;const a=P[P.length-3
 function obsDone(){return ['before','during','after'].every(k=>filled(S.obs[k])&&filled(S.interp[k]))&&S.eq.ok;}
 const constsOk=()=>{const c=S.res.consts;return !c.includes('mass')&&!c.includes('cond')&&c.filter(x=>['vol','water','salt','stir','sensor'].includes(x)).length>=3;};
 const gOk=()=>S.res.gtype==='scatter'&&S.res.gx==='mass'&&S.res.gy==='cond';
-function resDone(){const r=S.res;return r.iv==='mass'&&r.dv==='cond'&&filled(r.rq)&&constsOk()&&filled(r.ttl)&&gOk()&&(!r.trend||filled(r.trendWhy));}
+const cumOk=()=>S.portions.length===NP&&S.portions.every((p,j)=>Math.abs(parseNum(S.res.cum[j])-cumMass(j+1))<.0051);
+function resDone(){const r=S.res;return cumOk()&&r.iv==='mass'&&r.dv==='cond'&&filled(r.rq)&&constsOk()&&filled(r.ttl)&&gOk()&&(!r.trend||filled(r.trendWhy));}
 function fit(){const P=pts(),n=P.length;if(n<2)return null;const mx=P.reduce((a,q)=>a+q.x,0)/n,my=P.reduce((a,q)=>a+q.y,0)/n;let sxy=0,sxx=0,syy=0;for(const q of P){sxy+=(q.x-mx)*(q.y-my);sxx+=(q.x-mx)**2;syy+=(q.y-my)**2;}const a=sxy/sxx,b=my-a*mx;return {a,b,r2:syy?sxy*sxy/(sxx*syy):1};}
 const fitTxt=F=>`y = ${Math.round(F.a)}x ${F.b<0?'−':'+'} ${Math.abs(Math.round(F.b))}   R² = ${F.r2.toFixed(4)}`;
-function anaDone(){const a=S.ana;return !S.staleAna&&!!a.dir&&filled(a.trend)&&filled(a.expl)&&filled(a.concl);}
+const hasPred=()=>!!S.bench&&S.bench.pred!==null&&S.bench.pred!==undefined&&!!recOf(4);
+function anaDone(){const a=S.ana;return !S.staleAna&&(!hasPred()||filled(a.pred))&&!!a.dir&&filled(a.trend)&&filled(a.expl)&&filled(a.concl);}
 const litRows=()=>{const out=[];for(let i=1;i<=S.portions.length;i++){const m=cumMass(i);out.push([m,recOf(i),String(Math.round(kLit(m,100)/10)*10)]);}return out;};
 function discDone(){return !S.staleDisc&&filled(S.disc.err)&&filled(S.disc.lit);}
-function qDone(){const q=S.q;return ['q1','q2','q3','q4','q5','q6','q7','q8how','q9','q10how'].every(k=>filled(q[k]))&&q.q4g&&q.q5c&&q.q6g&&filled(q.q8)&&filled(q.q10);}
+function qDone(){const q=S.q;return ['q1','q2','q3','q4','q5','q6','q7','q8how','q9','q10how'].every(k=>filled(q[k]))&&q.q4g&&q.q5c&&q.q6g&&(q.q8nd||filled(q.q8))&&(q.q10nd||filled(q.q10));}
 function tabDone(id){switch(id){case 'intro':return !!S.seen.intro;case 'exp':return S.phase==='done';case 'obs':return obsDone();case 'res':return resDone();case 'ana':return anaDone();case 'disc':return discDone();case 'q':return qDone();case 'sub':return !!S.seen.sub;}}
 function renderTabs(){$('tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${S.tab===id||(S.tab==='gate'&&id==='exp')}"><span class="d ${tabDone(id)?'done':''}"></span>${n}</button>`).join('');}
 function go(id){
@@ -387,21 +572,23 @@ function go(id){
   S.tab=id;if(id==='sub')S.seen.sub=true;
   for(const t of [...TABS.map(x=>x[0]),'gate'])$('t-'+t).hidden=t!==id;
   renderTabs();
-  ({exp:()=>{renderStep();renderBench();renderTable();drawLive();},obs:renderObs,res:renderRes,ana:renderAna,disc:renderDisc,q:renderQ,sub:renderSub}[id]||(()=>{}))();
+  document.body.classList.toggle('exp',id==='exp');document.body.classList.toggle('intro',id==='intro');
+  ({exp:()=>Bench.show(),obs:renderObs,res:renderRes,ana:renderAna,disc:renderDisc,q:renderQ,sub:renderSub}[id]||(()=>{}))();
   save();scrollTo({top:0});scanShort();
+  {const n=$('tabs'),t=n.querySelector('[aria-selected=true]');if(t&&n.scrollWidth>n.clientWidth){const a=t.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=(a.left+a.width/2)-(q.left+q.width/2);}}
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){e.preventDefault();go(t.dataset.tab);}const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);});
 const needExp=()=>S.phase!=='done'?`<div class="card"><div class="need">⚠ השלימו קודם את הניסוי.</div><button class="btn" data-go="exp">חזרה לניסוי</button></div>`:'';
 $('resetAll').onclick=()=>{$('resetAllConfirm').hidden=false;};
 $('resetAllNo').onclick=()=>{$('resetAllConfirm').hidden=true;};
-$('resetAllYes').onclick=()=>{const n=S.name,s=S.school;S=fresh();S.name=n;S.school=s;$('resetAllConfirm').hidden=true;save();go('intro');};
+$('resetAllYes').onclick=()=>{const n=S.name,s=S.school;S=fresh();S.name=n;S.school=s;Bench.reset();$('resetAllConfirm').hidden=true;save();go('intro');};
 $('nm').value=S.name;$('sch').value=S.school;
 const gateCheck=()=>{const ok=filled($('nm').value);$('gateGo').disabled=!ok;$('gateNeed').innerHTML=ok?'':'⚠ כדי להתחיל, כתבו את שמכם.';};$('nm').oninput=gateCheck;gateCheck();
 $('gateGo').onclick=()=>{S.name=$('nm').value.trim();S.school=$('sch').value.trim();go('exp');};
 
 /* ---------- short-answer warning (not blocking) ---------- */
 const wc=v=>String(v??'').trim().split(/\s+/).filter(Boolean).length;
-const SHORT_IDS=['o-before','o-during','o-after','hypWhy','trend','expl','concl','derr'];
+const SHORT_IDS=['o-before','hypWhy','trend','expl','concl','derr'];
 function shortWarn(el){if(!el||el.tagName!=='TEXTAREA')return;const want=SHORT_IDS.includes(el.id)||el.hasAttribute('data-ob')||el.hasAttribute('data-in');if(!want)return;
   const n=wc(el.value);let w=el.nextElementSibling&&el.nextElementSibling.classList.contains('shortw')?el.nextElementSibling:null;
   if(n>0&&n<4){if(!w){w=document.createElement('div');w.className='status st-warn shortw';w.textContent='האם התשובה מלאה? אפשר להמשיך, אבל כדאי לבדוק שכתבתם את כל מה שנדרש.';el.after(w);}}
@@ -409,286 +596,50 @@ function shortWarn(el){if(!el||el.tagName!=='TEXTAREA')return;const want=SHORT_I
 document.addEventListener('input',e=>shortWarn(e.target));
 const scanShort=()=>document.querySelectorAll('textarea').forEach(shortWarn);
 
-/* ---------- the model ---------- */
-let noiseK=0,noiseT=0,dip=0;
-function kSalt(){let k=0,M=0;for(const p of S.portions){const prev=kLit(M,S.V);M+=p.mTrue;const g=p.a*p.pf+(1-p.a)*p.ps;k+=(kLit(M,S.V)-prev)*g;}return k;}
-function rawUnclipped(){if(!S.probeIn)return 0;const R=S.range;if(!R)return 0;
-  const salt=kSalt()*S.f;let v=salt+(R===20000?S.off:S.wlow*S.f);
-  const n=(STIR[S.stir]||STIR.med).n;v=v*(1+noiseK*.0015*n)+noiseK*(R===200?.05:.6)-dip*v;
-  return Math.max(0,v);}
-function rawReading(){const R=S.range;if(!R)return 0;return Math.min(R,rawUnclipped());}
-const isSat=()=>!!S.range&&S.probeIn&&rawUnclipped()>=S.range;
-const fmtK=v=>S.range===200?v.toFixed(1):String(Math.round(v));
-function reading(){return S.range===200?Math.round(rawReading()*10)/10:Math.round(rawReading());}
-function advance(dt){
-  const st=STIR[S.stir]||STIR.off;
-  for(const p of S.portions){if(S.t<p.tAdd+.8)continue;p.pf+=(1-p.pf)*(1-Math.exp(-dt/st.t1));p.ps+=(1-p.ps)*(1-Math.exp(-dt/st.t2));}
-  S.t+=dt;
-  noiseT+=dt;if(noiseT>.25){noiseT=0;noiseK=Math.max(-2.5,Math.min(2.5,gauss()));
-    if(S.stir==='high'&&Math.random()<.06)dip=U(.02,.06);else dip*=.4;}
-  const last=S.log.length?S.log[S.log.length-1][0]:-1;
-  if(S.t-last>=1)S.log.push([Math.round(S.t),reading()]);
-}
-
-/* ---------- live loop ---------- */
-let lastWall=performance.now(),lastSave=0,pouring=false;
-function tick(){const nowW=performance.now();let dt=(nowW-lastWall)/1000;lastWall=nowW;if(dt>.5)dt=.5;
-  if(S.collecting&&S.phase!=='done'){let left=dt*S.speed;while(left>0){const h=Math.min(.25,left);advance(h);left-=h;}
-    if(nowW-lastSave>2000){save();lastSave=nowW;}}
-  if(pouring&&S.step===4){S.cyl=Math.min(112,S.cyl+dt*(S.cyl<85?14:5));drawCyl();if(S.cyl>=112)pouring=false;}
-  if(S.tab==='exp'){updLCD();drawLive();renderBench();}
-  requestAnimationFrame(tick);}
-function updLCD(){const k=$('lcdK');if(!k)return;
-  k.textContent=S.probeIn&&S.range?fmtK(reading()):'—';
-  $('lcdRange').innerHTML=S.range?`תחום: ${L(RANGES.find(r=>r[0]===S.range)[1])}`:'המתג לא כוון';
-  $('lcdT').textContent=S.collecting||S.log.length?String(Math.floor(S.t)):'0';
-  const b=S.bal,show=S.step>=7&&S.phase!=='done';$('lcdBal').textContent=show?f2(b.dish+b.salt-b.tare):'—';
-  const sp=$('speed');const want=S.collecting&&S.phase!=='done';if(want&&!sp.dataset.on){sp.dataset.on='1';sp.innerHTML=`<span class="small">מהירות הזמן</span>${[1,5].map(x=>`<button class="chip" data-speed="${x}" aria-pressed="${S.speed===x}">×${x}</button>`).join('')}`;
-    sp.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.speed;sp.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();});}
-  else if(!want&&sp.dataset.on){sp.dataset.on='';sp.innerHTML='';}}
-
-/* ---------- bench drawing ---------- */
-let spin=0;
-function renderBench(){const svg=$('bench');if(!svg||S.tab!=='exp')return;
-  const cylOn=!$('cylZoom').hidden;svg.style.display=cylOn?'none':'';if(cylOn)return;
-  const glass=cssv('--glass'),muted=cssv('--muted'),ink=cssv('--ink'),salt=cssv('--salt'),liq=cssv('--liquid-w');const B=262;
-  let h=`<line x1="10" y1="${B}" x2="630" y2="${B}" stroke="${muted}" stroke-width="3"/>`;
-  const beaker=(cx,base,V,grad)=>{const bw=96,bh=118,bl=cx-bw/2,br=cx+bw/2,bt=base-bh,bb=base;let q='';
-    if(V>0){const lv=bb-V/250*bh*.92;q+=`<rect x="${bl+2}" y="${lv}" width="${bw-4}" height="${bb-lv-2}" fill="${liq}"/>`;}
-    q+=`<path d="M${bl},${bt} L${bl},${bb-5} Q${bl},${bb} ${bl+5},${bb} L${br-5},${bb} Q${br},${bb} ${br},${bb-5} L${br},${bt+5} Q${br},${bt} ${br+6},${bt}" fill="none" stroke="${glass}" stroke-width="2.4" stroke-linejoin="round"/>`;
-    if(grad){for(let j=1;j<=4;j++){const y=bb-(50*j)/250*bh*.92;q+=`<line x1="${bl+4}" y1="${y}" x2="${bl+(j%2?10:16)}" y2="${y}" stroke="${muted}" stroke-width="1"/>`;
-        if(j%2===0)q+=`<text x="${bl+20}" y="${y+3.5}" font-family="IBM Plex Mono,monospace" font-size="9" fill="${muted}" style="direction:ltr">${j===4?'200 mL':'100'}</text>`;}}
-    return {q,bl,br,bt,bb};};
-  const grain=(x,y,sz)=>`<rect x="${(x-sz/2).toFixed(1)}" y="${(y-sz).toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" fill="${salt}" stroke="${glass}" stroke-width=".5" transform="rotate(${(x*7)%40-20} ${x} ${y})"/>`;
-  const dish=(cx,base,n)=>{let q=`<path d="M${cx-30},${base-10} L${cx-25},${base-1} L${cx+25},${base-1} L${cx+30},${base-10} Z" fill="${cssv('--acc-soft')}" stroke="${glass}" stroke-width="1.6" stroke-linejoin="round"/>`;
-    for(let i=0;i<n;i++){const row=i<6?0:i<10?1:2,k=row===0?i:row===1?i-6:i-10,w=row===0?6:row===1?4:2;q+=grain(cx-(w-1)*3.4+k*6.8,base-1.5-row*3.8,4.2);}return q;};
-  const label=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Assistant,Arial" font-size="13" fill="${muted}" style="direction:rtl">${t}</text>`;
-  if(S.phase!=='done'&&S.step<=2){ // observation scene
-    const bk=beaker(250,B,100,true);h+=bk.q+label(250,B+18,'מים מזוקקים');
-    h+=`<rect x="380" y="${B-58}" width="74" height="58" rx="6" fill="${cssv('--card')}" stroke="${glass}" stroke-width="2"/><rect x="384" y="${B-70}" width="66" height="12" rx="3" fill="${glass}"/>`;
-    {const rows=[12,10,8,5,2];rows.forEach((m,r)=>{for(let k=0;k<m;k++){const x=417+(k-(m-1)/2)*4.6+((k*7+r*3)%5-2)*.5;h+=grain(x,B-4-r*3.6-((k*5+r)%3)*.4,3.8);}});}
-    h+=`<text x="417" y="${B-34}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="${ink}" style="direction:ltr">NaCl</text>`;
-    h+=label(417,B+18,'נתרן כלורי');svg.innerHTML=h;return;}
-  // stirrer plate
-  const sx=250;h+=`<rect x="${sx-75}" y="${B-30}" width="150" height="30" rx="5" fill="${cssv('--acc-soft')}" stroke="${glass}" stroke-width="2"/><circle cx="${sx+55}" cy="${B-15}" r="7" fill="${cssv('--card')}" stroke="${glass}" stroke-width="2"/>`;
-  const on=!!S.stir&&S.setup;h+=`<circle cx="${sx-55}" cy="${B-15}" r="4" fill="${on?cssv('--ok'):muted}"/>`;
-  const bk=beaker(sx,B-30,S.setup?S.V:0,true);const {bl,bt,bb}=bk;
-  if(S.setup){h+=bk.q;
-    // undissolved grains: each portion keeps its grains, which shrink as the salt dissolves
-    S.portions.forEach((p,j)=>{const u=1-(p.a*p.pf+(1-p.a)*p.ps);const sz=4.2*Math.sqrt(Math.max(0,u));if(sz<.6)return;
-      for(let i=0;i<7;i++){h+=grain(bl+14+((j*23+i*11)%66),bb-3-((i+j)%3)*2.5,sz);}});
-    if(S.stir&&S.collecting)spin+=.35;const w=18*Math.abs(Math.cos(spin));h+=`<rect x="${sx-w}" y="${bb-6}" width="${2*w}" height="5" rx="2.5" fill="${ink}"/>`;}
-  // rod with clamp, and the probe (on the bench until it is attached to the stand)
-  const rx=sx+110,px=sx+18,PL=140;
-  h+=`<rect x="${rx-22}" y="${B-6}" width="44" height="6" rx="2" fill="${glass}"/><line x1="${rx}" y1="${B-6}" x2="${rx}" y2="40" stroke="${glass}" stroke-width="4"/>`;
-  if(S.probeIn){const py=bb-14,top=py-PL,cy=top+14;
-    h+=`<rect x="${rx-5}" y="${cy-6}" width="10" height="12" rx="2" fill="${glass}"/><line x1="${rx}" y1="${cy}" x2="${px+9}" y2="${cy}" stroke="${glass}" stroke-width="3"/>`;
-    h+=`<rect x="${px-5}" y="${top}" width="10" height="${PL}" rx="4" fill="#2a3a3e"/><rect x="${px-5}" y="${py-18}" width="10" height="18" rx="2" fill="#3b4d52"/><rect x="${px-2}" y="${py-15}" width="4" height="10" fill="${cssv('--card')}"/>`;
-    h+=`<rect x="${px-8}" y="${cy-7}" width="16" height="14" rx="3" fill="none" stroke="${glass}" stroke-width="2.4"/>`;
-    h+=`<path d="M${px},${top} C${px},${top-16} ${px+40},${top-18} ${px+70},${top-6} C${px+110},${top+12} ${px+120},${B-10} ${px+170},${B-3} L610,${B-3}" fill="none" stroke="#2a3a3e" stroke-width="2.5"/>`;}
-  else{const x0=rx+30,y0=B-11;
-    h+=`<rect x="${rx-5}" y="${120-6}" width="10" height="12" rx="2" fill="${glass}"/><line x1="${rx}" y1="120" x2="${rx-60}" y2="120" stroke="${glass}" stroke-width="3"/><rect x="${rx-74}" y="113" width="16" height="14" rx="3" fill="none" stroke="${glass}" stroke-width="2.4"/>`;
-    h+=`<rect x="${x0}" y="${y0}" width="${PL}" height="10" rx="4" fill="#2a3a3e"/><rect x="${x0}" y="${y0}" width="18" height="10" rx="2" fill="#3b4d52"/><rect x="${x0+3}" y="${y0+3}" width="10" height="4" fill="${cssv('--card')}"/>`;
-    h+=`<path d="M${x0+PL},${y0+5} C${x0+PL+20},${y0+5} ${x0+PL+25},${B-3} ${x0+PL+45},${B-3} L610,${B-3}" fill="none" stroke="#2a3a3e" stroke-width="2.5"/>`;}
-  // balance + weighing dish
-  if(S.step>=7&&S.phase!=='done'){const bx=90;h+=`<rect x="${bx-55}" y="${B-22}" width="110" height="22" rx="4" fill="${cssv('--acc-soft')}" stroke="${glass}" stroke-width="2"/><rect x="${bx-38}" y="${B-28}" width="76" height="6" rx="2" fill="${glass}"/>`;
-    const sg=Math.max(0,S.bal.salt);h+=dish(bx,B-28,Math.min(12,Math.round(sg*110)));}
-  svg.innerHTML=h;}
-
-/* ---------- live chart (like the software) ---------- */
-let hover=null;
-function drawLive(){const cv=$('live');if(!cv||S.tab!=='exp')return;const g=cv.getContext('2d'),W=cv.width,H=cv.height,p={l:78,r:16,t:22,b:46};
-  g.clearRect(0,0,W,H);g.fillStyle=cssv('--card');g.fillRect(0,0,W,H);
-  const lg=S.log,tmax=Math.max(60,Math.ceil((Math.max(S.t,lg.length?lg[lg.length-1][0]:0)+10)/30)*30);
-  const R=S.range||20000;let ymax=Math.max(...lg.map(q=>q[1]),R===200?20:100);ymax=Math.min(R*1.05,ymax*1.15);
-  const step=ymax>8000?2000:ymax>3000?1000:ymax>1200?500:ymax>400?100:ymax>100?20:5;ymax=Math.ceil(ymax/step)*step;
-  const X=t=>p.l+t/tmax*(W-p.l-p.r),Y=v=>H-p.b-v/ymax*(H-p.t-p.b);
-  g.strokeStyle=cssv('--grid');g.lineWidth=1;g.font='13px IBM Plex Mono, monospace';g.fillStyle=cssv('--muted');g.direction='ltr';
-  const ts=tmax>300?60:30;for(let t=0;t<=tmax;t+=ts){g.beginPath();g.moveTo(X(t),Y(0));g.lineTo(X(t),Y(ymax));g.stroke();g.textAlign='center';g.fillText(t,X(t),Y(0)+18);}
-  for(let v=0;v<=ymax;v+=step){g.beginPath();g.moveTo(X(0),Y(v));g.lineTo(X(tmax),Y(v));g.stroke();g.textAlign='right';g.fillText(v,X(0)-8,Y(v)+4);}
-  g.fillStyle=cssv('--ink');g.font='600 14px Assistant, Arial';g.textAlign='center';g.direction='rtl';g.fillText('זמן (s)',X(tmax/2),H-8);
-  g.save();g.translate(16,Y(ymax/2));g.rotate(-Math.PI/2);g.fillText('מוליכות (µS/cm)',0,0);g.restore();
-  g.setLineDash([5,5]);g.strokeStyle=cssv('--muted');g.lineWidth=1.2;g.font='12px Assistant, Arial';g.fillStyle=cssv('--muted');
-  S.portions.forEach((q,i)=>{g.beginPath();g.moveTo(X(q.tAdd),Y(0));g.lineTo(X(q.tAdd),Y(ymax));g.stroke();g.textAlign='left';g.direction='rtl';g.fillText('הוספה '+(i+1),X(q.tAdd)+3,Y(ymax)+12);});g.setLineDash([]);
-  if(lg.length>1){g.strokeStyle=cssv('--acc');g.lineWidth=2.2;g.beginPath();lg.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.stroke();}
-  g.fillStyle=cssv('--warn');for(const r of S.recs){g.beginPath();g.arc(X(r.t),Y(r.val),5,0,7);g.fill();}
-  if(hover!==null&&lg.length){let best=lg[0];for(const q of lg)if(Math.abs(q[0]-hover)<Math.abs(best[0]-hover))best=q;
-    g.strokeStyle=cssv('--ink');g.lineWidth=1;g.beginPath();g.moveTo(X(best[0]),Y(0));g.lineTo(X(best[0]),Y(ymax));g.stroke();
-    const txt=`t = ${best[0]} s   ${fmtK(best[1])} µS/cm`;g.font='600 14px IBM Plex Mono, monospace';g.direction='ltr';const tw=g.measureText(txt).width+14;const bx=Math.min(W-p.r-tw,Math.max(p.l,X(best[0])+8));
-    g.fillStyle=cssv('--card');g.fillRect(bx,p.t+4,tw,24);g.strokeStyle=cssv('--line');g.strokeRect(bx,p.t+4,tw,24);g.fillStyle=cssv('--ink');g.textAlign='left';g.fillText(txt,bx+7,p.t+21);}
-}
-(()=>{const cv=$('live');const pos=e=>{const r=cv.getBoundingClientRect();const x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*cv.width;
-  const lg=S.log,tmax=Math.max(60,Math.ceil((Math.max(S.t,lg.length?lg[lg.length-1][0]:0)+10)/30)*30);return (x-78)/(cv.width-78-16)*tmax;};
-  cv.addEventListener('mousemove',e=>{hover=pos(e);drawLive();});cv.addEventListener('mouseleave',()=>{hover=null;drawLive();});
-  cv.addEventListener('touchstart',e=>{hover=pos(e);drawLive();},{passive:true});cv.addEventListener('touchmove',e=>{hover=pos(e);drawLive();},{passive:true});})();
-
-/* ---------- step card ---------- */
-const STEPS=['תצפית לפני הניסוי','השערה','הכנת החיישן','מדידת המים','החיישן והבוחש','מוליכות המים','הוספת המלח ומדידה'];
+/* ---------- hypothesis graphs, interpretation warning ---------- */
 const INTERP_WORDS=['יון','חלקיק','מולקול','סריג','בגלל','כי ','מתפרק','נמס כי','מוליכים חשמל כי'];
 const looksInterp=s=>INTERP_WORDS.some(w=>String(s).includes(w));
-function obsWarn(k){return looksInterp(S.obs[k])?`<div class="status st-warn">ייתכן שכתבתם כאן גם פרשנות. בדקו: האם כל מה שכתבתם נקלט בחושים או נמדד? את ההסבר תכתבו בעמודת הפרשנות.</div>`:'';}
-const LAB=t=>`<div class="lab"><b>הוראת הניסוי – מה עושים במעבדה</b>${t}</div><div class="sim-h">בסימולציה – על מה ללחוץ</div>`;
-const obsBox=(k,label)=>`<label class="f" for="o-${k}">${label}</label><textarea id="o-${k}" data-obs="${k}">${esc(S.obs[k])}</textarea><div id="ow-${k}">${obsWarn(k)}</div>`;
 function mini(k,xl){const sets={a:[0,3.2,5.3,6.2,6.5,6.6],b:[0,1.3,2.6,3.9,5.2,6.5],c:[.45,.5,.45,.5,.45,.5]};const ys=sets[k];const ink=cssv('--ink'),acc=cssv('--acc');
   return `<svg viewBox="0 0 120 92" aria-hidden="true"><line x1="14" y1="78" x2="114" y2="78" stroke="${ink}" stroke-width="1.5"/><line x1="14" y1="78" x2="14" y2="6" stroke="${ink}" stroke-width="1.5"/>${ys.map((y,i)=>`<circle cx="${20+i*18}" cy="${76-y*10}" r="3.4" fill="${acc}"/>`).join('')}<text x="64" y="90" font-size="8" text-anchor="middle" fill="${cssv('--muted')}" style="direction:rtl">${xl||'מסת המלח'}</text><text x="8" y="44" font-size="8" text-anchor="middle" fill="${cssv('--muted')}" transform="rotate(-90 8 44)" style="direction:rtl">מוליכות</text></svg>`;}
 const GN={a:'גרף א׳',b:'גרף ב׳',c:'גרף ג׳'};
 const why=()=>String(S.hyp.why||'').trim().replace(/^כי[\s,]+/,'');
 const gpick=(attr,val,xl)=>`<div class="gpick">${['a','b','c'].map(k=>`<button data-${attr}="${k}" aria-pressed="${val===k}">${mini(k,xl)}${GN[k]}</button>`).join('')}</div>`;
-const curP=()=>S.portions.length; // portions added so far
-function need7(){const n=curP();
-  if(n===0)return '';
-  if(!recOf(n))return '⚠ כדי להמשיך, רשמו את המוליכות אחרי ההוספה.';
-  if(n>=1&&!filled(S.obs.during))return '⚠ כדי להמשיך, כתבו תצפית במהלך הניסוי.';
-  return '';}
-let lastNd='';
-let OH='';
-function renderStep(){OH='';
-  const N=STEPS.length,st=S.step,box=$('stepCard');let h='';lastNd=need7();
-  renderCtl();renderNext();drawCyl();
-  if(S.phase==='done'){h=`<h2>הניסוי הסתיים</h2><p>המדידות והתצפיות נשמרו. המשיכו לטבלת התצפיות והפרשנות.</p><button class="btn full pulse" data-go="obs">המשך לתצפיות ופרשנות</button>
-    <details><summary>חזרה לניסוי</summary><p class="small">אפשר לחזור ולמדוד הכול מההתחלה, בניסוי חדש. המדידות הקודמות יימחקו, והתשובות בניתוח ובדיון יסומנו לבדיקה מחדש.</p><button class="btn sec sm" id="reopen">ניסוי חדש</button><div id="reopenC"></div></details>`;box.innerHTML=h;
-    $('reopen').onclick=()=>{$('reopenC').innerHTML=`<div class="confirm">כל המדידות יימחקו. להמשיך?<div class="row" style="margin-top:6px"><button class="btn sm" id="roY">כן, ניסוי חדש</button><button class="btn sec sm" id="roN">ביטול</button></div></div>`;
-      $('roN').onclick=()=>{$('reopenC').innerHTML='';};
-      $('roY').onclick=()=>{const keep={obs:S.obs,hyp:S.hyp};Object.assign(S,freshRun());S.obs=keep.obs;S.hyp=keep.hyp;S.step=3;S.staleAna=filled(S.ana.trend)||!!S.ana.dir;S.staleDisc=filled(S.disc.err);S.q.q8ok=false;S.q.q10ok=false;save();renderTabs();renderStep();renderBench();renderTable();drawLive();toCard();};};return;}
-  h+=`<div class="stepline">שלב ${st} מתוך ${N} · ${STEPS[st-1]}</div><div class="prog"><i style="width:${(st-1)/N*100}%"></i></div>`;
-  if(st===1){
-    h+=LAB('התבוננו במים המזוקקים ובנתרן הכלורי, ורשמו תצפיות לפני הניסוי.')+`<p class="small">התבוננו בכוס ובצנצנת שבציור. רשמו רק מה שקולטים בחושים או מודדים.</p>`+obsBox('before','תצפית לפני הניסוי')+
-    `<button class="btn full pulse" id="next" ${filled(S.obs.before)?'':'disabled'}>שמירת התצפית והמשך</button><div class="need" id="need">${filled(S.obs.before)?'':'⚠ כדי להמשיך, כתבו תצפית לפני הניסוי.'}</div>`;
-  }else if(st===2){const ok=S.hyp.g&&filled(S.hyp.why);
-    h+=LAB('לפני שמתחילים: מה לדעתכם יקרה למוליכות החשמלית כשתוסיפו עוד ועוד מלח?')+`<p class="small">בחרו את הגרף שמתאים להשערה שלכם.</p>${gpick('hyp',S.hyp.g)}
-    <label class="f" for="hypWhy">נמקו את ההשערה ("כי…")</label><textarea id="hypWhy">${esc(S.hyp.why)}</textarea>
-    <button class="btn full pulse" id="next" ${ok?'':'disabled'}>שמירת ההשערה והמשך</button><div class="need" id="need">${ok?'':'⚠ כדי להמשיך, בחרו גרף וכתבו נימוק.'}</div>`;
-  }else if(st===3){const ok=S.range&&S.rinsed;
-    h+=LAB('חברו את חיישן המוליכות למחשב והפעילו את התוכנה. כוונו את מתג התחום בחיישן ל־'+L('0–20000 µS/cm')+', ושטפו את החיישן במים מזוקקים.')+
-    `<p class="small"><b>1.</b> כוונו את מתג התחום בחיישן:</p><div class="row">${RANGES.map(([v,t])=>`<button class="chip" data-range="${v}" aria-pressed="${S.range===v}">${L(t+' µS/cm')}</button>`).join('')}</div>
-    <p class="small" style="margin-top:10px"><b>2.</b> שטפו את החיישן:</p><div class="row"><button class="btn sec" id="rinse" ${S.rinsed?'disabled':''}>שטיפת החיישן בבקבוק השטיפה</button>${S.rinsed?'<span class="status st-ok">✓ נשטף</span>':''}</div>
-    <p class="small muted">אפשר לשנות את מתג התחום גם בהמשך, בכפתורים שמתחת לגרף.</p>
-    <button class="btn full pulse" id="next" ${ok?'':'disabled'}>המשך</button><div class="need" id="need">${ok?'':!S.range?'⚠ כדי להמשיך, כוונו את מתג התחום.':'⚠ כדי להמשיך, שטפו את החיישן.'}</div>`;
-  }else if(st===4){
-    h+=LAB('הכניסו מגנט ערבוב לכוס כימית של '+L('250 mL')+' והניחו אותה על הבוחש המגנטי. מדדו במשורה '+L('100 mL')+' מים מזוקקים והוסיפו אותם לכוס.');
-    h+=`<p class="small"><b>1.</b> <button class="btn sec sm" id="setup" ${S.setup?'disabled':''}>הכנסת מגנט לכוס והנחתה על הבוחש</button> ${S.setup?'<span class="status st-ok">✓</span>':''}</p>`;
-    if(S.setup){const v=S.cyl;h+=`<p class="small"><b>2.</b> החזיקו את הכפתור "מזיגה למשורה" לחוץ, ושחררו כשתחתית פני המים מגיעה לשנתה של ${L('100 mL')}. אם עברתם את השנתה, לחצו על "טפטפת" כדי להוציא מעט מים.</p>
-      <div class="row"><button class="btn sec" id="actPour">מזיגה למשורה (החזיקו לחוץ)</button><button class="btn sec" id="actPip" ${v>0?'':'disabled'}>טפטפת</button></div>
-      <p class="small"><b>3.</b> כשבמשורה ${L('100 mL')}:</p><button class="btn full pulse" id="pour" ${v>0?'':'disabled'}>הנפח מדויק – מזיגה מהמשורה לכוס</button><div id="pourFb"></div>
-      <p class="small muted">הבדיקה רק מוודאת שהנפח קרוב ל־${L('100 mL')}.</p>`;}
-  }else if(st===5){const ok=S.probeIn&&S.stir&&S.collecting;
-    h+=LAB('חברו את החיישן לעמוד וטבלו אותו במים, כך שלא ייגע במגנט. הפעילו את הבוחש במהירות בינונית.');
-    h+=`<p class="small"><b>1.</b> <button class="btn sec sm" id="probe" ${S.probeIn?'disabled':''}>חיבור החיישן לעמוד וטבילתו במים</button> ${S.probeIn?'<span class="status st-ok">✓</span>':''}</p>
-    <p class="small"><b>2.</b> <button class="btn sec sm" id="stirOn" ${S.stir?'disabled':''}>הפעלת הבוחש במהירות בינונית</button> ${S.stir?'<span class="status st-ok">✓ הבוחש פועל</span>':''}</p>
-    <p class="small" style="margin-top:10px"><b>3.</b> <button class="btn sec sm" id="collect" ${S.collecting||!S.probeIn?'disabled':''}>התחלת המדידה בתוכנה</button> ${S.collecting?'<span class="status st-ok">✓ המדידה פועלת</span>':''}</p>
-    <button class="btn full pulse" id="next" ${ok?'':'disabled'}>המשך</button><div class="need" id="need">${ok?'':!S.probeIn?'⚠ כדי להמשיך, טבלו את החיישן במים.':!S.stir?'⚠ כדי להמשיך, הפעילו את הבוחש.':'⚠ כדי להמשיך, התחילו את המדידה בתוכנה.'}</div>`;
-  }else if(st===6){const r=recOf(0);
-    h+=LAB('רשמו את המוליכות של המים.')+`<p class="small">הקריאה מוצגת בצג המוליכות ובגרף. כשאתם מחליטים שהיא מתאימה לרישום, לחצו על "רישום המוליכות".</p><div id="recSlot"></div>
-    ${r?`<div class="status st-ok">נרשם: ${L(fmtRec(r)+' µS/cm')}${r.sat?' – '+SATT:''}</div>`:''}
-    <button class="btn full pulse" id="next" ${r?'':'disabled'}>המשך להוספת המלח</button><div class="need" id="need">${r?'':'⚠ כדי להמשיך, רשמו את המוליכות של המים.'}</div>`;
-  }else if(st===7){const n=curP(),b=S.bal,disp=Math.round((b.dish+b.salt-b.tare)*100)/100,tared=b.tare>0;
-    h+=LAB('אפסו את המאזניים עם צלוחית השקילה, שקלו '+L('0.1 g')+' נתרן כלורי, '+NACL+', והוסיפו אותו לכוס. עקבו אחרי הקריאה, החליטו מתי לרשום את המוליכות, ורשמו את הערך. חזרו על כך עד שהוספתם בסך הכול '+L('0.5 g')+'.');
-    const wait=n>0&&!recOf(n),nd=need7();
-    if(n<NP&&!wait&&!nd&&n>0){const w=b.salt>0;
-      h+=`<p class="small"><b>מנה ${n+1} מתוך ${NP}.</b> את השקילה כבר תרגלתם במנה הראשונה, ולכן מעכשיו היא נעשית בלחיצה אחת.</p>
-      <div class="balrow"><button class="btn sec sm" id="quickW" ${w?'disabled':''}>שקילת ${L('0.1 g')} נתרן כלורי</button>${w?`<span class="status st-ok">במאזניים: ${L(f2(disp)+' g')}</span>`:''}</div>
-      <button class="btn full pulse" id="addSalt" ${w?'':'disabled'}>הוספת המלח מהצלוחית לכוס</button><div id="saltFb"></div>`;
-    }else if(n<NP&&!wait&&!nd){
-      h+=`<p class="small"><b>מנה ${n+1} מתוך ${NP}.</b> הצלוחית על המאזניים.</p>
-      <div class="balrow"><button class="btn sec sm" id="tare">איפוס המאזניים</button></div>
-      <p class="small">הוסיפו מלח לצלוחית בספטולה:</p>
-      <div class="balrow"><button class="btn sec sm" data-salt="big" ${tared?'':'disabled'}>ספטולה</button><button class="btn sec sm" data-salt="small" ${tared?'':'disabled'}>מעט מלח</button><button class="btn sec sm" data-salt="out" ${tared?'':'disabled'}>החזרת מעט מלח</button></div>
-      ${tared?'':'<div class="status st-info">לפני שמוסיפים מלח, אפסו את המאזניים.</div>'}
-      <button class="btn full pulse" id="addSalt" ${tared&&b.salt>0?'':'disabled'}>הוספת המלח מהצלוחית לכוס</button><div id="saltFb"></div>`;
-    }else if(wait){h+=`<p class="small">הוספתם את מנה ${n}. עקבו אחרי הקריאה בצג ובגרף. כשאתם מחליטים שהיא מתאימה לרישום, לחצו על "רישום המוליכות".</p><div id="recSlot"></div>`;}
-    if(!wait&&n>=1&&n<=NP)h+=`<div id="recSlot"></div>`;
-    if(n>=1)OH+=obsBox('during',n===1?'תצפית במהלך הניסוי – מה ראיתם כשהוספתם את המלח? מה קרה לקריאת החיישן?':'תצפית במהלך הניסוי – אפשר להוסיף מה ראיתם בתוספות הבאות');
-    if(n>=NP&&recOf(NP))OH+=obsBox('after','תצפית אחרי הניסוי – מה רואים בכוס בסוף? מה הקריאה האחרונה?');
-    if(nd&&n<NP)h+=`<div class="need" id="need">${nd}</div>`;
-  }
-  h+=`<details><summary>הוראות הניסוי המלאות</summary><ol class="small">${['התבוננו בחומרים ורשמו תצפיות.','כתבו השערה.','חברו את חיישן המוליכות למחשב והפעילו את התוכנה.','כוונו את מתג התחום בחיישן ל־0–20000 µS/cm.','שטפו את החיישן במים מזוקקים.','הכניסו מגנט ערבוב לכוס כימית של 250 mL והניחו אותה על הבוחש המגנטי. מדדו במשורה 100 mL מים מזוקקים והוסיפו אותם לכוס.','חברו את החיישן לעמוד וטבלו אותו במים, כך שלא ייגע במגנט. הפעילו את הבוחש במהירות בינונית.','רשמו את המוליכות של המים.','אפסו את המאזניים עם צלוחית השקילה, שקלו 0.1 g נתרן כלורי והוסיפו אותו לכוס.','עקבו אחרי הקריאה. החליטו מתי לרשום את המוליכות, ורשמו את הערך.','חזרו על השקילה והרישום עד שהוספתם בסך הכול 0.5 g.'].map(x=>`<li>${x.replace(/(\d[\d.–]*\s?(?:µS\/cm|mL|g))/g,m=>L(m))}</li>`).join('')}</ol></details>`;
-  box.innerHTML=h;const oc=$('obsCard');if(oc){oc.innerHTML=OH;oc.hidden=!OH;}bindStep();scanShort();renderCtl();
-}
-function renderCtl(){const c=$('benchCtl');if(!c)return;let h='',rh='';
-  if(S.phase!=='done'&&S.step>=5){
-    h+=`<div class="row small" style="margin-top:8px"><span>מתג התחום:</span>${RANGES.map(([v,t])=>`<button class="chip" data-range2="${v}" aria-pressed="${S.range===v}">${L(t)}</button>`).join('')}</div>`;}
-  if(S.phase!=='done'&&S.collecting&&(S.step===6||S.step===7)){const n=S.step===6?0:curP();const can=S.step===6||(n>0&&n<=NP);
-    if(can)rh=`<button class="btn full ${recOf(n)?'sec':'pulse'}" id="rec" style="margin-top:10px">${recOf(n)?'רישום המוליכות מחדש':'רישום המוליכות'}${n?` (מנה ${n})`:' (מים)'}</button><div id="recFb"></div>`;}
-  {const n=S.step===6?0:curP();const r=recOf(n);if(S.phase!=='done'&&(S.step===6||S.step===7)&&r&&r.sat)rh+=`<div class="status st-warn">הקריאה הגיעה לקצה תחום המדידה. מה יקרה אם תעברו לתחום רחב יותר ותמדדו שוב את אותה תמיסה?</div>`;}
-  c.innerHTML=h;const slot=$('recSlot');if(slot)slot.innerHTML=rh;
-  c.querySelectorAll('[data-range2]').forEach(b=>b.onclick=()=>{S.range=+b.dataset.range2;save();renderCtl();updLCD();});
-  if($('rec'))$('rec').onclick=()=>{const n=S.step===6?0:curP();const v=reading();const tA=n?S.portions[n-1].tAdd:0;
-    const sat=isSat();S.recs=S.recs.filter(r=>r.i!==n);S.recs.push({i:n,val:v,t:Math.round(S.t),dt:Math.round(S.t-tA),range:S.range,dec:S.range===200?1:0,sat});save();renderTable();renderStep();drawLive();const tr=document.querySelector('#tbodyExp tr[data-i="'+n+'"]')||document.querySelector('#tbodyExp tr:last-child');if(tr&&matchMedia('(max-width:900px)').matches)tr.scrollIntoView({behavior:'smooth',block:'center'});else if(tr){const ac=document.querySelector('.a-card');const r=tr.getBoundingClientRect(),q=ac.getBoundingClientRect();if(r.bottom>q.bottom||r.top<q.top)tr.scrollIntoView({block:'nearest'});}tr&&tr.classList.add('justrec');};
-}
-function renderNext(){const c=$('tableNext');if(!c)return;let h='';
-  if(S.phase!=='done'&&S.step===7&&curP()===NP&&recOf(NP)){const okA=filled(S.obs.after),okD=filled(S.obs.during);const nd=!okD?'⚠ כדי לסיים, כתבו תצפית במהלך הניסוי.':!okA?'⚠ כדי לסיים, כתבו תצפית אחרי הניסוי.':'';
-    h=`<button class="btn full ${nd?'sec':'pulse'}" id="finish" ${nd?'disabled':''}>סיום הניסוי</button><div class="need" id="need2">${nd}</div>`;}
-  c.innerHTML=h?`<div style="margin-top:12px">${h}</div>`:'';
-  if($('finish'))$('finish').onclick=()=>{S.phase='done';S.collecting=false;save();renderTabs();renderStep();renderBench();toCard();};}
-function bindStep(){
-  document.querySelectorAll('[data-obs]').forEach(t=>t.oninput=()=>{const k=t.dataset.obs;S.obs[k]=t.value;$('ow-'+k).innerHTML=obsWarn(k);save();
-    if(S.step===1){const ok=filled(S.obs.before);$('next').disabled=!ok;$('need').innerHTML=ok?'':'⚠ כדי להמשיך, כתבו תצפית לפני הניסוי.';}
-    if(S.step===7){if(need7()!==lastNd){const id=t.id,pos=t.selectionStart;renderStep();const n=$(id);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}}renderNext();}});
-  document.querySelectorAll('[data-hyp]').forEach(b=>b.onclick=()=>{S.hyp.g=b.dataset.hyp;save();renderStep();});
-  if($('hypWhy'))$('hypWhy').oninput=e=>{S.hyp.why=e.target.value;const ok=S.hyp.g&&filled(S.hyp.why);$('next').disabled=!ok;$('need').innerHTML=ok?'':'⚠ כדי להמשיך, בחרו גרף וכתבו נימוק.';save();};
-  document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{S.range=+b.dataset.range;save();renderStep();updLCD();});
-  if($('rinse'))$('rinse').onclick=()=>{S.rinsed=true;save();renderStep();};
-  if($('setup'))$('setup').onclick=()=>{S.setup=true;save();renderStep();renderBench();};
-  const pb=$('actPour');if(pb){const start=e=>{e.preventDefault();pouring=true;};const stop=()=>{if(!pouring)return;pouring=false;save();renderStep();};
-    pb.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>pb.addEventListener(ev,stop));
-    pb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')start(e);});pb.addEventListener('keyup',stop);pb.addEventListener('contextmenu',e=>e.preventDefault());}
-  if($('actPip'))$('actPip').onclick=()=>{S.cyl=Math.max(0,S.cyl-U(.3,.7));save();renderStep();};
-  if($('pour'))$('pour').onclick=()=>{const v=S.cyl;
-    if(Math.abs(v-100)<=1){S.V=+v.toFixed(1);S.poured=true;S.cyl=0;S.step=5;save();renderStep();renderBench();toCard();}
-    else $('pourFb').innerHTML=`<div class="status st-warn">${v>100?'יש במשורה יותר מ־'+L('100 mL')+'. ':'יש במשורה פחות מ־'+L('100 mL')+'. '}קראו בגובה העיניים את תחתית פני המים. כמה מ״ל יש בין שתי שנתות קטנות?</div>`;};
-  if($('probe'))$('probe').onclick=()=>{S.probeIn=true;save();renderStep();renderBench();updLCD();};
-  if($('stirOn'))$('stirOn').onclick=()=>{S.stir='med';save();renderStep();renderBench();};
-  if($('collect'))$('collect').onclick=()=>{S.collecting=true;S.t=0;S.log=[];lastWall=performance.now();save();renderStep();};
-  if($('quickW'))$('quickW').onclick=()=>{const b=S.bal;b.tare=b.dish;b.salt=Math.max(.091,Math.min(.109,.1+gauss()*.004));save();renderStep();updLCD();renderBench();};
-  if($('tare'))$('tare').onclick=()=>{const b=S.bal;b.tare=b.dish+b.salt;save();renderStep();updLCD();};
-  document.querySelectorAll('[data-salt]').forEach(x=>x.onclick=()=>{const b=S.bal,k=x.dataset.salt;
-    if(k==='big')b.salt+=U(.03,.06);else if(k==='small')b.salt+=U(.004,.012);else b.salt=Math.max(b.tare-b.dish,b.salt-U(.004,.015));
-    save();renderStep();updLCD();renderBench();});
-  if($('addSalt'))$('addSalt').onclick=()=>{const b=S.bal,disp=Math.round((b.dish+b.salt-b.tare)*100)/100;
-    if(disp<.09-1e-9||disp>.11+1e-9){$('saltFb').innerHTML=`<div class="status st-warn">המנה צריכה להיות ${L('0.1 g')} בערך. במאזניים מוצג ${L(f2(disp)+' g')}. ${disp>.11?'החזירו מעט מלח.':'הוסיפו מעט מלח.'}</div>`;return;}
-    const mTrue=b.salt-(b.tare-b.dish);
-    S.portions.push({mDisp:disp,mTrue,tAdd:S.t,pf:0,ps:0,a:(STIR[S.stir]||STIR.off).a});
-    b.salt=0;b.tare=b.dish; // the dish goes back on the balance, empty and still tared
-    if(S.portions.length===1)S.durLen=0;save();renderStep();renderBench();renderTable();updLCD();};
-  if($('next'))$('next').onclick=()=>{S.step++;save();renderStep();renderBench();toCard();};
-}
-function drawCyl(){const z=$('cylZoom');if(S.tab!=='exp'||S.phase==='done'||S.step!==4||!S.setup){z.hidden=true;return;}z.hidden=false;
-  const v=S.cyl,ink=cssv('--ink'),glass=cssv('--glass'),muted=cssv('--muted'),H=300;
-  // whole cylinder (0–110 mL), small
-  const my=x=>H-16-x/110*(H-40);let s=`<div class="cylwrap"><svg viewBox="0 0 420 ${H}" aria-label="המשורה כולה ותקריב של האזור ליד ${'100 mL'}">`;
-  s+=`<rect x="30" y="${my(110)}" width="34" height="${my(0)-my(110)}" fill="${cssv('--card')}" stroke="${glass}" stroke-width="2"/><rect x="18" y="${my(0)}" width="58" height="8" rx="2" fill="${glass}"/>`;
-  if(v>0)s+=`<rect x="32" y="${my(v)}" width="30" height="${my(0)-my(v)}" fill="rgba(140,190,220,.45)"/>`;
-  for(let x=10;x<=100;x+=10){s+=`<line x1="30" y1="${my(x)}" x2="${x%50===0?44:38}" y2="${my(x)}" stroke="${ink}" stroke-width="1"/>`;if(x%20===0)s+=`<text x="68" y="${my(x)+4}" font-family="IBM Plex Mono,monospace" font-size="10" fill="${muted}">${x}</text>`;}
-  s+=`<rect x="26" y="${my(106)}" width="42" height="${my(80)-my(106)}" fill="none" stroke="${cssv('--acc')}" stroke-dasharray="4 3"/><line x1="68" y1="${my(106)}" x2="150" y2="10" stroke="${cssv('--acc')}" stroke-dasharray="4 3"/><line x1="68" y1="${my(80)}" x2="150" y2="${H-10}" stroke="${cssv('--acc')}" stroke-dasharray="4 3"/>`;
-  // close-up 80–106 mL
-  const lo=80,hi=106,y=x=>H-12-(x-lo)/(hi-lo)*(H-24),x0=150,w=200;
-  s+=`<rect x="${x0}" y="0" width="${w}" height="${H}" fill="${cssv('--card')}" stroke="${glass}" stroke-width="3"/>`;
-  if(v>=lo-1){const yy=Math.max(4,y(Math.min(v,hi+.8)));s+=`<rect x="${x0+2}" y="${yy}" width="${w-4}" height="${H-yy}" fill="rgba(140,190,220,.35)"/><path d="M${x0+2},${yy-6} Q${x0+w/2},${yy+6} ${x0+w-2},${yy-6}" fill="none" stroke="${cssv('--meniscus')}" stroke-width="2"/>`;}
-  for(let x=lo;x<=hi;x++){const t=y(x),mj=x%5===0;s+=`<line x1="${x0}" y1="${t}" x2="${x0+(mj?(x%10===0?70:55):34)}" y2="${t}" stroke="${ink}" stroke-width="${mj?2:1.1}"/>`;if(x%10===0)s+=`<text x="${x0+78}" y="${t+5}" font-family="IBM Plex Mono,monospace" font-size="15" fill="${ink}">${x}</text>`;}
-  s+=`<text x="${x0+w+8}" y="20" font-family="IBM Plex Mono,monospace" font-size="13" fill="${muted}">mL</text></svg>
-  <p class="small muted">משמאל המשורה כולה (${L('100 mL')}), ומימין תקריב של האזור המסומן. ${v<lo-1?'פני המים עדיין מתחת לאזור שבתקריב.':'קראו בגובה העיניים, בתחתית פני המים.'}</p></div>`;
-  z.innerHTML=s;}
-function renderTable(){const tb=$('tbodyExp');if(!tb)return;const rows=[];const w=recOf(0);
-  rows.push(`<tr data-i="0"><td>מים</td><td class="num">0</td><td class="num">0</td><td class="num">${recCell(w)}</td><td class="num">${w?w.dt:''}</td></tr>`);
-  S.portions.forEach((p,j)=>{const r=recOf(j+1);rows.push(`<tr data-i="${j+1}"><td>${j+1}</td><td class="num">${f2(p.mDisp)}</td><td class="num">${f2(cumMass(j+1))}</td><td class="num">${recCell(r)}</td><td class="num">${r?r.dt:''}</td></tr>`);});
-  tb.innerHTML=rows.join('');}
+
+/* ---------- link between the bench and the report ---------- */
+const Lab={get S(){return S;},go:id=>go(id),save,
+  during(b){S.obs.during='בכוס: '+b.obs.trim()+'\nעל מסך המחשב: '+b.obsPC.trim();},
+  finish(b){S.obs.after=b.obsAfter;S.recs=b.recs.map(r=>({i:r.i,val:r.val,t:Math.round(r.t),dt:r.dt||0,range:r.range,dec:r.dec,sat:r.sat}));S.portions=b.portions.map(p=>({mDisp:p.mDisp,mTrue:p.mTrue,tAdd:p.tAdd}));S.phase='done';save();renderTabs();},
+  restarted(){if(S.phase==='done'){S.staleAna=filled(S.ana.trend)||!!S.ana.dir;S.staleDisc=filled(S.disc.err);}S.phase='pre';S.recs=[];S.portions=[];S.res.cum=['','','','',''];S.res.cumFb=[];S.ana.pred='';S.q.q8ok=S.q.q8nd=S.q.q10ok=S.q.q10nd=false;save();renderTabs();}};
+
+/* ---------- data panel: the student's own data next to the writing ---------- */
+function dataPanel(kinds){const open=matchMedia('(min-width:1001px)').matches;const P=pts();
+  return `<aside class="datap"><details ${open?'open':''}><summary>הנתונים שלי</summary>
+  ${kinds.includes('run')?`<h3>הגרף שהוצג על מסך המחשב</h3><canvas class="runcv" aria-label="המוליכות לאורך זמן"></canvas><p class="small muted">קו מקווקו – הוספת מנה. נקודה – הרגע שבו רשמתם.</p>`:''}
+  ${kinds.includes('chart')?(gOk()&&cumOk()?`<h3>המוליכות והמסה</h3><canvas class="cv2" width="560" height="380" aria-label="גרף התוצאות"></canvas>`:`<div class="status st-info">הגרף יופיע כאן אחרי שתבנו אותו בלשונית התוצאות.</div>`):''}
+  ${kinds.includes('table')?`<table><thead><tr><th>מסה בכוס <span class="ltr">(g)</span></th><th>מוליכות <span class="ltr">(µS/cm)</span></th></tr></thead><tbody>${P.map(q=>`<tr><td class="num">${cumOk()?f2(q.x):q.x===0?'0.00':'?'}</td><td class="num">${recCell(q.r)}</td></tr>`).join('')}</tbody></table>${cumOk()?'':'<p class="small muted">את המסות המצטברות מחשבים בלשונית התוצאות.</p>'}`:''}
+  ${kinds.includes('obs')?`<details class="inner"><summary>התצפיות שלי</summary>${[['before','לפני'],['during','במהלך'],['after','בסוף']].map(([k,n])=>`<p class="small"><b>${n}:</b> ${esc(S.obs[k]).replace(/\n/g,'<br>')}</p>`).join('')}</details>`:''}</details></aside>`;}
+function drawPanel(){document.querySelectorAll('.runcv').forEach(c=>{if(c.clientWidth)Bench.paintRun(c);});document.querySelectorAll('.cv2').forEach(c=>paintChart(c,null));}
+document.addEventListener('toggle',e=>{if(e.target.closest&&e.target.closest('.datap'))drawPanel();},true);
+addEventListener('resize',()=>{drawPanel();if(S.tab==='res')drawChart();});
+const split=(main,kinds)=>`<div class="split"><div class="writec">${main}</div>${dataPanel(kinds)}</div>`;
 
 /* ---------- observations tab ---------- */
+const obsWarn=k=>looksInterp(S.obs[k])?'<div class="status st-warn">ייתכן שכתבתם כאן גם פרשנות. את ההסבר כתבו בעמודת הפרשנות.</div>':'';
 const STATES=['(s)','(l)','(g)','(aq)'],CHG=['','+','2+','−','2−'];
 const selO=(id,v,opts)=>`<select id="${id}">${['',...opts].map(s=>`<option ${s===v?'selected':''}>${s}</option>`).join('')}</select>`;
 function renderObs(){const b=$('obsBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
   const rows=[['before','לפני הניסוי','התבוננו במים המזוקקים ובנתרן הכלורי, ומדדנו את המוליכות של המים.'],['during','במהלך הניסוי','הוספנו בכל פעם 0.1 גרם נתרן כלורי לכוס, והבוחש פעל. אחרי כל תוספת רשמנו את המוליכות.'],['after','אחרי הניסוי','בכוס כ־0.5 גרם נתרן כלורי ב־100 מ״ל מים.']];
   const e=S.eq;
-  b.innerHTML=`<div class="card"><h2>תצפיות ופרשנות</h2><p class="small">התצפיות שרשמתם בניסוי מופיעות כאן. אפשר לתקן אותן. בעמודת הפרשנות כתבו את ההסבר המדעי של כל תצפית, ברמת החלקיקים.</p>
+  b.innerHTML=`<div class="card"><details open class="datap flat"><summary>הגרף שהוצג על מסך המחשב</summary><canvas class="runcv" aria-label="המוליכות לאורך זמן"></canvas><p class="small muted">קו מקווקו – הוספת מנה. נקודה – הרגע שבו רשמתם.</p></details></div><div class="card"><h2>תצפיות ופרשנות</h2><p class="small">התצפיות שרשמתם בניסוי מופיעות כאן. אפשר לתקן אותן. בעמודת הפרשנות כתבו את ההסבר המדעי של כל תצפית, ברמת החלקיקים.</p>
   <div class="tablewrap" style="max-height:none"><table class="obs"><thead><tr><th>מערכת</th><th>תצפיות</th><th>פרשנות</th></tr></thead><tbody>
-  ${rows.map(([k,sys,act])=>`<tr><td><b>${sys}</b></td><td data-h="תצפיות"><textarea data-ob="${k}">${esc(S.obs[k])}</textarea></td><td data-h="פרשנות"><textarea data-in="${k}">${esc(S.interp[k])}</textarea></td></tr>`).join('')}</tbody></table></div>
+  ${rows.map(([k,sys,act])=>`<tr><td><b>${sys}</b></td><td data-h="תצפיות"><textarea data-ob="${k}">${esc(S.obs[k])}</textarea><div id="ow-${k}">${obsWarn(k)}</div></td><td data-h="פרשנות"><textarea data-in="${k}">${esc(S.interp[k])}</textarea></td></tr>`).join('')}</tbody></table></div>
   <h3>תהליך ההמסה</h3><p class="small">השלימו את מצבי הצבירה ואת המטענים של היונים.</p>
   <div class="eqbox">NaCl${selO('s1',e.s1,STATES)} <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px"><small>H<sub>2</sub>O<sub>(l)</sub></small><span style="font-family:Arial">⟶</span></span> Na<sup>${selO('c2',e.c2,CHG.slice(1))}</sup>${selO('s2',e.s2,STATES)} + Cl<sup>${selO('c3',e.c3,CHG.slice(1))}</sup>${selO('s3',e.s3,STATES)}</div>
   <div class="row"><button class="btn sm" id="eqCheck">בדיקת הניסוח</button>${e.ok?'':`<button class="btn sec sm" id="eqAsk">הצגת הניסוח הנכון</button>`}</div>
   <div id="eqAskBox"></div><div id="eqFb">${e.ok?(e.revealed?'<div class="status st-info">הניסוח הנכון הוצג לבקשתכם. הבקשה תירשם בדו״ח.</div>':'<div class="status st-ok">✓ הניסוח נכון</div>'):e.fb}</div>
   <div class="need" id="obsNeed"></div><button class="btn full pulse" data-go="res" style="margin-top:10px">המשך לתוצאות</button></div>`;
   const upd=()=>{const miss=[];if(!['before','during','after'].every(k=>filled(S.obs[k])&&filled(S.interp[k])))miss.push('מלאו תצפית ופרשנות בכל השורות');if(!e.ok)miss.push('נסחו נכון את תהליך ההמסה');$('obsNeed').innerHTML=miss.length?'⚠ כדי להשלים: '+miss.join('; ')+'.':'';renderTabs();};
-  b.querySelectorAll('[data-ob]').forEach(t=>t.oninput=()=>{S.obs[t.dataset.ob]=t.value;save();upd();});
+  b.querySelectorAll('[data-ob]').forEach(t=>t.oninput=()=>{S.obs[t.dataset.ob]=t.value;$('ow-'+t.dataset.ob).innerHTML=obsWarn(t.dataset.ob);save();upd();});
   b.querySelectorAll('[data-in]').forEach(t=>t.oninput=()=>{S.interp[t.dataset.in]=t.value;save();upd();});
   if($('eqAsk'))$('eqAsk').onclick=()=>{$('eqAskBox').innerHTML=`<div class="confirm">אם תציגו את הניסוח הנכון, ייכתב בדו״ח שביקשתם לראות אותו. להציג?<div class="row" style="margin-top:6px"><button class="btn sm" id="eqYes">כן, להציג</button><button class="btn sec sm" id="eqNo">ביטול</button></div></div>`;
     $('eqNo').onclick=()=>{$('eqAskBox').innerHTML='';};
@@ -698,7 +649,7 @@ function renderObs(){const b=$('obsBox');if(S.phase!=='done'){b.innerHTML=needEx
     else if(e.s2!=='(aq)'||e.s3!=='(aq)')fb='היונים בתמיסה מוקפים במולקולות מים. איזה סימון מתאים ליונים כאלה?';
     else if(e.c2!=='+'||e.c3!=='−')fb='בדקו את המטענים: נתרן כלורי ניטרלי, ולכן סכום המטענים של היונים הוא 0. לאיזה יון יש מטען חיובי?';
     e.ok=!fb;e.fb=fb?`<div class="status st-warn">${fb}</div>`:'';if(e.ok){save();renderObs();return;}$('eqFb').innerHTML=e.fb;save();upd();};
-  upd();}
+  upd();drawPanel();}
 
 /* ---------- results tab ---------- */
 const sel=(id,v,opts)=>`<select id="${id}"><option value=""></option>${opts.map(([k,t])=>`<option value="${k}" ${k===v?'selected':''}>${t}</option>`).join('')}</select>`;
@@ -712,19 +663,21 @@ function renderRes(){const b=$('resBox');if(S.phase!=='done'){b.innerHTML=needEx
    <label class="f" for="rq">שאלת החקר <span class="muted small">(במבנה: "כיצד שינוי ב___ ישפיע על ___?")</span></label><input type="text" id="rq" value="${esc(r.rq)}"><div id="rqFb"></div></div>
   <div class="card"><h2>טבלת תוצאות</h2>
    <label class="f" for="ttl">כותרת לטבלה ולגרף <span class="muted small">(מנוסחת כתשובה לשאלת החקר)</span></label><input type="text" id="ttl" value="${esc(r.ttl)}">
-   <div class="tablewrap" style="max-height:none"><table><thead><tr><th>מסת נתרן כלורי שהוספה <span class="ltr">(g)</span></th><th>מוליכות חשמלית <span class="ltr">(µS/cm)</span></th></tr></thead><tbody>
-   ${P.map(q=>`<tr><td class="num">${f2(q.x)}</td><td class="num">${recCell(q.r)}</td></tr>`).join('')}</tbody></table></div>${anySat()?`<p class="small"><span class="sattag">${SATT}</span> – קריאה שנרשמה כשהחיישן היה בקצה התחום שנבחר. הערך האמיתי גבוה ממנה.</p>`:''}
-   <p class="small muted">המסות הן המסות המצטברות לפי השקילה שלכם.</p></div>
-  <div class="card"><h2>גרף</h2><p class="small">בחרו את סוג הגרף ואת המשתנים לצירים. הסימולציה תשרטט את הנקודות.</p>
+   <p style="margin-top:12px">בטבלת המדידות רשומה המסה של כל מנה בנפרד. חשבו כמה נתרן כלורי יש בכוס <b>בסך הכול</b> אחרי כל הוספה.</p>
+   <div class="tablewrap" style="max-height:none"><table class="cumt"><thead><tr><th>מנה</th><th>מסת המנה <span class="ltr">(g)</span></th><th>מסת נתרן כלורי שהוספה בסך הכול <span class="ltr">(g)</span></th><th>מוליכות חשמלית <span class="ltr">(µS/cm)</span></th></tr></thead><tbody>
+   <tr><td>מים</td><td></td><td class="num">0.00</td><td class="num">${recCell(recOf(0))}</td></tr>
+   ${S.portions.map((p,j)=>`<tr><td>${j+1}</td><td class="num">${f2(p.mDisp)}</td><td><input class="num" data-cum="${j}" inputmode="decimal" aria-label="מסה מצטברת אחרי מנה ${j+1}" value="${esc(r.cum[j])}"><div data-cfb="${j}"></div></td><td class="num">${recCell(recOf(j+1))}</td></tr>`).join('')}</tbody></table></div>
+   <button class="btn sm" id="cumC" style="margin-top:8px">בדיקת המסות</button><div id="cumFb"></div>${anySat()?`<p class="small"><span class="sattag">${SATT}</span> – קריאה שנרשמה כשהחיישן היה בקצה התחום שנבחר. הערך האמיתי גבוה ממנה.</p>`:''}</div>
+  <div class="card"><h2>גרף</h2><div class="status st-info" id="gLock">הגרף ייפתח אחרי שכל המסות יהיו נכונות.</div><div id="gOpen"><p class="small">בחרו את סוג הגרף ואת המשתנים לצירים. הסימולציה תשרטט את הנקודות.</p>
    <div class="form2"><label>סוג הגרף</label><div class="row">${[['bar','עמודות'],['line','נקודות מחוברות בקו'],['scatter','פיזור (נקודות)']].map(([k,t])=>`<button class="chip" data-gt="${k}" aria-pressed="${r.gtype===k}">${t}</button>`).join('')}</div>
    <label for="gx">ציר x</label>${sel('gx',r.gx,[['cond','מוליכות חשמלית (µS/cm)'],['mass','מסת נתרן כלורי שהוספה (g)']])}<label for="gy">ציר y</label>${sel('gy',r.gy,[['cond','מוליכות חשמלית (µS/cm)'],['mass','מסת נתרן כלורי שהוספה (g)']])}</div>
    <div id="gFb"></div><div id="chartWrap" hidden><div class="chartbox"><canvas id="chart" width="900" height="440"></canvas></div><p class="small muted">העבירו את העכבר מעל הגרף כדי לקרוא ערכים.</p>
-   <div class="row" style="margin-top:8px"><button class="chip" id="trendT" aria-pressed="${r.trend}">הוספת קו מגמה (רשות)</button></div><div id="trendBox"></div></div></div>
+   <div class="row" style="margin-top:8px"><button class="chip" id="trendT" aria-pressed="${r.trend}">הוספת קו מגמה (רשות)</button></div><div id="trendBox"></div></div></div></div>
   <div class="card"><div class="need" id="resNeed"></div><button class="btn full pulse" data-go="ana">המשך לניתוח ומסקנות</button></div>`;
   const trendBox=()=>{const F=fit();$('trendBox').innerHTML=r.trend&&F?`<p class="small">משוואת הקו: ${L(fitTxt(F))}</p>${anySat()?'<div class="status st-warn">קו המגמה מחושב מכל הנקודות, גם מקריאות שנרשמו מעל תחום המדידה. כתבו בנימוק כיצד הדבר עשוי להשפיע על הקו.</div>':''}<label class="f" for="trendWhy">נמקו: למה מתאים להוסיף קו מגמה לגרף הזה?</label><textarea id="trendWhy">${esc(r.trendWhy)}</textarea>`:'';
     if($('trendWhy'))$('trendWhy').oninput=e=>{r.trendWhy=e.target.value;save();upd();};};
   $('trendT').onclick=()=>{r.trend=!r.trend;$('trendT').setAttribute('aria-pressed',r.trend);trendBox();save();upd();drawChart();};
-  const upd=()=>{const m=[];if(!(r.iv==='mass'&&r.dv==='cond'))m.push('בחרו את המשתנים');if(!constsOk())m.push('סמנו את הגורמים הקבועים');if(!filled(r.rq))m.push('כתבו שאלת חקר');if(!filled(r.ttl))m.push('כתבו כותרת לטבלה');if(!gOk())m.push('בנו גרף מתאים');if(r.trend&&!filled(r.trendWhy))m.push('נמקו את הוספת קו המגמה');$('resNeed').innerHTML=m.length?'⚠ כדי להשלים: '+m.join('; ')+'.':'';renderTabs();};
+  const upd=()=>{const m=[];$('gLock').hidden=cumOk();$('gOpen').hidden=!cumOk();if(!cumOk())m.push('חשבו את המסות בטבלה');if(!(r.iv==='mass'&&r.dv==='cond'))m.push('בחרו את המשתנים');if(!constsOk())m.push('סמנו את הגורמים הקבועים');if(!filled(r.rq))m.push('כתבו שאלת חקר');if(!filled(r.ttl))m.push('כתבו כותרת לטבלה');if(!gOk())m.push('בנו גרף מתאים');if(r.trend&&!filled(r.trendWhy))m.push('נמקו את הוספת קו המגמה');$('resNeed').innerHTML=m.length?'⚠ כדי להשלים: '+m.join('; ')+'.':'';renderTabs();};
   const varFb=()=>{$('varFb').innerHTML=!r.iv||!r.dv?'':(r.iv==='mass'&&r.dv==='cond')?'<div class="status st-ok">✓</div>':(r.iv==='vol'||r.dv==='vol'||r.iv==='stir'||r.dv==='stir')?'<div class="status st-warn">את זה השארנו קבוע. מה שינינו בכוונה מתוספת לתוספת? מה מדדנו בחיישן?</div>':(r.iv==='time'||r.dv==='time')?'<div class="status st-warn">הזמן עזר לנו להחליט מתי לרשום, אבל הוא לא המשתנה שבדקנו. מה שינינו בכוונה?</div>':'<div class="status st-warn">בדקו: מה שינינו בכוונה, ומה מדדנו בחיישן?</div>';};
   $('iv').onchange=e=>{r.iv=e.target.value;varFb();save();upd();};$('dv').onchange=e=>{r.dv=e.target.value;varFb();save();upd();};varFb();
   const cstFb=()=>{const c=r.consts;$('cstFb').innerHTML=!c.length?'':c.includes('mass')||c.includes('cond')?'<div class="status st-warn">גורם קבוע הוא משהו שלא השתנה. האם כל מה שסימנתם נשאר קבוע לאורך הניסוי?</div>':constsOk()?'<div class="status st-ok">✓</div>':'<div class="status st-info">יש עוד גורמים שדאגתם שלא ישתנו.</div>';};
@@ -738,18 +691,28 @@ function renderRes(){const b=$('resBox');if(S.phase!=='done'){b.innerHTML=needEx
     $('gFb').innerHTML=fb?`<div class="status st-warn">${fb}</div>`:'';$('chartWrap').hidden=!!fb;save();upd();if(!fb)drawChart();};
   b.querySelectorAll('[data-gt]').forEach(c=>c.onclick=()=>{r.gtype=c.dataset.gt;b.querySelectorAll('[data-gt]').forEach(x=>x.setAttribute('aria-pressed',x===c));gCheck();});
   $('gx').onchange=e=>{r.gx=e.target.value;gCheck();};$('gy').onchange=e=>{r.gy=e.target.value;gCheck();};
-  gCheck();trendBox();bindChartHover();}
+  gCheck();trendBox();bindChartHover();
+  const paintCum=()=>{S.portions.forEach((p,j)=>{const e=b.querySelector(`[data-cfb="${j}"]`),t=r.cumFb[j];e.innerHTML=!t?'':t==='ok'?'<span class="status st-ok">✓</span>':`<span class="status st-warn">${t}</span>`;});$('cumFb').innerHTML=cumOk()?'<div class="status st-ok">✓ כל המסות נכונות. אפשר לעבור לגרף.</div>':'';};
+  b.querySelectorAll('[data-cum]').forEach(x=>{x.oninput=()=>{const j=+x.dataset.cum;r.cum[j]=x.value;r.cumFb[j]='';save();paintCum();upd();if(!$('chartWrap').hidden)drawChart();};x.onkeydown=e=>{if(e.key==='Enter')$('cumC').click();};});
+  $('cumC').onclick=()=>{const v=r.cum.map(parseNum),m=S.portions.map(p=>p.mDisp),eq=(a,c)=>Math.abs(a-c)<.0051;
+    r.cumFb=m.map((mi,j)=>{const x=v[j],pv=j?v[j-1]:0,prevBad=j&&!eq(v[j-1],cumMass(j));
+      if(isNaN(x))return 'כתבו מספר.';if(eq(x,cumMass(j+1)))return 'ok';
+      if(j&&eq(x,mi))return 'זו המסה של המנה הזאת בלבד. כמה גרם מלח הוספתם לכוס עד כה?';
+      if(prevBad&&eq(x,pv+mi))return 'החיבור נכון, אבל הוא נשען על הערך בשורה שמעל. תקנו קודם אותה.';
+      return 'כמה גרם מלח הוספתם לכוס עד כה?';});
+    save();paintCum();upd();gCheck();};
+  paintCum();}
 const LIGHT={'--card':'#ffffff','--grid':'#e3e9eb','--muted':'#5b6d72','--ink':'#18282d','--acc':'#19576c'};
 let chHover=null;
 function chartGeom(W,H){const P=pts();const ymaxRaw=Math.max(...P.map(q=>q.y),1000);const step=ymaxRaw>8000?2000:1000;return {P,p:{l:84,r:20,t:48,b:60},xmax:.6,ymax:Math.ceil(ymaxRaw*1.08/step)*step,step,W,H};}
-function paintChart(cv,pal){const c=k=>pal?pal[k]:cssv(k);const g=cv.getContext('2d'),W=cv.width,H=cv.height;const G=chartGeom(W,H),{P,p,xmax,ymax,step}=G;
+function paintChart(cv,pal){const c=k=>pal?pal[k]:cssv(k);const g=cv.getContext('2d'),W=cv.width,H=cv.height;const G=chartGeom(W,H),{P,p,xmax,ymax,step}=G;const mini2=W<700;if(mini2){p.l=74;p.t=16;p.b=52;}
   g.clearRect(0,0,W,H);g.fillStyle=c('--card');g.fillRect(0,0,W,H);
   const X=v=>p.l+v/xmax*(W-p.l-p.r),Y=v=>H-p.b-v/ymax*(H-p.t-p.b);
   g.strokeStyle=c('--grid');g.lineWidth=1;g.font='14px IBM Plex Mono, monospace';g.fillStyle=c('--muted');g.direction='ltr';
   for(let v=0;v<=xmax+1e-9;v+=.1){g.beginPath();g.moveTo(X(v),Y(0));g.lineTo(X(v),Y(ymax));g.stroke();g.textAlign='center';g.fillText(v.toFixed(1),X(v),Y(0)+20);}
   for(let v=0;v<=ymax;v+=step){g.beginPath();g.moveTo(X(0),Y(v));g.lineTo(X(xmax),Y(v));g.stroke();g.textAlign='right';g.fillText(v,X(0)-8,Y(v)+5);}
   g.fillStyle=c('--ink');g.font='600 16px Assistant, Arial';g.textAlign='center';g.direction='rtl';
-  g.fillText('מסת נתרן כלורי שהוספה (g)',X(xmax/2),H-14);g.fillText(S.res.ttl||'',W/2,24);
+  g.fillText('מסת נתרן כלורי שהוספה (g)',X(xmax/2),H-14);if(!mini2)g.fillText(S.res.ttl||'',W/2,24);
   g.save();g.translate(18,Y(ymax/2));g.rotate(-Math.PI/2);g.fillText('מוליכות חשמלית (µS/cm)',0,0);g.restore();
   if(S.res.gtype==='line'){g.strokeStyle=c('--acc');g.lineWidth=2;g.beginPath();P.forEach((q,i)=>i?g.lineTo(X(q.x),Y(q.y)):g.moveTo(X(q.x),Y(q.y)));g.stroke();}
   if(S.res.trend&&S.res.gtype==='scatter'){const F=fit();if(F){const x2=Math.min(xmax,(ymax-F.b)/F.a);g.strokeStyle=c('--muted');g.lineWidth=1.6;g.setLineDash([7,5]);const x1=F.b<0?-F.b/F.a:0;g.beginPath();g.moveTo(X(x1),Y(F.a*x1+F.b));g.lineTo(X(x2),Y(F.a*x2+F.b));g.stroke();g.setLineDash([]);
@@ -769,53 +732,55 @@ function paintChart(cv,pal){const c=k=>pal?pal[k]:cssv(k);const g=cv.getContext(
   if(!pal&&chHover){g.strokeStyle=c('--ink');g.lineWidth=1;g.setLineDash([4,4]);g.beginPath();g.moveTo(chHover.x,Y(0));g.lineTo(chHover.x,Y(ymax));g.moveTo(X(0),chHover.y);g.lineTo(X(xmax),chHover.y);g.stroke();g.setLineDash([]);
     const mx=(chHover.x-p.l)/(W-p.l-p.r)*xmax,my=(H-p.b-chHover.y)/(H-p.t-p.b)*ymax;if(mx>=0&&my>=0){const t=`x = ${mx.toFixed(3)} g   y = ${Math.round(my)} µS/cm`;g.font='600 14px IBM Plex Mono, monospace';g.direction='ltr';const tw=g.measureText(t).width+14;g.fillStyle=c('--card');g.fillRect(p.l+8,p.t+4,tw,24);g.strokeStyle=c('--grid');g.strokeRect(p.l+8,p.t+4,tw,24);g.fillStyle=c('--ink');g.textAlign='left';g.fillText(t,p.l+15,p.t+21);}}
 }
-function drawChart(){const cv=$('chart');if(!cv||cv.closest('[hidden]'))return;paintChart(cv,null);}
+function drawChart(){const cv=$('chart');if(!cv||cv.closest('[hidden]')||!cv.clientWidth)return;if(cv.clientWidth<700){cv.width=560;cv.height=Math.round(560*cv.clientHeight/cv.clientWidth);}else{cv.width=900;cv.height=440;}paintChart(cv,null);}
 function bindChartHover(){const cv=$('chart');if(!cv)return;const pos=e=>{const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return {x:(t.clientX-r.left)/r.width*cv.width,y:(t.clientY-r.top)/r.height*cv.height};};
   cv.onmousemove=e=>{chHover=pos(e);drawChart();};cv.onmouseleave=()=>{chHover=null;drawChart();};cv.ontouchstart=e=>{chHover=pos(e);drawChart();};cv.ontouchmove=e=>{chHover=pos(e);drawChart();};}
-function chartPNG(){if(!gOk())return '';try{const cv=document.createElement('canvas');cv.width=900;cv.height=440;paintChart(cv,LIGHT);return cv.toDataURL('image/png');}catch(e){return '';}}
+function chartPNG(){if(!gOk()||!cumOk())return '';try{const cv=document.createElement('canvas');cv.width=900;cv.height=440;paintChart(cv,LIGHT);return cv.toDataURL('image/png');}catch(e){return '';}}
 
 /* ---------- analysis tab ---------- */
 function ta(id,label,v,extra=''){return `<label class="f" for="${id}">${label}</label>${extra}<textarea id="${id}">${esc(v)}</textarea>`;}
 function renderAna(){const b=$('anaBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
   const a=S.ana;
   b.innerHTML=(S.staleAna?`<div class="card"><div class="need">⚠ התוצאות השתנו מאז שכתבתם את הניתוח. עברו על התשובות.<br><button class="btn sm" id="unstale" style="margin-top:6px">עדכנתי את הניתוח לפי התוצאות החדשות</button></div></div>`:'')+
-  `<div class="card"><h2>ניתוח התוצאות</h2><p>ככל שמסת הנתרן הכלורי שהוספה גדלה, המוליכות החשמלית:</p><div class="row">${[['up','עולה'],['down','יורדת'],['same','לא משתנה']].map(([k,t])=>`<button class="chip" data-dir="${k}" aria-pressed="${a.dir===k}">${t}</button>`).join('')}</div><div id="dirFb"></div>
-   ${ta('trend','תארו את המגמה בגרף במשפט "ככל ש… כך…". האם השינוי דומה בכל תוספת?',a.trend)}</div>
+  split(`<div class="card"><h2>ניתוח התוצאות</h2><p>ככל שמסת הנתרן הכלורי שהוספה גדלה, המוליכות החשמלית:</p><div class="row">${[['up','עולה'],['down','יורדת'],['same','לא משתנה']].map(([k,t])=>`<button class="chip" data-dir="${k}" aria-pressed="${a.dir===k}">${t}</button>`).join('')}</div><div id="dirFb"></div>
+   ${ta('trend','תארו את המגמה בגרף במשפט "ככל ש… כך…". האם השינוי דומה בכל תוספת?',a.trend)}
+   ${hasPred()?ta('apred',`לפני מנה 4 חזיתם ${L(S.bench.pred+' µS/cm')}, ונרשם ${L(fmtRec(recOf(4))+' µS/cm')}. על מה התבסס החיזוי שלכם, ומה מסביר את ההבדל או את הקרבה?`,a.pred):''}</div>
   <div class="card"><h2>הסבר התוצאות ומסקנות</h2>${ta('expl','הסבירו את התוצאות ברמת החלקיקים: אילו חלקיקים יש בתמיסה אחרי כל תוספת מלח, ומה מקיף אותם? מה צריך להיות בתמיסה כדי שתוליך זרם חשמלי? מה משתנה בתמיסה כשמוסיפים עוד מלח לאותו נפח מים?',a.expl)}
    ${ta('concl','מסקנה: מה התשובה לשאלת החקר? האם ההשערה שלכם התאימה לתוצאות? במה צדקתם, ובמה הופתעתם? האם המסקנה מתאימה לכל התוצאות שמדדתם?',a.concl,`<p class="small muted">ההשערה שלכם: ${GN[S.hyp.g]||'—'}, כי ${esc(why())}</p>`)}
-   <div class="need" id="anaNeed"></div><button class="btn full pulse" data-go="disc">המשך לדיון מסכם</button></div>`;
+   <div class="need" id="anaNeed"></div><button class="btn full pulse" data-go="disc">המשך לדיון מסכם</button></div>`,['chart','table','obs']);
   const upd=()=>{$('anaNeed').innerHTML=anaDone()?'':'⚠ כדי להשלים, ענו על כל הסעיפים.';renderTabs();};
   if($('unstale'))$('unstale').onclick=()=>{S.staleAna=false;save();renderAna();};
   b.querySelectorAll('[data-dir]').forEach(c=>c.onclick=()=>{a.dir=c.dataset.dir;save();renderAna();});
   $('dirFb').innerHTML=!a.dir?'':`<div class="status st-info">איזו מגמה רואים במדידות שלכם? בתיאור המגמה הצביעו על המדידות שתומכות בה. האם זמני הרישום או תחום החיישן יכולים להסביר נקודות חריגות?${anySat()?' שימו לב: חלק מהקריאות נרשמו מעל תחום המדידה.':''}</div>`;
   ['trend','expl','concl'].forEach(k=>$(k).oninput=e=>{a[k]=e.target.value;save();upd();});
-  upd();}
+  if($('apred'))$('apred').oninput=e=>{a.pred=e.target.value;save();upd();};
+  upd();drawPanel();}
 
 /* ---------- discussion ---------- */
 function renderDisc(){const b=$('discBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
   const d=S.disc;
   b.innerHTML=(S.staleDisc?`<div class="card"><div class="need">⚠ התוצאות השתנו מאז שכתבתם את הדיון. עברו על התשובות.<br><button class="btn sm" id="unstale" style="margin-top:6px">עדכנתי את הדיון לפי התוצאות החדשות</button></div></div>`:'')+
-  `<div class="card"><h2>דיון מסכם</h2><p class="small">כך רשמתם את המדידות:</p><div class="tablewrap" style="max-height:none"><table><thead><tr><th>מנה</th><th>מסה <span class="ltr">(g)</span></th><th>מוליכות <span class="ltr">(µS/cm)</span></th><th>זמן מההוספה <span class="ltr">(s)</span></th></tr></thead><tbody>
-   ${[0,1,2,3,4,5].map(i=>{const r=recOf(i);return `<tr><td>${i?i:'מים'}</td><td class="num">${i?f2(S.portions[i-1].mDisp):'0'}</td><td class="num">${recCell(r)}</td><td class="num">${r?r.dt:''}</td></tr>`;}).join('')}</tbody></table></div>
-   ${ta('derr','התייחסו למקורות שגיאה ולמגבלות הניסוי. לכל מקור שגיאה, הסבירו כיצד הוא משפיע על התוצאות. אילו מקורות שגיאה ייחודיים לניסוי הזה, מעבר לדיוק הכלים? האם הרגע שבו רשמתם את המוליכות יכול היה להשפיע? כמה פעמים מדדתם כל נקודה, ומה זה אומר על התוצאות?',d.err)}
-   <h3 style="margin-top:16px">השוואה לספרות</h3><p class="small">בטבלה מוצגות לצד התוצאות שלכם המוליכויות של תמיסות נתרן כלורי באותן מסות ב־${L('100 mL')} מים, לפי ערכים מהספרות ב־${L('25 °C')}.</p>
-   <div class="tablewrap" style="max-height:none"><table><thead><tr><th>מסה מצטברת <span class="ltr">(g)</span></th><th>המוליכות שמדדתם <span class="ltr">(µS/cm)</span></th><th>ערך בספרות <span class="ltr">(µS/cm)</span></th></tr></thead><tbody>${litRows().map(([m,r,k])=>`<tr><td class="num">${f2(m)}</td><td class="num">${recCell(r)}</td><td class="num">${k}</td></tr>`).join('')}</tbody></table></div>
+  split(`<div class="card"><h2>דיון מסכם</h2>
+   ${ta('derr','התייחסו למקורות שגיאה ולמגבלות הניסוי. אילו מקורות שגיאה ייחודיים לניסוי הזה, מעבר לדיוק הכלים? האם הרגע שבו רשמתם את המוליכות יכול היה להשפיע? כמה פעמים מדדתם כל נקודה, ומה זה אומר על התוצאות?',d.err)}
+   <h3 style="margin-top:16px">השוואה לספרות</h3><p class="small">בטבלה מוצגות לצד התוצאות שלכם המוליכויות של תמיסות נתרן כלורי באותן מסות ב־100 מ״ל מים, לפי ערכים מהספרות ב־${L('25 °C')}.</p>
+   <div class="tablewrap" style="max-height:none"><table><thead><tr><th>מסה מצטברת <span class="ltr">(g)</span></th><th>המוליכות שמדדתם <span class="ltr">(µS/cm)</span></th><th>ערך בספרות <span class="ltr">(µS/cm)</span></th></tr></thead><tbody>${litRows().map(([m,r,k])=>`<tr><td class="num">${cumOk()?f2(m):'?'}</td><td class="num">${recCell(r)}</td><td class="num">${k}</td></tr>`).join('')}</tbody></table></div>
    ${ta('dlit','השוו את התוצאות שלכם לערכים בספרות. האם יש פער? אם יש, הציעו הסברים אפשריים, וכתבו איך הייתם בודקים אחד מהם.',d.lit)}
-   <div class="need" id="discNeed"></div><button class="btn full pulse" data-go="q">המשך לשאלות לניסוי (רשות)</button><button class="btn sec full" data-go="sub" style="margin-top:8px">דילוג להגשה</button></div>`;
+   <div class="need" id="discNeed"></div><button class="btn full pulse" data-go="q">המשך לשאלות לניסוי (רשות)</button><button class="btn sec full" data-go="sub" style="margin-top:8px">דילוג להגשה</button></div>`,['run','table']);
   const upd=()=>{$('discNeed').innerHTML=discDone()?'':'⚠ כדי להשלים, כתבו את הדיון המסכם.';renderTabs();};
   if($('unstale'))$('unstale').onclick=()=>{S.staleDisc=false;save();renderDisc();};
-  $('derr').oninput=e=>{d.err=e.target.value;save();upd();};$('dlit').oninput=e=>{d.lit=e.target.value;save();upd();};upd();}
+  $('derr').oninput=e=>{d.err=e.target.value;save();upd();};$('dlit').oninput=e=>{d.lit=e.target.value;save();upd();};upd();drawPanel();}
 
 /* ---------- experiment questions (optional) ---------- */
+const NDOK='✓ נכון, אי אפשר לקבוע זאת מהמדידות שלכם. כתבו למה, ומה הייתם צריכים למדוד כדי לענות.';
 function renderQ(){const b=$('qBox');if(S.phase!=='done'){b.innerHTML=needExp();return;}
   const q=S.q;
-  b.innerHTML=`<div class="card"><h2>שאלות לניסוי</h2><div class="status st-info">השאלות האלה הן רשות – ענו עליהן לפי הנחיית המורה. הן אינן נדרשות כדי להגיש את הדו״ח. בדו״ח הן מופיעות בפרק "שאלות לניסוי".</div></div>
+  b.innerHTML=split(`<div class="card"><h2>שאלות לניסוי</h2><div class="status st-info">השאלות האלה הן רשות – ענו עליהן לפי הנחיית המורה. הן אינן נדרשות כדי להגיש את הדו״ח. בדו״ח הן מופיעות בפרק "שאלות לניסוי".</div></div>
   <div class="card">${ta('q1','1. המוליכות של המים המזוקקים הייתה נמוכה מאוד, כמעט 0. הסבירו ברמת החלקיקים למה.',q.q1)}
    ${ta('q2',`2. נתרן כלורי מוצק, ${NACL}, לא מוליך חשמל, אבל תמיסה שלו מוליכה. הסבירו את ההבדל ברמת החלקיקים.`,q.q2)}
    ${ta('q3','3. למה השתמשנו בניסוי במים מזוקקים ולא במי ברז? תארו איך ייראה הגרף אם נשתמש במי ברז, בהשוואה לגרף שלכם, ונמקו.',q.q3)}</div>
   <div class="card"><p>4. חוזרים על הניסוי עם סוכר, ${L('C<sub>12</sub>H<sub>22</sub>O<sub>11(s)</sub>')}, במקום נתרן כלורי. איזה גרף יתקבל?</p>${gpick('q4g',q.q4g,'מסת הסוכר')}${ta('q4','נמקו.',q.q4)}</div>
-  <div class="card"><p>5. חוזרים על הניסוי עם אותן מנות של נתרן כלורי, אבל ב־${L('200 mL')} מים מזוקקים. המוליכות אחרי הוספת ${L('0.5 g')} תהיה:</p>
-   <div class="row">${[['hi','גבוהה מזו שמדדתם'],['lo','נמוכה ממנה'],['eq','שווה לה']].map(([k,t])=>`<button class="chip" data-q5="${k}" aria-pressed="${q.q5c===k}">${t}</button>`).join('')}</div>${ta('q5','נמקו.',q.q5)}</div>
+  <div class="card"><p>5. מכינים שתי תמיסות. באחת ממיסים 0.5 גרם נתרן כלורי ב־100 מ״ל מים מזוקקים, ובשנייה ממיסים אותה מסה ב־200 מ״ל מים מזוקקים. מודדים את שתיהן אחרי שכל המלח התמוסס והקריאה התייצבה. המוליכות של התמיסה ב־200 מ״ל תהיה:</p>
+   <div class="row">${[['hi','גבוהה מזו של התמיסה ב־100 מ״ל'],['lo','נמוכה ממנה'],['eq','שווה לה']].map(([k,t])=>`<button class="chip" data-q5="${k}" aria-pressed="${q.q5c===k}">${t}</button>`).join('')}</div>${ta('q5','נמקו.',q.q5)}</div>
   <div class="card"><p>6. שלוש קבוצות הסבירו למה המוליכות עלתה כשהוסיפו עוד מלח:</p>
    <p><b>קבוצה א׳:</b> "במלח יש אלקטרונים חופשיים. כשמוסיפים עוד מלח, יש יותר אלקטרונים שנעים בתמיסה, ולכן המוליכות עולה."</p>
    <p><b>קבוצה ב׳:</b> "ככל שמוסיפים מלח, באותו נפח מים יש יותר יונים חופשיים לנוע, ולכן המוליכות עולה."</p>
@@ -824,60 +789,74 @@ function renderQ(){const b=$('qBox');if(S.phase!=='done'){b.innerHTML=needExp();
    ${ta('q6','איזו תוצאה או תצפית שלכם תומכת בהסבר שבחרתם? מה שגוי בכל אחד משני ההסברים האחרים?',q.q6)}</div>
   <div class="card"><h3>שאלות אתגר – לחשיבה נוספת</h3>
    ${ta('q7','7. חשבו בכמה עלתה המוליכות בכל תוספת. האם העלייה קבועה? הציעו סיבה לסטיות, והתבססו על התצפיות שלכם.',q.q7)}
-   <p style="margin-top:12px">8. בתחום שבחרתם החיישן מודד עד ${L('20000 µS/cm')}. העריכו בעזרת הגרף שלכם עד איזו מסה כוללת של נתרן כלורי אפשר להמשיך להוסיף ולמדוד בתחום הזה.</p>
-   <div class="row"><input class="num" id="q8" value="${esc(q.q8)}"><span>${L('g')}</span><button class="btn sm" id="q8c">בדיקה</button></div><div id="q8fb">${q.q8ok?'<div class="status st-ok">✓ סביר לפי הנתונים שלכם</div>':''}</div>${ta('q8how','הסבירו איך הערכתם.',q.q8how)}
+   <p style="margin-top:12px">8. ${q8Lead()} עד איזו מסה כוללת של נתרן כלורי אפשר להוסיף ל־100 מ״ל מים, כך שהקריאה עדיין תהיה בתחום הזה? העריכו בעזרת הגרף שלכם. אם המדידות שלכם לא מספיקות לכך, סמנו זאת.</p>
+   <div class="row"><input class="num" id="q8" ${q.q8nd?'disabled':''} value="${esc(q.q8)}"><span>${L('g')}</span><button class="chip" id="q8nd" aria-pressed="${q.q8nd}">לא ניתן לקבוע מהנתונים שהתקבלו</button><button class="btn sm" id="q8c">בדיקה</button></div><div id="q8fb">${q.q8ok?`<div class="status st-ok">${q.q8nd?NDOK:'✓ סביר לפי הנתונים שלכם'}</div>`:''}</div>${ta('q8how','הסבירו איך הערכתם, או למה אי אפשר להעריך.',q.q8how)}
    ${ta('q9','9. מחממים את התמיסה שבסוף הניסוי. נבאו מה יקרה למוליכות, ונמקו ברמת החלקיקים.',q.q9)}<div id="q9fb"></div>
-   <p style="margin-top:12px">10. לכוס עם ${L('100 mL')} מים מזוקקים הוסיפו כמות לא ידועה של נתרן כלורי. המוליכות שנמדדה באותו חיישן הייתה ${L('4000 µS/cm')}. מצאו בעזרת הגרף שלכם כמה גרם נתרן כלורי הוסיפו לכוס.</p>
-   <div class="row"><input class="num" id="q10" value="${esc(q.q10)}"><span>${L('g')}</span><button class="btn sm" id="q10c">בדיקה</button></div><div id="q10fb">${q.q10ok?'<div class="status st-ok">✓ מתאים לגרף שלכם</div>':''}</div>${ta('q10how','תארו איך מצאתם.',q.q10how)}
-   <button class="btn full pulse" data-go="sub" style="margin-top:10px">המשך להגשה</button></div>`;
+   <p style="margin-top:12px">10. לכוס עם 100 מ״ל מים מזוקקים הוסיפו כמות לא ידועה של נתרן כלורי. המוליכות נמדדה באותו חיישן, בתחום של עד ${L('20000 µS/cm')}, והייתה ${L('4000 µS/cm')}. מצאו בעזרת הגרף שלכם כמה גרם נתרן כלורי הוסיפו לכוס. אם המדידות שלכם לא מספיקות לכך, סמנו זאת.</p>
+   <div class="row"><input class="num" id="q10" ${q.q10nd?'disabled':''} value="${esc(q.q10)}"><span>${L('g')}</span><button class="chip" id="q10nd" aria-pressed="${q.q10nd}">לא ניתן לקבוע מהנתונים שהתקבלו</button><button class="btn sm" id="q10c">בדיקה</button></div><div id="q10fb">${q.q10ok?`<div class="status st-ok">${q.q10nd?NDOK:'✓ מתאים לגרף שלכם'}</div>`:''}</div>${ta('q10how','תארו איך מצאתם, או הסבירו למה אי אפשר.',q.q10how)}
+   <button class="btn full pulse" data-go="sub" style="margin-top:10px">המשך להגשה</button></div>`,['chart','table','obs']);
   const upd=()=>renderTabs();
   const q9fb=()=>{$('q9fb').innerHTML=filled(q.q9)?`<div class="status st-info">שימו לב: חיישני המוליכות שבהם אנחנו משתמשים מתקנים את הקריאה לטמפרטורה של ${L('25 °C')}. לכן בניסוי אמיתי לא נראה כמעט שינוי בקריאה כשמחממים. כשתלמידים בחמד״ע ניסו זאת, החיישן אפילו תיקן יותר מדי, והקריאה ירדה מעט ככל שהטמפרטורה עלתה. השאלה עוסקת במוליכות עצמה, כלומר במה שקורה ליונים בתמיסה.</div>`:'';};
   ['q1','q2','q3','q4','q5','q6','q7','q8how','q9','q10how'].forEach(k=>$(k).oninput=e=>{q[k]=e.target.value;save();upd();if(k==='q9')q9fb();});
-  q9fb();
+  q9fb();drawPanel();
   b.querySelectorAll('[data-q4g]').forEach(c=>c.onclick=()=>{q.q4g=c.dataset.q4g;b.querySelectorAll('[data-q4g]').forEach(x=>x.setAttribute('aria-pressed',x===c));save();upd();});
   b.querySelectorAll('[data-q5]').forEach(c=>c.onclick=()=>{q.q5c=c.dataset.q5;b.querySelectorAll('[data-q5]').forEach(x=>x.setAttribute('aria-pressed',x===c));save();upd();});
   b.querySelectorAll('[data-q6]').forEach(c=>c.onclick=()=>{q.q6g=c.dataset.q6;b.querySelectorAll('[data-q6]').forEach(x=>x.setAttribute('aria-pressed',x===c));save();upd();});
-  $('q8c').onclick=()=>{q.q8=$('q8').value;const x=parseNum(q.q8),lim=q8Limit(),P=pts(),sn=satNote(P.slice(-3));
-    if(lim){q.q8ok=false;$('q8fb').innerHTML=`<div class="status st-info">${lim}${sn}</div>`;save();upd();return;}
-    const est=extrapMax();q.q8ok=!isNaN(x)&&x>est*.8&&x<est*1.25;
-    $('q8fb').innerHTML=q.q8ok?`<div class="status st-ok">✓ סביר לפי הנתונים שלכם.${sn}</div>`:`<div class="status st-warn">${isNaN(x)?'כתבו מספר.':'בדקו שוב. בכמה עולה המוליכות בכל '+L('0.1 g')+' בתוספות האחרונות? כמה חסר עד '+L('20000 µS/cm')+'?'+sn}</div>`;save();upd();};
-  $('q10c').onclick=()=>{q.q10=$('q10').value;const x=parseNum(q.q10),lim=q10Limit();
-    if(lim){q.q10ok=false;$('q10fb').innerHTML=`<div class="status st-info">${lim}</div>`;save();upd();return;}
-    const m=interpMass(4000),sn=satNote(q10Seg());q.q10ok=!isNaN(x)&&!isNaN(m)&&Math.abs(x-m)<=.015;
-    $('q10fb').innerHTML=q.q10ok?`<div class="status st-ok">✓ מתאים לגרף שלכם.${sn}</div>`:`<div class="status st-warn">${isNaN(x)?'כתבו מספר.':'בדקו שוב. בין אילו שתי נקודות בגרף נמצא '+L('4000 µS/cm')+'? היכן בערך ביניהן?'+sn}</div>`;save();upd();};
+  const fbk=(k,cls,t)=>{$(k+'fb').innerHTML=t?`<div class="status st-${cls}">${t}</div>`:'';};
+  for(const k of ['q8','q10']){
+    $(k).oninput=e=>{q[k]=e.target.value;q[k+'ok']=false;fbk(k);save();upd();};
+    $(k).onkeydown=e=>{if(e.key==='Enter')$(k+'c').click();};
+    $(k+'nd').onclick=()=>{q[k+'nd']=!q[k+'nd'];q[k+'ok']=false;$(k+'nd').setAttribute('aria-pressed',q[k+'nd']);$(k).disabled=q[k+'nd'];fbk(k);save();upd();};}
+  $('q8c').onclick=()=>{const x=parseNum(q.q8),lim=!!q8Limit(),sn=satNote(pts().slice(-3)),est=extrapMax();
+    q.q8ok=q.q8nd?lim:!lim&&x>est*.8&&x<est*1.25;
+    if(q.q8ok)fbk('q8','ok',q.q8nd?NDOK:'✓ סביר לפי הנתונים שלכם.'+sn);
+    else if(q.q8nd)fbk('q8','warn','בדקו שוב. איך השתנתה המוליכות בתוספות האחרונות? האם אפשר להמשיך את המגמה הזאת?');
+    else if(isNaN(x))fbk('q8','warn','כתבו מספר, או סמנו שאי אפשר לקבוע.');
+    else if(lim)fbk('q8','warn','הסתכלו על המדידות האחרונות שלכם. איך השתנתה המוליכות ביניהן? האם אפשר להסתמך עליהן כדי להגיע למספר הזה?');
+    else fbk('q8','warn','בדקו שוב. בכמה עולה המוליכות בכל 0.1 גרם בתוספות האחרונות? כמה חסר עד '+L('20000 µS/cm')+'?'+sn);save();upd();};
+  $('q10c').onclick=()=>{const x=parseNum(q.q10),lim=!!q10Limit(),m=interpMass(4000),sn=satNote(q10Seg());
+    q.q10ok=q.q10nd?lim:!lim&&Math.abs(x-m)<=.015;
+    if(q.q10ok)fbk('q10','ok',q.q10nd?NDOK:'✓ מתאים לגרף שלכם.'+sn);
+    else if(q.q10nd)fbk('q10','warn','בדקו שוב. האם יש בגרף שלכם נקודה מתחת ל־'+L('4000 µS/cm')+' ונקודה מעליו?');
+    else if(isNaN(x))fbk('q10','warn','כתבו מספר, או סמנו שאי אפשר לקבוע.');
+    else if(lim)fbk('q10','warn','מהו טווח המוליכויות שרשמתם? האם '+L('4000 µS/cm')+' נמצא בתוכו?');
+    else fbk('q10','warn','בדקו שוב. בין אילו שתי נקודות בגרף נמצא '+L('4000 µS/cm')+'? היכן בערך ביניהן?'+sn);save();upd();};
 }
 
 /* ---------- submission ---------- */
 const MISS='<span style="color:#c00;font-weight:bold">חסר</span>';
 const OPT='<span style="color:#888">לא נענתה</span>';
-const M=v=>filled(v)?esc(v):MISS;
-const O=v=>filled(v)?esc(v):OPT;
+/* numbers with units typed by the student read left to right */
+const num=t=>esc(t).replace(/\n/g,'<br>').replace(/\d[\d.,]*(?:\s?[–-]\s?\d[\d.,]*)?\s?(?:[µμ]S\/cm|°C|mL|g)(?![A-Za-z])/g,m=>L(m));
+const M=v=>filled(v)?num(v):MISS;
+const O=v=>filled(v)?num(v):OPT;
+const GTX={a:'המוליכות תעלה, אבל בכל תוספת פחות מבקודמת',b:'המוליכות תעלה באותה מידה בכל תוספת',c:'המוליכות לא תשתנה'};
 function reportHTML(){const a=S.ana,d=S.disc,r=S.res,e=S.eq,q=S.q,P=pts(),tb='border="1" cellpadding="5" style="border-collapse:collapse;border:1px solid #888"';
   const td=s=>`<td style="border:1px solid #888;padding:5px">${s}</td>`,th=s=>`<th style="border:1px solid #888;padding:5px;background:#eee">${s}</th>`;
   const eqHTML=e.ok?`<p dir="ltr" style="text-align:center">NaCl<sub>${e.s1}</sub> →<sup>H<sub>2</sub>O(l)</sup> Na<sup>${e.c2}</sup><sub>${e.s2}</sub> + Cl<sup>${e.c3}</sup><sub>${e.s3}</sub></p>${e.revealed?'<p><i>התלמיד/ה ביקש/ה לראות את הניסוח הנכון.</i></p>':''}`:`<p>ניסוח תהליך ההמסה: ${MISS}</p>`;
   const varN=k=>(VARS.find(v=>v[0]===k)||[,''])[1];
   const cst=r.consts.length?r.consts.map(k=>CONSTS.find(c=>c[0]===k)[1]).join(', '):MISS;
-  const anyQ=['q1','q2','q3','q4','q4g','q5','q5c','q6','q6g','q7','q8','q8how','q9','q10','q10how'].some(k=>filled(q[k]));
+  const anyQ=['q1','q2','q3','q4','q4g','q5','q5c','q6','q6g','q7','q8','q8how','q9','q10','q10how'].some(k=>filled(q[k]))||q.q8nd||q.q10nd;
   return `<div dir="rtl"><h1>מוליכות בתמיסה – דו״ח מעבדה ברמה 1</h1><p><b>מגיש/ה:</b> ${M(S.name)}${S.school?' · '+esc(S.school):''}</p><p><i>הנתונים נלקחו מהמעבדה הווירטואלית.</i></p>
-  <h2>פסקת פתיחה</h2><p><b>שאלת החקר:</b> ${M(r.rq)}</p><p><b>השערה:</b> ${S.hyp.g?GN[S.hyp.g]+', כי ':''}${M(why())}</p>
+  <h2>פסקת פתיחה</h2><p><b>שאלת החקר:</b> ${M(r.rq)}</p><p><b>השערה:</b> ${S.hyp.g?'ככל שמוסיפים עוד נתרן כלורי, '+GTX[S.hyp.g]+' ('+GN[S.hyp.g]+'), כי ':''}${M(why())}</p>
   <p><b>משתנה בלתי תלוי:</b> ${r.iv?varN(r.iv):MISS}. <b>משתנה תלוי:</b> ${r.dv?varN(r.dv):MISS}.</p><p><b>גורמים קבועים:</b> ${cst}.</p>
   <h2>תצפיות ופרשנות</h2><table ${tb} width="640"><colgroup><col width="100"><col width="270"><col width="270"></colgroup><tr>${th('מערכת')}${th('תצפיות')}${th('פרשנות')}</tr>
   ${[['before','לפני הניסוי'],['during','במהלך הניסוי'],['after','אחרי הניסוי']].map(([k,n])=>`<tr>${td('<b>'+n+'</b>')}${td(M(S.obs[k]))}${td(M(S.interp[k]))}</tr>`).join('')}</table>${eqHTML}
   <h2>תוצאות</h2><p><b>${M(r.ttl)}</b></p><table ${tb} width="560"><colgroup><col width="180"><col width="200"><col width="180"></colgroup><tr>${th('מסת נתרן כלורי שהוספה ('+L('g')+')')}${th('מוליכות חשמלית ('+L('µS/cm')+')')}${th('תחום החיישן ('+L('µS/cm')+')')}</tr>
-  ${P.map(p=>`<tr>${td(f2(p.x))}${td(fmtRec(p.r)+(p.sat?' ('+SATT+')':''))}${td(p.r.range?L(rngTxt(p.r)):'לא ידוע')}</tr>`).join('')}</table>
+  ${P.map(p=>`<tr>${td(p.x===0||cumOk()?f2(p.x):MISS)}${td(fmtRec(p.r)+(p.sat?' ('+SATT+')':''))}${td(p.r.range?L(rngTxt(p.r)):'לא ידוע')}</tr>`).join('')}</table>
   ${(()=>{const u=chartPNG();return u?`<p><img src="${u}" width="600" height="293" alt="גרף פיזור: המוליכות החשמלית כתלות במסת הנתרן הכלורי שהוספה"></p>`:`<p><b>גרף:</b> ${MISS}</p>`;})()}
   ${r.trend?(()=>{const F=fit();return F?`<p><b>קו מגמה:</b> ${L(fitTxt(F))}. <b>הנימוק:</b> ${M(r.trendWhy)}</p>`:'';})():''}
-  <h2>ניתוח התוצאות</h2><p>ככל שמסת הנתרן הכלורי שהוספה גדלה, המוליכות החשמלית ${a.dir?({up:'עולה',down:'יורדת',same:'לא משתנה'})[a.dir]:MISS}. ${M(a.trend)}</p>
+  <h2>ניתוח התוצאות</h2><p>${a.dir&&filled(a.trend)?'':`ככל שמסת הנתרן הכלורי שהוספה גדלה, המוליכות החשמלית ${a.dir?({up:'עולה',down:'יורדת',same:'לא משתנה'})[a.dir]:MISS}. `}${M(a.trend)}</p>${hasPred()?`<p><b>חיזוי לפני מנה 4:</b> ${L(S.bench.pred+' µS/cm')}. <b>הערך שנרשם:</b> ${L(fmtRec(recOf(4))+' µS/cm')}. ${M(a.pred)}</p>`:''}
   <h2>הסבר התוצאות</h2><p>${M(a.expl)}</p>
   <h2>מסקנות</h2><p>${M(a.concl)}</p>
-  <h2>דיון מסכם</h2><p>${M(d.err)}</p><p><b>השוואה לספרות:</b></p><table ${tb} width="560"><colgroup><col width="180"><col width="200"><col width="180"></colgroup><tr>${th('מסה מצטברת ('+L('g')+')')}${th('המוליכות שמדדנו ('+L('µS/cm')+')')}${th('ערך בספרות, '+L('25 °C')+' ('+L('µS/cm')+')')}</tr>${litRows().map(([m,r,k])=>`<tr>${td(f2(m))}${td(r?fmtRec(r)+(r.sat?' ('+SATT+')':''):'')}${td(k)}</tr>`).join('')}</table><p>${M(d.lit)}</p>
+  <h2>דיון מסכם</h2><p>${M(d.err)}</p><p><b>השוואה לספרות:</b></p><table ${tb} width="560"><colgroup><col width="180"><col width="200"><col width="180"></colgroup><tr>${th('מסה מצטברת ('+L('g')+')')}${th('המוליכות שמדדנו ('+L('µS/cm')+')')}${th('ערך בספרות, '+L('25 °C')+' ('+L('µS/cm')+')')}</tr>${litRows().map(([m,r,k])=>`<tr>${td(cumOk()?f2(m):MISS)}${td(r?fmtRec(r)+(r.sat?' ('+SATT+')':''):'')}${td(k)}</tr>`).join('')}</table><p>${M(d.lit)}</p>
   <h2>שאלות לניסוי</h2>${anyQ?'':'<p style="color:#888">שאלות רשות – לא נענו.</p>'}
-  ${anyQ?`<p><b>1.</b> ${O(q.q1)}</p><p><b>2.</b> ${O(q.q2)}</p><p><b>3.</b> ${O(q.q3)}</p>
-  <p><b>4.</b> ${q.q4g?GN[q.q4g]+'. ':OPT+'. '}${O(q.q4)}</p><p><b>5.</b> ${q.q5c?({hi:'גבוהה יותר',lo:'נמוכה יותר',eq:'שווה'})[q.q5c]+'. ':OPT+'. '}${O(q.q5)}</p>
-  <p><b>6.</b> ${q.q6g?'ההסבר של '+({a:'קבוצה א׳',b:'קבוצה ב׳',c:'קבוצה ג׳'})[q.q6g]+'. ':OPT+'. '}${O(q.q6)}</p><p><b>7.</b> ${O(q.q7)}</p>
-  <p><b>8.</b> ${filled(q.q8)?'עד כ־'+esc(q.q8)+' g. ':OPT+'. '}${O(q.q8how)}</p><p><b>9.</b> ${O(q.q9)}</p><p><b>10.</b> ${filled(q.q10)?'כ־'+esc(q.q10)+' g. ':OPT+'. '}${O(q.q10how)}</p>`:''}</div>`;}
+  ${anyQ?`<p><b>1. למה המוליכות של המים המזוקקים כמעט 0?</b><br>${O(q.q1)}</p><p><b>2. למה נתרן כלורי מוצק לא מוליך חשמל, ותמיסה שלו מוליכה?</b><br>${O(q.q2)}</p><p><b>3. למה השתמשנו במים מזוקקים ולא במי ברז, ואיך היה נראה הגרף עם מי ברז?</b><br>${O(q.q3)}</p>
+  <p><b>4. איזה גרף יתקבל עם סוכר במקום נתרן כלורי?</b><br>${q.q4g?GTX[q.q4g]+' ('+GN[q.q4g]+'). ':OPT+'. '}${O(q.q4)}</p><p><b>5. אותה מסת מלח ב־200 מ״ל מים במקום ב־100 מ״ל: מה תהיה המוליכות?</b><br>${q.q5c?({hi:'גבוהה יותר',lo:'נמוכה יותר',eq:'שווה'})[q.q5c]+'. ':OPT+'. '}${O(q.q5)}</p>
+  <p><b>6. איזו קבוצה הסבירה נכון למה המוליכות עלתה, ומה שגוי בהסברים האחרים?</b><br>${q.q6g?'ההסבר של '+({a:'קבוצה א׳',b:'קבוצה ב׳',c:'קבוצה ג׳'})[q.q6g]+'. ':OPT+'. '}${O(q.q6)}</p><p><b>7. בכמה עלתה המוליכות בכל תוספת, והאם העלייה קבועה?</b><br>${O(q.q7)}</p>
+  <p><b>8. עד איזו מסת מלח אפשר למדוד בתחום של עד ${L('20000 µS/cm')}?</b><br>${q.q8nd?'לא ניתן לקבוע מהנתונים שהתקבלו. ':filled(q.q8)?'עד כ־'+esc(q.q8)+' גרם. ':OPT+'. '}${O(q.q8how)}</p><p><b>9. מה יקרה למוליכות כשמחממים את התמיסה?</b><br>${O(q.q9)}</p><p><b>10. כמה גרם מלח יש בתמיסה שהמוליכות שלה ${L('4000 µS/cm')}?</b><br>${q.q10nd?'לא ניתן לקבוע מהנתונים שהתקבלו. ':filled(q.q10)?'כ־'+esc(q.q10)+' גרם. ':OPT+'. '}${O(q.q10how)}</p>`:''}</div>`;}
 function wordify(html){
-  html=html.replace(/<span class="ltr">/g,'<span dir="ltr" style="direction:ltr;unicode-bidi:embed">');
+  html=html.replace(/<span class="ltr">((?:(?!<span)[\s\S])*?)<\/span>/g,'\u200E$1\u200E');
   html=html.replace(/<(p|h1|h2|h3|td|th|li)(?![^>]*\bdir=)([^>]*)>/g,(m,t,rest)=>{const st=/style="/.test(rest)?rest.replace(/style="/,'style="direction:rtl;text-align:right;'):rest+' style="direction:rtl;text-align:right"';return `<${t} dir="rtl"${st}>`;});
   html=html.replace(/<table(?![^>]*\bdir=)/g,'<table dir="rtl"');
   return `<div dir="rtl" style="direction:rtl">${html}</div>`;}
@@ -893,16 +872,293 @@ ${(()=>{const F=[['הסבר התוצאות',S.ana.expl,'ana'],['מסקנות',S.
     return F.length?`<div class="status st-warn">תשובות קצרות מאוד – האם הן מלאות? ${F.map(x=>`<a href="#" data-tab="${x[2]}">${x[0]}</a>`).join(', ')}. אפשר להגיש גם כך.</div>`:'';})()}
   <ol class="steps"><li>לחצו על "העתקת הדו״ח".</li><li>פתחו את המקום שבו אתם מגישים (מסמך Word, מטלה או דוא״ל).</li><li>הדביקו ושלחו.</li></ol>
   <button class="btn full pulse" id="copy">העתקת הדו״ח</button><div id="copyFb"></div>
-  <p class="small muted">הגרף נכלל בדו״ח המועתק. אם הוא לא מופיע אחרי ההדבקה, העתיקו אותו בנפרד:</p><button class="btn sec sm" id="copyImg" ${gOk()?'':'disabled'}>העתקת הגרף כתמונה</button><div id="imgFb"></div>
+  <p class="small muted">הגרף נכלל בדו״ח המועתק. אם הוא לא מופיע אחרי ההדבקה, העתיקו אותו בנפרד:</p><button class="btn sec sm" id="copyImg" ${gOk()&&cumOk()?'':'disabled'}>העתקת הגרף כתמונה</button><div id="imgFb"></div>
   <details><summary>הצגת הדו״ח</summary><div class="report" id="rep">${reportHTML()}</div></details></div>`;
   $('copyImg').onclick=async()=>{try{const u=chartPNG();const blob=await (await fetch(u)).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('imgFb').innerHTML='<div class="status st-ok">✓ הגרף הועתק. הדביקו אותו בדו״ח.</div>';}
     catch(e){$('imgFb').innerHTML='<div class="status st-warn">הדפדפן לא אפשר להעתיק את התמונה. פתחו את "הצגת הדו״ח", לחצו על הגרף בלחצן הימני ובחרו "העתקת תמונה".</div>';}};
   $('copy').onclick=()=>{copying=true;let ok=false;try{ok=document.execCommand('copy');}catch(e){}copying=false;
     $('copyFb').innerHTML=ok?'<div class="status st-ok">✓ הדו״ח הועתק. הדביקו אותו במקום ההגשה.</div>':'<div class="status st-warn">ההעתקה האוטומטית לא עבדה. פתחו את "הצגת הדו״ח", סמנו את כל הטקסט והעתיקו ידנית.</div>';};}
 
+/* ================= שולחן המעבדה ================= */
+const Bench=(()=>{
+const U=(a,b)=>a+Math.random()*(b-a);
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ===== conductivity model, same as the full lab ===== */
+const MNACL=58.44,NP=5;
+const STIR={off:{t1:25,t2:160,a:.12},med:{t1:2.5,t2:12,a:.55}};
+const LAMT=[[0,126.39],[0.0005,124.44],[0.001,123.68],[0.005,120.59],[0.01,118.45],[0.02,115.70],[0.05,111.01],[0.1,106.69],[0.2,101.71]];
+function lam(c){const r=Math.sqrt(c);for(let i=1;i<LAMT.length;i++){const [c1,l1]=LAMT[i-1],[c2,l2]=LAMT[i];if(c<=c2){const r1=Math.sqrt(c1),r2=Math.sqrt(c2);return l1+(l2-l1)*(r-r1)/(r2-r1);}}return LAMT[LAMT.length-1][1];}
+const kLit=(mg,VmL)=>{if(mg<=0||VmL<=0)return 0;const c=mg/MNACL/(VmL/1000);return lam(c)*c*1000;};
+let S,noiseK=0,noiseT=0;
+function fresh(){return {stage:'before',f:+U(1.30,1.50).toFixed(4),off:Math.round(U(0,22)),wlow:+U(1.5,4).toFixed(2),range:20000,
+  cyl:0,V:0,poured:false,probeIn:false,stir:'off',collecting:false,stopped:false,redo:false,anim:null,nudged:false,ovr:false,tilt:0,drop:null,rem:0,spat:null,pend:null,pred:null,predTxt:'',rangeSet:false,wTot:0,dishes:[],busy:false,t:0,sp:1,log:[],portions:[],recs:[],
+  bal:{dish:+U(1.62,1.95).toFixed(3),salt:0,tare:0},n:0,obs:'',obsPC:'',obsSaved:false,obsAfter:'',fbq:null,pouring:false,cylMsg:''};}
+function kSalt(){let k=0,M=0;for(const p of S.portions){const prev=kLit(M,S.V);M+=p.mTrue;const g=p.a*p.pf+(1-p.a)*p.ps;k+=(kLit(M,S.V)-prev)*g;}return k*drift();}
+/* per-portion deviation of the reading (probe position, small bubbles, incomplete mixing): moves gradually as the new portion dissolves */
+function drift(){let d=1;for(const p of S.portions){const g=p.a*p.pf+(1-p.a)*p.ps;d+=((p.dev||1)-d)*g;}return d;}
+function rawUnclipped(){if(!S.probeIn)return 0;const R=S.range;const v0=kSalt()*S.f+(R===20000?S.off:S.wlow*S.f);return Math.max(0,v0+noiseK*(R===200?.05:.6)+v0*noiseK*.0015);}
+const reading=()=>{const v=Math.min(S.range,rawUnclipped());return S.range===200?Math.round(v*10)/10:Math.round(v);};
+const isSat=()=>S.probeIn&&rawUnclipped()>=S.range;
+const cum=i=>{let m=0;for(let j=0;j<i&&j<S.portions.length;j++)m+=S.portions[j].mDisp;return +m.toFixed(2);};
+const balRead=()=>Math.round((S.bal.dish+S.bal.salt-S.bal.tare)*100)/100;
+function advance(dt){const st=STIR[S.stir]||STIR.off;
+  for(const p of S.portions){if(S.t<p.tAdd+.8)continue;p.pf+=(1-p.pf)*(1-Math.exp(-dt/st.t1));p.ps+=(1-p.ps)*(1-Math.exp(-dt/st.t2));}
+  S.t+=dt;noiseT+=dt;if(noiseT>.25){noiseT=0;noiseK=clip(gauss(),-2.5,2.5);}
+  const last=S.log.length?S.log[S.log.length-1][0]:-1;if(S.collecting&&S.t-last>=.5)S.log.push([S.t,reading()]);}
+let lastW=performance.now();
+let lastSv=0;
+function loop(){const now=performance.now();let dt=Math.min(.25,(now-lastW)/1000);lastW=now;
+  if(Lab.S.tab!=='exp'||PRE.includes(S.stage)){requestAnimationFrame(loop);return;}
+  if(now-lastSv>2000){lastSv=now;store();}
+  if(S.collecting&&!S.stopped){const sub=S.anim?1:effSp();for(let i=0;i<sub;i++)advance(dt);}
+  S.tilt=clip(S.tilt+(S.pouring?dt:-dt)/.4,0,1);
+  if(S.drop){const q=(now-S.drop)/1000;if(q>.35&&S.rem>0){const d=Math.min(S.rem,dt*2.2);S.cyl=Math.max(0,S.cyl-d);S.rem-=d;if(S.rem<1e-3||S.cyl<=0){S.rem=0;S.drop=now-650;go();}else S.drop=Math.max(S.drop,now-600);}else if(q>1.05)S.drop=null;}
+  if(S.spat){const q=(now-S.spat.t)/700;if(q>=.55&&S.spat.m)dropSalt();if(q>=1){S.spat=null;go();}}
+  if(S.pouring&&S.tilt>=1){const c0=S.cyl;S.cyl=Math.min(112,S.cyl+dt*(S.cyl<85?16:4));S.wTot+=S.cyl-c0;}
+  lcdUpd();bench();if(S.collecting)draw();requestAnimationFrame(loop);}
+
+/* ===== stage logic ===== */
+const PRE=['before','hyp','done'];
+const warnI=t=>looksInterp(t)?'<div class="msg warn">ייתכן שכתבתם כאן גם פרשנות. בדקו: האם כל מה שכתבתם נקלט בחושים או נמדד?</div>':'';
+const nd=()=>S.dishes.length;
+const full=()=>nd()===0&&!S.redo;
+const undis=p=>1-(p.a*p.pf+(1-p.a)*p.ps);
+const dropSalt=()=>{const p=S.spat;if(p&&p.m){S.bal.salt=Math.max(0,S.bal.salt+p.m);p.m=0;go();}};
+const scoop=m=>{dropSalt();S.spat={t:performance.now(),m,out:m<0};go();};
+const later=(ms,f)=>{const s0=S;setTimeout(()=>{if(S===s0)f();},ms);};
+const waiting=()=>!!recOf(S.n)&&!S.ovr&&(S.stage==='rec'||S.stage==='add'||S.stage==='recW');
+const effSp=()=>waiting()?1:S.sp;
+const spUI=()=>document.querySelectorAll('.spd button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===effSp()));
+const setSp=v=>{S.sp=v;spUI();};
+const needPred=()=>S.stage==='rec'&&S.n===3&&!!recOf(3)&&S.pred===null;
+const wide=()=>matchMedia('(min-width:901px)').matches;
+const recOf=i=>S.recs.find(r=>r.i===i);
+const obsOK=()=>S.obs.trim().length>3&&S.obsPC.trim().length>3;
+const obsTxt=()=>obsOK()?'שמירת התצפית':S.obs.trim().length>3?'✎ תארו גם את המסך':S.obsPC.trim().length>3?'✎ תארו גם את הכוס':'✎ רשמו תצפית';
+const canAdd=()=>!S.anim&&!needPred()&&(S.stage==='add'||(S.stage==='rec'&&!!recOf(S.n)&&S.n<NP&&(S.n>1||S.obsSaved)));
+function title(){return {before:'תצפית לפני הניסוי',hyp:'השערה',done:'הניסוי הסתיים',water:'מדידת המים',weigh:`שקילת המנות · ${Math.min(nd()+1,NP)} מתוך ${NP}`,probe:'החיישן והבוחש',recW:'מוליכות המים',add:`הוספת מנה ${S.n+1}`,rec:`רישום מנה ${S.n}`,end:'סוף הניסוי'}[S.stage];}
+function nowTxt(){const s=S.stage;
+  if(s==='before')return 'התבוננו בחומרים, וכתבו תצפית לפני הניסוי.';if(s==='hyp')return 'מה לדעתכם יקרה למוליכות כשתוסיפו למים עוד ועוד מלח?';if(s==='done')return 'המדידות והתצפיות נשמרו.';
+  if(s==='water')return S.anim?'המים נמזגים לכוס.':!S.cyl?'מלאו את המשורה במים מזוקקים: החזיקו את הכפתור שמתחת לבקבוק המים.':S.cyl>101?'יש יותר מ־100 מ״ל. הוציאו מעט מים בטפטפת.':S.cyl<99?'הביאו את המשורה ל־100 מ״ל. היעזרו בתקריב.':'מזגו את המים מהמשורה לכוס.';
+  if(s==='weigh'){const b=S.bal;if(nd()===NP)return 'חמש המנות מוכנות. עוברים למדידת המים.';if(full()){if(!b.tare)return 'אפסו את המאזניים עם הצלוחית: לחצו "איפוס".';const m=balRead();return m>=.09&&m<=.11?'העבירו את הצלוחית עם המלח לשולחן.':m>.11?'יש יותר מ־0.1 גרם. החזירו מעט מלח לצנצנת.':m>=.07?'חסר עוד מעט. הוסיפו מעט מלח.':'העבירו מלח מהצנצנת לצלוחית, עד שהמאזניים מראים בערך 0.10 גרם.';}
+    return S.busy?`מנה ${nd()+1} נשקלת…`:`שקלו את מנה ${nd()+1} בצלוחית חדשה.`;}
+  if(s==='probe')return !S.probeIn&&!S.rangeSet?'בחרו תחום מדידה שיתאים לכל המדידות בניסוי.':!S.probeIn?'חברו את החיישן לעמוד וטבלו אותו במים.':'הפעילו את הבוחש במהירות בינונית.';
+  if(s==='recW')return recOf(0)?'נרשם. עכשיו מוסיפים את המנה הראשונה.':'עקבו אחרי הקריאה, והחליטו מתי לרשום את מוליכות המים.';
+  if(S.anim)return 'המלח נשפך לכוס.';
+  if(needPred())return 'לפני שמוסיפים את מנה 4, כתבו חיזוי ושמרו אותו.';
+  if(s==='add'&&S.n===0)return 'הוסיפו לכוס את המלח מצלוחית 1, או רשמו שוב את מוליכות המים.';
+  if(s==='add')return `הוסיפו לכוס את המלח מצלוחית ${S.n+1}.`;
+  if(s==='rec'){if(S.n===1&&!S.obsSaved)return recOf(1)?'השלימו את התצפית ושמרו אותה.':'התבוננו בכוס ובמסך המחשב, וכתבו תצפית בזמן שהמלח מתמוסס. החליטו מתי לרשום את המוליכות.';if(!recOf(S.n))return 'עקבו אחרי הקריאה בגרף, והחליטו מתי לרשום את המוליכות.';return S.n<NP?'אפשר להוסיף את המנה הבאה, או לרשום שוב את המנה הזו.':'אפשר לרשום שוב את המנה הזו. כשתסיימו, לחצו "עצירת המדידה וסיום".';}
+  return 'התבוננו בתמיסה ובמסך המחשב, וכתבו תצפית.';}
+function labTxt(){return {weigh:'שקלו חמש מנות של 0.1 גרם נתרן כלורי, כל מנה בצלוחית נפרדת. אפסו את המאזניים לפני כל שקילה.',
+  water:'מדדו במשורה 100 מ״ל מים מזוקקים.',probe:S.probeIn?'שוטפים את החיישן במים מזוקקים, וטובלים אותו בכוס בלי שייגע במגנט.':'בכל תחום החיישן מודד רק עד הערך הגבוה שבו. אחרי חמש מנות המוליכות צפויה לעבור את <span class="ltr">10000 µS/cm</span>. בחרו תחום שיתאים לכל המדידות, כי אי אפשר לשנות אותו באמצע.'}[S.stage]||'';}
+function checks(){const s=S.stage;if(s==='water')return [['מילוי המשורה',S.poured||S.cyl>0],['קריאה של 100 מ״ל',S.poured||S.cyl>=99&&S.cyl<=101],['מזיגה לכוס',S.poured]];
+  if(s==='probe')return [['בחירת תחום המדידה',S.rangeSet],['טבילת החיישן',S.probeIn],['הפעלת הבוחש',S.stir==='med']];
+  if(s==='weigh'&&full())return [['איפוס המאזניים',!!S.bal.tare],['שקילת 0.1 גרם',balRead()>=.09&&balRead()<=.11],['העברה לשולחן',false]];
+  if(s==='weigh')return [...Array(NP)].map((_,k)=>[`צלוחית ${k+1}`+(S.dishes[k]?`: <span class="ltr">${S.dishes[k].mDisp.toFixed(2)} g</span>`:''),!!S.dishes[k]]);
+  return null;}
+
+/* ===== side panel ===== */
+function obsHTML(){
+  if(S.stage==='rec'&&S.n===1&&!S.obsSaved)return `<div class="obs obs2"><label>תצפית במהלך הניסוי</label><p>כתבו רק מה שקולטים בחושים או מודדים.</p><label class="sub" for="obs">מה קורה בכוס?</label><textarea id="obs">${esc(S.obs)}</textarea><label class="sub" for="obsPC">מה קורה על מסך המחשב, בקריאה ובגרף?</label><textarea id="obsPC">${esc(S.obsPC)}</textarea></div>`;
+  if(needPred())return `<div class="obs predbox"><label for="pred">חיזוי לפני מנה 4</label><p>היעזרו בטבלה ובגרף. מה תהיה לדעתכם הקריאה אחרי מנה 4?</p><div class="predrow"><input id="pred" type="number" min="0" inputmode="numeric" value="${S.predTxt}"><span class="ltr">µS/cm</span></div></div><button class="btn" id="predSave">שמירת החיזוי</button>`;
+  if(S.stage==='end')return `<div class="obs"><label for="obsA">תצפית בסוף הניסוי</label><p>תארו את התמיסה שבכוס ואת הגרף שעל מסך המחשב.</p><textarea id="obsA">${esc(S.obsAfter)}</textarea></div><button class="btn" id="toObs" ${S.obsAfter.trim().length>3?'':'disabled'}>המשך ללשונית התצפיות</button>`;
+  return '';}
+function side(){const stN={before:1,hyp:2,weigh:3,water:4,probe:5,recW:5,add:6,rec:6,end:7,done:7}[S.stage];
+  const pct=S.stage==='done'?100:S.stage==='end'?97:S.stage==='before'?2:S.stage==='hyp'?6:S.stage==='weigh'?10+8*nd()/NP:S.stage==='water'?20:S.stage==='probe'?26:S.stage==='recW'?(recOf(0)?32:29):S.stage==='add'?32+63*S.n/NP:32+63*(S.n-(recOf(S.n)?0:.5))/NP;
+  let h=`<div class="stage"><span>שלבי הניסוי: ${stN} מתוך 7</span><span>${(S.stage==='add'||S.stage==='rec')?`מנה ${Math.min(S.n+(S.stage==='add'?1:0),NP)} מתוך ${NP}`:''}</span></div><div class="bar"><i style="width:${Math.round(pct)}%"></i></div><h2>${title()}</h2>${labTxt()?`<p class="labtxt"><small>במעבדה</small>${labTxt()}</p>`:''}`;
+  const c=checks();if(c){let cur=false;h+='<ul class="checks">'+c.map(([t,d])=>{let cl=d?'done':'';if(!d&&!cur){cl='cur';cur=true;}return `<li class="${cl}">${t}</li>`;}).join('')+'</ul>';}
+  const ob=obsHTML(),onBench=needPred()||S.stage==='end';if(wide()&&!onBench)h+=ob;
+  if(S.obsSaved&&(S.stage==='rec'||S.stage==='add'))h+=`<div class="msg ok">התצפית במהלך הניסוי נשמרה.</div>`;
+  const r=recOf(S.stage==='recW'?0:S.n);if((S.stage==='rec'||S.stage==='recW'||S.stage==='add')&&r&&r.sat)h+=`<div class="msg warn">הקריאה הגיעה לקצה תחום המדידה. את התחום אי אפשר לשנות באמצע המדידות. כדי למדוד בתחום אחר, התחילו את המדידות מחדש.</div>`;
+  if(S.stage==='rec'&&S.n===4&&S.pred!==null)h+=`<div class="pmsg">${recOf(4)?`חזיתם <span class="ltr">${S.pred}</span>, ונרשם <span class="ltr">${recOf(4).val}</span>. מה מסביר את ההבדל או את הקרבה?`:`החיזוי שלכם: <span class="ltr">${S.pred} µS/cm</span>`}</div>`;
+  h+=`<details><summary>כל הוראות הניסוי</summary><ol><li>תצפית לפני הניסוי והשערה</li><li>שקילת חמש מנות של 0.1 גרם, כל אחת בצלוחית משלה</li><li>מדידת 100 מ״ל מים מזוקקים לכוס על הבוחש</li><li>שטיפת החיישן וטבילתו, הפעלת הבוחש ורישום מוליכות המים</li><li>הוספת המנות בזו אחר זו ורישום המוליכות אחרי כל מנה</li><li>תצפית בסוף, ניקוי וסידור</li></ol></details>`;
+  if(!PRE.includes(S.stage))h+=S.askR?`<div class="confirm">כל המדידות יימחקו, והתשובות שכתבתם יישמרו. להמשיך?<div class="row" style="margin-top:6px"><button class="btn sm" id="rsY">כן, להתחיל מחדש</button><button class="btn sec sm" id="rsN">ביטול</button></div></div>`:`<button class="linkb" id="rsA">↻ התחלת המדידות מחדש</button>`;
+  $('side').innerHTML=h;
+  const near=$('obsNear');near.innerHTML=wide()?'':ob;near.hidden=wide()||!ob;
+  const c1=(id,f)=>{const e=$(id);if(e)e.onclick=f;};c1('rsA',()=>{S.askR=true;side();bindForms();});c1('rsN',()=>{S.askR=false;side();bindForms();});c1('rsY',()=>restart());}
+function bindForms(){
+  for(const k of ['obs','obsPC']){const o=$(k);if(o)o.oninput=e=>{S[k]=e.target.value;store();const b=$('goObs');if(b)b.textContent=obsTxt();};}
+  const pi=$('pred');if(pi){const sv=()=>{const v=parseFloat(S.predTxt);if(!(v>=0)){pi.placeholder='כתבו מספר';pi.focus({preventScroll:true});pi.classList.remove('flash');void pi.offsetWidth;pi.classList.add('flash');return;}S.pred=v;go();};pi.oninput=e=>{S.predTxt=e.target.value;store();};pi.onkeydown=e=>{if(e.key==='Enter')sv();};$('predSave').onclick=sv;}
+  const oa=$('obsA');if(oa)oa.oninput=e=>{S.obsAfter=e.target.value;store();$('toObs').disabled=S.obsAfter.trim().length<=3;};
+  const to=$('toObs');if(to)to.onclick=()=>{S.stage='done';Lab.finish(S);go();Lab.go('obs');};}
+
+/* ===== on-bench controls (HTML over the SVG, positioned in SVG units) ===== */
+let lastScene='';
+const slim=()=>matchMedia('(max-width:820px)').matches;
+const VB=()=>slim()?(S.stage==='weigh'?(full()?[45,195,275,140]:[45,195,450,140]):S.stage==='water'?[322,20,528,312]:[42,75,532,258]):S.stage==='weigh'?[30,120,500,240]:S.stage==='water'?[0,0,850,360]:[20,70,640,290];
+const meas=()=>(S.stir==='med'||S.stopped)&&['recW','add','rec','end'].includes(S.stage);
+const P=(x,y)=>{const [vx,vy,vw,vh]=VB();return `left:${(x-vx)/vw*100}%;top:${(y-vy)/vh*100}%`;};
+const rowT=()=>{const [,vy,,vh]=VB();return (354-vy)/vh*100;},ROWL=()=>`top:${rowT()}%;left:1%;right:auto;transform:translateY(-50%);flex-direction:row`,ROWR=()=>`top:${rowT()}%;right:1%;left:auto;transform:translateY(-50%);flex-direction:row`;
+const B0=300;
+const DX=k=>S.stage==='weigh'?350+k*30:60+k*30;
+function overlay(){const s=S.stage,b=S.bal;let h='';
+  if(s==='water'&&!S.poured)h+=`<div class="zoom" id="zoomBox" style="${P(632,128)};width:14%;${S.cyl>55?'':'display:none'}"><small>תקריב</small><canvas id="zc" width="130" height="170" style="width:100%;height:auto;display:block"></canvas><i class="ptr"></i></div>`;
+  if(s==='water'&&!S.poured){const okv=S.cyl>=99&&S.cyl<=101,over=S.cyl>101;h+=`<div class="ctl" style="${ROWR()}"><button class="act${okv||over?' small':''}" id="pour">${S.cyl?'החזיקו להוספת מים':'החזיקו למזיגה למשורה'}</button>${S.cyl>0?`<button class="act${over?'':' small'}" id="pip">טפטפת להוצאת מים</button>`:''}${S.cyl>=60?`<button class="act${okv?'':' small'}" id="toBeaker">מזיגה לכוס</button>`:''}</div>`;}
+  if(s==='weigh'&&nd()<NP){let w='';
+    if(full()){if(!b.tare)w='';
+      else{const m=balRead(),okm=m>=.09&&m<=.11,hi=m>.11?'out':okm?'toDish':m>=.07?'small':'big',c=k=>hi===k?'act':'act small';
+        w=`<button class="${c('big')}" id="big">הוספת מלח בספטולה</button><button class="${c('small')}" id="small">הוספת מעט מלח</button>${b.salt>0?`<button class="${c('out')}" id="out">החזרת מעט מלח</button>`:''}${okm?`<button class="act" id="toDish">העברת הצלוחית לשולחן</button>`:''}`;}}
+    else w=`<button class="act" id="quick" ${S.busy?'disabled':''}>שקילת מנה ${nd()+1}</button>`;
+    if(w)h+=`<div class="ctl" style="${ROWL()}">${w}</div>`;}
+  {let a='';
+  if(s==='probe')a=!S.probeIn?`<div class="rsel"><span>תחום המדידה של החיישן <span class="ltr">(µS/cm)</span>:</span>${wide()?'':'<small class="rh">המוליכות צפויה לעבור את <span class="ltr">10000</span></small>'}<div>${[200,2000,20000].map(r=>`<button data-r="${r}" aria-pressed="${S.rangeSet&&S.range===r}">0–${r}</button>`).join('')}</div></div><button class="act" id="probe" ${S.rangeSet?'':'disabled'}>חיבור לעמוד וטבילה במים</button>`:`<button class="act" id="stir">הפעלת הבוחש · בינונית</button>`;
+  if(s==='rec'&&S.n===1&&!S.obsSaved)a+=`<button class="act" id="goObs">${obsTxt()}</button>`;
+  if(canAdd())a+=`<button class="act" id="add">הוספת מנה ${S.n+1} לכוס</button>`;
+  if(s==='rec'&&S.n===NP&&recOf(NP))a+=`<button class="act" id="fin">עצירת המדידה וסיום</button>`;
+  if(needPred()&&wide())a=`<div class="bform"><label for="pred">חזו: מה תהיה הקריאה אחרי מנה 4?</label><div class="predrow"><input id="pred" type="number" min="0" inputmode="numeric" value="${S.predTxt}"><span class="ltr">µS/cm</span></div><button class="act" id="predSave">שמירת החיזוי</button></div>`;
+  if(a)h+=`<div class="ctl above" style="${P(s==='probe'?165:138,279)}">${a}</div>`;
+  if(s==='end'&&wide())h+=`<div class="ctl endform" style="${P(322,76)}"><label for="obsA">תצפית בסוף הניסוי</label><textarea id="obsA" placeholder="תארו את התמיסה ואת הגרף">${esc(S.obsAfter)}</textarea><button class="act" id="toObs" ${S.obsAfter.trim().length>3?'':'disabled'}>המשך ללשונית התצפיות</button></div>`;}
+  const cr=$('crec');if(S.collecting){const i=s==='recW'?0:S.n,recSt=(s==='recW'||s==='rec'||(s==='add'&&S.n===0))&&!S.stopped&&!S.anim&&!S.pend;cr.hidden=false;cr.innerHTML=`<span class="now2"><b class="ltr" id="kv2">—</b> <span class="ltr">µS/cm</span></span><small class="hint ltr">0–${S.range}</small>${recSt?`${recOf(i)?'':'<b class="when">החליטו מתי למדוד, ולחצו:</b>'}<button class="act${recOf(i)?' small':''}" id="rec">${recOf(i)?'רישום מחדש':'רישום המוליכות'}</button>`:''}<span class="satbox" id="satbox" hidden><span class="sat">מעל תחום המדידה</span><button class="act small" id="restartM">התחלת המדידות מחדש</button></span>`;}else{cr.hidden=true;cr.innerHTML='';}
+  const ak=$('ask');ak.hidden=!S.pend&&!S.askS;ak.innerHTML=S.askS?`<span>כל המדידות יימחקו, והתשובות שכתבתם יישמרו. להמשיך?</span><button class="act small" id="rmY">כן, להתחיל מחדש</button><button class="act small" id="rmN">ביטול</button>`:S.pend?`<span>מה קורה לקריאה בגרף ברגע זה? האם זה הערך שתרצו לרשום?</span><button class="act" id="askNo">להמשיך לעקוב</button><button class="act small" id="askYes">רישום הערך <span class="ltr">${S.pend.val}</span></button>`:'';
+  const fid=document.activeElement&&document.activeElement.id;
+  $('ov2').innerHTML=s==='weigh'?`<button class="${b.tare||!full()?'act small':'act'} tarebtn${full()?'':' mini'}" id="tare" style="${P(163,B0-20)}" ${b.salt>0||S.spat||!full()?'disabled':''}>איפוס</button>`:'';
+  $('ov').innerHTML=h;
+  bindOv();bindForms();lcdUpd();if(fid&&$(fid)&&document.activeElement===document.body)$(fid).focus({preventScroll:true});
+  if(wide()){const f=needPred()?$('pred'):s==='end'?$('obsA'):null;if(f&&!f.disabled&&!['TEXTAREA','INPUT'].includes((document.activeElement||{}).tagName))f.focus({preventScroll:true});}}
+function feedback(x,y,t){document.querySelectorAll('.fb').forEach(e=>e.remove());const d=document.createElement('div');d.className='fb';d.style.cssText=P(x,y);d.textContent=t;$('stagebox').appendChild(d);setTimeout(()=>d.remove(),1900);}
+function pushDish(m){S.dishes.push({mTrue:m,mDisp:Math.round(m*100)/100});const k=nd()-1;feedback(DX(k),262,`${k+1}: ${S.dishes[k].mDisp.toFixed(2)} g`);S.bal={dish:+U(1.62,1.95).toFixed(3),salt:0,tare:0};if(nd()===NP)later(1900,()=>{S.stage='water';go();});}
+function bindOv(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+  const pb=$('pour');if(pb){const st=e=>{e.preventDefault();S.pouring=true;pb.setPointerCapture?.(e.pointerId);},sp=()=>{if(S.pouring){S.pouring=false;go();}};
+    pb.addEventListener('pointerdown',st);pb.addEventListener('pointerup',sp);pb.addEventListener('pointercancel',sp);pb.addEventListener('pointerleave',sp);
+    pb.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();S.pouring=true;}});pb.addEventListener('keyup',sp);}
+  on('pip',()=>{S.rem+=U(.3,.7);const t=performance.now();S.drop=S.drop&&t-S.drop<700?Math.max(S.drop,t-600):t;});
+  on('toBeaker',()=>{if(S.rem>0||S.tilt>0)return;if(Math.abs(S.cyl-100)>1){feedback(640,230,S.cyl>100?'יש יותר מ־100 מ״ל':'יש פחות מ־100 מ״ל');return;}S.V=+S.cyl.toFixed(1);S.anim={k:'water',t:performance.now(),d:1800,v:S.cyl};S.cyl=0;S.poured=true;later(1800,()=>{S.anim=null;S.stage='probe';go();feedback(410,120,'✓ המים בכוס');});go();});
+  on('tare',()=>{S.bal.tare=S.bal.dish+S.bal.salt;feedback(125,180,'✓ אופס');go();});
+  on('big',()=>scoop(U(.04,.07)));
+  on('small',()=>scoop(U(.006,.014)));
+  on('out',()=>scoop(-U(.006,.014)));
+  on('toDish',()=>{if(S.spat)return;pushDish(S.bal.salt);go();});
+  on('quick',()=>{S.busy=true;S.bal.tare=S.bal.dish;scoop(clip(.1+gauss()*.004,.091,.109));later(900,()=>{S.busy=false;pushDish(S.bal.salt);go();});});
+  on('probe',()=>{S.probeIn=true;S.collecting=true;feedback(410,90,'✓ החיישן במים');go();});
+  on('stir',()=>{S.stir='med';feedback(405,300,'✓ הבוחש פועל');later(700,()=>{S.stage='recW';go();});go();});
+  const save=r=>{S.recs=S.recs.filter(x=>x.i!==r.i);S.recs.push(r);S.pend=null;S.ovr=false;if(!(S.n===3&&S.pred===null))feedback(120,150,'✓ נרשם בטבלה');if(S.stage==='recW')later(900,()=>{S.stage='add';go();});go();};
+  on('rec',()=>{const i=S.stage==='recW'?0:S.n,p=S.portions[i-1];const r={i,val:reading(),sat:isSat(),range:S.range,t:S.t,dt:p?Math.round(S.t-p.tAdd):null,dec:S.range===200?1:0};
+    if(p&&!S.nudged&&!r.sat&&undis(p)>.05){S.nudged=true;S.pend=r;overlay();return;}save(r);});
+  on('askYes',()=>save(S.pend));on('askNo',()=>{S.pend=null;overlay();});
+  on('add',()=>{const k=S.n;S.anim={k:'salt',i:k,t:performance.now(),d:1100};if(k===0)setSp(1);go();later(1100,()=>{const d=S.dishes[k];S.anim=null;const left=U(0,.10);S.portions.push({mDisp:d.mDisp,mTrue:d.mTrue*(1-left),left,dev:1+clip(gauss(),-2,2)*.02,tAdd:S.t,pf:0,ps:0,a:STIR.med.a});S.n++;S.ovr=false;S.stage='rec';go();});});
+  on('goObs',()=>{if(obsOK()){S.obsSaved=true;Lab.during(S);feedback(150,215,'✓ התצפית נשמרה');go();return;}const o=$(S.obs.trim().length>3?'obsPC':'obs');if(!o)return;o.focus({preventScroll:true});o.classList.remove('flash');void o.offsetWidth;o.classList.add('flash');});
+  on('fin',()=>{S.stopped=true;S.stir='off';S.stage='end';document.querySelectorAll('.fb').forEach(e=>e.remove());go();draw();});
+  document.querySelectorAll('.rsel button').forEach(bt=>bt.onclick=()=>{S.range=+bt.dataset.r;S.rangeSet=true;go();});
+  on('restartM',()=>{S.askS=true;overlay();});on('rmY',()=>restart());on('rmN',()=>{S.askS=false;overlay();});}
+function restart(){const keep={obs:S.obs,obsPC:S.obsPC,obsSaved:S.obsSaved,obsAfter:S.obsAfter};S=fresh();Object.assign(S,keep);S.stage='weigh';S.redo=true;setSp(1);Lab.restarted();feedback(250,150,'מתחילים את המדידות מחדש');go();}
+/* ===== panels before and after the bench work ===== */
+const SCENE=`<svg viewBox="0 0 330 200" aria-label="כוס עם מים מזוקקים וצנצנת עם נתרן כלורי"><line x1="6" y1="172" x2="324" y2="172" stroke="var(--glass)" stroke-width="3"/><rect x="42" y="104" width="103" height="66" rx="6" fill="var(--water)"/><path d="M40,30 L40,162 Q40,170 48,170 L139,170 Q147,170 147,162 L147,34 Q147,30 154,29" fill="none" stroke="var(--glass)" stroke-width="3"/><path d="M44,137 h7 M44,104 h12 M44,71 h7 M44,48 h12" stroke="var(--muted)"/><text x="62" y="108" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono">100 mL</text><rect x="216" y="72" width="78" height="98" rx="9" fill="var(--card)" stroke="var(--glass)" stroke-width="3"/><rect x="222" y="58" width="66" height="14" rx="4" fill="var(--glass)"/>${[14,13,12,10,7,4].map((m,r)=>[...Array(m)].map((_,k)=>`<rect x="${(255+(k-(m-1)/2)*5-2.2+((k*7+r*3)%5-2)*.4).toFixed(1)}" y="${(163-r*4.4-((k*5+r)%3)*.5).toFixed(1)}" width="4.6" height="4.6" fill="#fff" stroke="var(--glass)" stroke-width=".8"/>`).join('')).join('')}<text x="255" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)" font-family="IBM Plex Mono">NaCl</text><text x="94" y="192" text-anchor="middle" font-size="14" fill="var(--muted)" font-family="Assistant">מים מזוקקים</text><text x="255" y="192" text-anchor="middle" font-size="14" fill="var(--muted)" font-family="Assistant">נתרן כלורי</text></svg>`;
+function pre(){const p=$('pre'),st=S.stage,on=PRE.includes(st);p.hidden=!on;$('stagebox').hidden=on;if(!on){p.innerHTML='';return;}const L=Lab.S;
+  if(st==='before'){p.innerHTML=`<div class="pregrid"><div class="scene">${SCENE}</div><div class="preform"><label class="f" for="o-before">תצפית לפני הניסוי</label><p class="small muted">כתבו רק מה שקולטים בחושים או מודדים.</p><textarea id="o-before">${esc(L.obs.before)}</textarea><div id="ow0">${warnI(L.obs.before)}</div><button class="btn" id="preN" ${filled(L.obs.before)?'':'disabled'}>שמירת התצפית והמשך להשערה</button></div></div>`;
+    $('o-before').oninput=e=>{L.obs.before=e.target.value;$('ow0').innerHTML=warnI(L.obs.before);$('preN').disabled=!filled(L.obs.before);Lab.save();};
+    $('preN').onclick=()=>{S.stage='hyp';go();scrollTo({top:0});};}
+  else if(st==='hyp'){const ok=()=>L.hyp.g&&filled(L.hyp.why);
+    p.innerHTML=`<div class="preform hypo"><p>בחרו את הגרף שמתאים להשערה שלכם.</p>${gpick('hyp',L.hyp.g)}<label class="f" for="hypWhy">נמקו את ההשערה ("כי…")</label><textarea id="hypWhy">${esc(L.hyp.why)}</textarea><button class="btn" id="preN" ${ok()?'':'disabled'}>שמירת ההשערה ומעבר לשולחן המעבדה</button></div>`;
+    p.querySelectorAll('[data-hyp]').forEach(b=>b.onclick=()=>{L.hyp.g=b.dataset.hyp;p.querySelectorAll('[data-hyp]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('preN').disabled=!ok();Lab.save();});
+    $('hypWhy').oninput=e=>{L.hyp.why=e.target.value;$('preN').disabled=!ok();Lab.save();};
+    $('preN').onclick=()=>{S.stage='weigh';go();scrollTo({top:0});};}
+  else{p.innerHTML=`<div class="preform"><button class="btn" id="preN">המשך לתצפיות ופרשנות</button><details><summary>ניסוי חדש</summary><p>אפשר למדוד הכול מחדש. המדידות הקודמות יימחקו. התשובות שלכם יישמרו, והניתוח והדיון יסומנו לבדיקה מחדש.</p><button class="btn sec" id="newE">מחיקת המדידות והתחלת ניסוי חדש</button></details></div>`;
+    $('preN').onclick=()=>Lab.go('obs');$('newE').onclick=()=>restart();}}
+function spCue(){const e=document.querySelector('#t-exp .spd');if(!e)return;const p=S.portions[S.n-1],on=S.stage==='rec'&&!recOf(S.n)&&effSp()===1&&!!p&&S.t-p.tAdd>6&&(S.n>1||obsOK()||S.obsSaved);if(e.classList.contains('cue')!==on)e.classList.toggle('cue',on);}
+function lcdUpd(){spCue();const k=$('kv');if(k)k.textContent=S.range===200?reading().toFixed(1):reading();const k2=$('kv2');if(k2)k2.textContent=S.range===200?reading().toFixed(1):reading();const sb2=$('satbox');if(sb2){const v=isSat()&&!S.stopped;if(sb2.hidden===v){sb2.hidden=!v;draw();}}const bv=$('bv');if(bv)bv.textContent=balRead().toFixed(2);$('tm').textContent=Math.round(S.t)+' s'+(S.stopped?' · המדידה נעצרה':'');
+  const zb=$('zoomBox');if(zb)zb.style.display=S.cyl>55?'':'none';const zc=$('zc');if(zc&&S.cyl>55)zoomDraw(zc);if(S.stage==='water'&&S.pouring)side();}
+
+/* ===== drawing ===== */
+function bench(){const g='var(--glass)',B=300;let s=`<line x1="10" y1="${B}" x2="${S.stage==='water'?840:790}" y2="${B}" stroke="${g}" stroke-width="3"/>`;
+  const ang=performance.now()/1000*2*Math.PI*2.2;
+  const aw=S.anim&&S.anim.k==='water'?clip((performance.now()-S.anim.t)/S.anim.d,0,1):1,pf=clip((aw-.3)/.55,0,1);
+  if(S.stage==='weigh'){  // balance (x 60-190)
+  s+=`<rect x="60" y="${B-40}" width="130" height="40" rx="6" fill="var(--acc-soft)" stroke="${g}" stroke-width="2"/><rect x="85" y="${B-48}" width="80" height="8" rx="3" fill="var(--grid)" stroke="${g}"/><rect x="66" y="${B-34}" width="70" height="26" rx="4" fill="var(--lcd)"/><text id="bv" x="131" y="${B-15}" text-anchor="end" font-size="17" fill="var(--lcd-ink)" font-family="IBM Plex Mono, monospace">${balRead().toFixed(2)}</text><text x="70" y="${B-24}" font-size="7" fill="#a9c9bd" font-family="IBM Plex Mono">g</text>`;
+  s+=`<path d="M95,${B-62} L101,${B-48} L149,${B-48} L155,${B-62} Z" fill="var(--card)" stroke="${g}" stroke-width="2"/>`;
+  const ns=Math.min(12,Math.round(S.bal.salt*110));for(let i=0;i<ns;i++){const row=i<6?0:i<10?1:2,k=row===0?i:row===1?i-6:i-10,w=row===0?6:row===1?4:2;s+=`<rect x="${125-(w-1)*3.3+k*6.6-2.2}" y="${B-53-row*4.4}" width="4.4" height="4.4" fill="#fff" stroke="${g}" stroke-width=".8"/>`;}
+  // salt jar with spatula (x 245-300)
+  {const taken=S.dishes.reduce((a,p)=>a+p.mTrue,0)+(S.bal.salt||0),open=S.stage==='weigh',lvl=26*Math.max(.15,1-taken/1.3);
+  s+=`<rect x="245" y="${B-58}" width="56" height="58" rx="7" fill="var(--card)" stroke="${g}" stroke-width="2"/>`;
+  s+=`<path d="M248,${B-3} L248,${B-lvl} Q262,${B-lvl-5} 273,${B-lvl-2} Q286,${B-lvl+1} 298,${B-lvl-3} L298,${B-3} Z" fill="#eef2f3" stroke="${g}" stroke-width="1"/>`;for(let k=0;k<14;k++)s+=`<circle cx="${252+((k*37)%44)}" cy="${B-4-((k*13)%Math.max(4,lvl-6))}" r="1.3" fill="${g}" opacity=".45"/>`;
+  s+=open?`<rect x="203" y="${B-8}" width="36" height="8" rx="3" fill="${g}"/>`:`<rect x="249" y="${B-66}" width="48" height="9" rx="3" fill="${g}"/>`;}
+  s+=`<text x="273" y="${B-40}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)" font-family="IBM Plex Mono, monospace">NaCl</text>`;
+  if(S.stage==='weigh'){let e=0,ld=false;if(S.spat){const q=clip((performance.now()-S.spat.t)/700,0,1),u=q<.5?q/.5:q<.62?1:(1-q)/.38;e=u*u*(3-2*u);ld=S.spat.out?q>.55:q>.05&&q<.55;}
+    s+=`<g transform="translate(${-148*e},${-44*Math.sin(Math.min(1,e*2.2)*Math.PI/2)})"><line x1="300" y1="${B-90}" x2="276" y2="${B-30}" stroke="#9aa7ac" stroke-width="3" stroke-linecap="round"/><ellipse cx="276" cy="${B-28}" rx="6" ry="3" fill="#9aa7ac"/>${ld?`<path d="M269,${B-29} Q276,${B-39} 283,${B-29} Z" fill="#fff" stroke="${g}" stroke-width="1"/>`:''}</g>`;}}
+  if(S.stage!=='weigh'){  // stirrer + beaker (x 330-490)
+  s+=`<rect x="330" y="${B-24}" width="160" height="24" rx="6" fill="var(--acc-soft)" stroke="${g}" stroke-width="2"/><circle cx="348" cy="${B-12}" r="4.5" fill="${S.stir==='med'?'var(--ok)':g}"/>`;
+  const bl=362,br=458,bt=B-150,bb=B-26;
+  if(S.V&&pf>0){const lv=bb-pf*S.V/250*(bb-bt)*.92;s+=`<path d="M${bl+1.5},${lv} L${br-1.5},${lv} L${br-1.5},${bb-6} Q${br-1.5},${bb-1.5} ${br-6},${bb-1.5} L${bl+6},${bb-1.5} Q${bl+1.5},${bb-1.5} ${bl+1.5},${bb-6} Z" fill="var(--water)"/>`;}
+  const mw=S.stir==='med'?34*Math.abs(Math.cos(ang))+6:40;s+=`<rect x="${410-mw/2}" y="${bb-8}" width="${mw}" height="6" rx="3" fill="var(--ink)"/>`;
+  S.portions.forEach((p,j)=>{const u=1-(p.a*p.pf+(1-p.a)*p.ps),z=4.4*Math.sqrt(Math.max(0,u));if(z<.6)return;for(let i=0;i<6;i++){const a=(S.stir==='med'?ang*.35:0)+i*2*Math.PI/6+j,r=14+((i+j)%3)*11,x=410+r*Math.cos(a),y=bb-1.5-z+1.2*Math.sin(a);s+=`<rect x="${x-z/2}" y="${y}" width="${z}" height="${z}" fill="#fff" stroke="${g}" stroke-width=".8"/>`;}});
+  s+=`<path d="M${bl},${bt} L${bl},${bb-8} Q${bl},${bb} ${bl+8},${bb} L${br-8},${bb} Q${br},${bb} ${br},${bb-8} L${br},${bt+4} Q${br},${bt} ${br+7},${bt-1}" fill="none" stroke="${g}" stroke-width="3"/>`;
+  for(let j=1;j<=4;j++){const y=bb-(50*j)/250*(bb-bt)*.92;s+=`<line x1="${bl+4}" y1="${y}" x2="${bl+(j%2?10:16)}" y2="${y}" stroke="var(--muted)"/>`;if(j%2===0)s+=`<text x="${bl+20}" y="${y+4}" font-size="9" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${j===4?'200 mL':'100'}</text>`;}
+  // stand + probe
+  const rx=530;s+=`<rect x="${rx-24}" y="${B-6}" width="48" height="6" rx="2" fill="${g}"/><line x1="${rx}" y1="${B-6}" x2="${rx}" y2="80" stroke="${g}" stroke-width="4"/>`;
+  if(S.probeIn){const py=bb-14,top=py-150,cy=top+14;s+=`<line x1="${rx}" y1="${cy}" x2="${428}" y2="${cy}" stroke="${g}" stroke-width="3"/><rect x="${414}" y="${top}" width="12" height="150" rx="5" fill="var(--probe)"/><rect x="417" y="${py-18}" width="6" height="12" fill="var(--card)"/><rect x="410" y="${cy-7}" width="20" height="14" rx="3" fill="none" stroke="${g}" stroke-width="2.4"/><path d="M420,${top} C420,${top-18} 470,${top-20} 500,${top-6} C540,${top+10} 560,${B-12} 590,${B-3} L612,${B-3}" fill="none" stroke="var(--probe)" stroke-width="2.5"/>`;}
+  else{s+=`<line x1="${rx}" y1="110" x2="${rx-60}" y2="110" stroke="${g}" stroke-width="3"/><rect x="${rx-74}" y="103" width="16" height="14" rx="3" fill="none" stroke="${g}" stroke-width="2.4"/><rect x="556" y="${B-11}" width="50" height="10" rx="4" fill="var(--probe)" transform="rotate(-0)"/><rect x="556" y="${B-11}" width="12" height="10" rx="2" fill="var(--probe2)"/><path d="M606,${B-6} L612,${B-6}" fill="none" stroke="var(--probe)" stroke-width="2.5"/>`;}
+  s+=`<rect x="612" y="${B-16}" width="30" height="16" rx="3" fill="var(--probe2)"/>`;}
+  // weighed portions in numbered dishes (x 658-790)
+  if(S.stage!=='end')S.dishes.forEach((d,k)=>{const x=DX(k),added=k<S.portions.length,next=canAdd()&&k===S.n,an=S.anim&&S.anim.k==='salt'&&S.anim.i===k;let tr='',n=added?((S.portions[k].left||0)>.03?1:0):4;
+    if(an){const q=clip((performance.now()-S.anim.t)/S.anim.d,0,1),m=clip(q/.45,0,1),e=m*m*(3-2*m),r=clip((q-.45)/.4,0,1);tr=` transform="translate(${(376-x)*e},${(B-172-B)*Math.sin(e*Math.PI/2)}) rotate(${75*r},${x+10},${B-5})"`;n=r>.4?1:4;
+      if(r>.3)for(let c=0;c<6;c++){const y=B-165+((r*1.4+c*.17)%1)*110;s+=`<rect x="${392+(c*7)%15}" y="${y}" width="3.4" height="3.4" fill="#fff" stroke="${g}" stroke-width=".8"/>`;}}
+    s+=`<g${tr}><path d="M${x-12},${B-9} L${x-9},${B-1} L${x+9},${B-1} L${x+12},${B-9} Z" fill="var(--card)" stroke="${next?'var(--hl)':g}" stroke-width="${next?3:1.8}"/>`;for(let i=0;i<n;i++)s+=`<rect x="${x-7+i*3.6}" y="${B-12-(i%2)*2}" width="3.2" height="3.2" fill="#fff" stroke="${g}" stroke-width=".7"/>`;
+    s+=`</g><text x="${x}" y="${B+13}" text-anchor="middle" font-size="${slim()?15:11}" fill="var(--muted)" font-family="IBM Plex Mono">${k+1}</text>`;});
+  if(S.portions.length&&!needPred()&&S.stage!=='end')s+=closeup(ang,g);
+  // distilled water bottle + cylinder (x 620-760), only while measuring water
+  if(S.stage==='water'){const te=S.tilt*S.tilt*(3-2*S.tilt),th=-115*te,mx=762+(717-762)*te,my=B-128+(96-(B-128))*te,rd=th*Math.PI/180,W=(x,y)=>[mx+(x-762)*Math.cos(rd)-(y-B+128)*Math.sin(rd),my+(x-762)*Math.sin(rd)+(y-B+128)*Math.cos(rd)];
+    const cs=[W(738,B-120),W(786,B-120),W(786,B),W(738,B)].map(p=>p[1]),y0=Math.min(...cs),y1=Math.max(...cs),fr=clip(1-S.wTot/500,.05,1)*.87,wy=y1-fr*(y1-y0),tf=`translate(${mx-762},${my-(B-128)}) rotate(${th},762,${B-128})`;
+    s+=`<clipPath id="bc"><rect x="739" y="${B-119}" width="46" height="118" rx="9" transform="${tf}"/></clipPath><rect x="690" y="${wy}" width="160" height="${B-wy}" fill="var(--water)" clip-path="url(#bc)"/><g transform="${tf}"><rect x="738" y="${B-120}" width="48" height="120" rx="10" fill="none" stroke="${g}" stroke-width="2"/><rect x="753" y="${B-128}" width="18" height="9" fill="var(--card)" stroke="${g}" stroke-width="2"/>${S.wTot>0||S.tilt>0?'':`<rect x="751" y="${B-134}" width="22" height="16" rx="3" fill="${g}"/>`}<text x="762" y="${B-50}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Assistant">מים</text><text x="762" y="${B-36}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Assistant">מזוקקים</text></g>`;
+    if(S.wTot>0||S.tilt>0)s+=`<rect x="800" y="${B-9}" width="22" height="8" rx="2" fill="${g}"/>`;
+    const cx=708,ct=B-190,cb=B-8,ch=cb-ct;const m=clip(aw/.3,0,1),e=m*m*(3-2*m),an=S.anim&&S.anim.k==='water';if(an){if(pf>0&&pf<1)s+=`<path d="M440,137 Q428,150 428,${B-36}" fill="none" stroke="#7fb6cf" stroke-width="4"/>`;s+=`<g opacity="${aw>.9?(1-aw)*10:1}" transform="translate(${(440-cx)*e},${(132-ct)*e}) rotate(${-100*e},${cx},${ct})">`;const hh=S.anim.v/112*ch*(1-pf);s+=`<rect x="${cx-13}" y="${e>.9?ct:cb-hh}" width="26" height="${hh}" fill="var(--water)"/>`;}
+    if(S.cyl>0){const ly=cb-Math.min(S.cyl,112)/112*ch;s+=`<rect x="${cx-13}" y="${ly}" width="26" height="${cb-ly}" fill="var(--water)"/>`;}
+    s+=`<rect x="${cx-15}" y="${ct}" width="30" height="${ch}" rx="3" fill="none" stroke="${g}" stroke-width="2.2"/><rect x="${cx-26}" y="${cb}" width="52" height="8" rx="2" fill="${g}"/>`;
+    if(S.cyl>55){const y1=cb-105/112*ch,y2=cb-85/112*ch;s+=`<rect x="${cx-19}" y="${y1}" width="38" height="${y2-y1}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>`;}
+    for(let v=10;v<=110;v+=10){const y=cb-v/112*ch;s+=`<line x1="${cx-15}" y1="${y}" x2="${cx-(v%50?7:2)}" y2="${y}" stroke="var(--muted)"/>`;if(v===50||v===100)s+=`<text x="${cx+3}" y="${y+3}" font-size="8" fill="var(--muted)" font-family="IBM Plex Mono">${v}</text>`;}s+=`<text x="${cx}" y="${cb-ch-4}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="IBM Plex Mono">mL</text>`;
+    if(an)s+='</g>';
+    const top=S.cyl>0?cb-Math.min(S.cyl,112)/112*ch:cb;if(S.pouring&&S.tilt>=1)s+=`<path d="M715,97 Q${cx+1},100 ${cx},${top}" fill="none" stroke="#7fb6cf" stroke-width="3.5"/>`;
+    if(S.drop){const q=(performance.now()-S.drop)/1000,u=clip(q<.35?q/.35:q<.7?1:(1.05-q)/.35,0,1),e2=u*u*(3-2*u),ty=(top+7)*e2+(ct-30)*(1-e2),tx=cx-34*(1-e2),fl=q>.35?22:0;
+      s+=`<path d="M${tx-3},${ty-78} L${tx-3},${ty-14} L${tx-1},${ty} L${tx+1},${ty} L${tx+3},${ty-14} L${tx+3},${ty-78} Z" fill="var(--card)" stroke="var(--probe)" stroke-width="1.6"/>${fl?`<rect x="${tx-2}" y="${ty-14-fl}" width="4" height="${fl}" fill="#7fb6cf"/>`:''}<ellipse cx="${tx}" cy="${ty-88}" rx="7" ry="12" fill="var(--warn)"/>`;}}
+  s+=S.stage==='weigh'?`<text x="125" y="${B+22}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Assistant">מאזניים</text>`:`<text x="410" y="${B+22}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Assistant">כוס על הבוחש</text>`;
+  $('svg').innerHTML=s;}
+/* close-up of the beaker floor: grains shrink with the undissolved fraction of the model */
+function closeup(ang,g){const X=262,Y=148,r=68,fy=Y+22;let s=`<path d="M${X+46},${Y+50} L374,262 M${X+66},${Y+16} L392,250" stroke="var(--line)" stroke-width="1.5"/><clipPath id="cu"><circle cx="${X}" cy="${Y}" r="${r}"/></clipPath><g clip-path="url(#cu)"><rect x="${X-r}" y="${Y-r}" width="${2*r}" height="${2*r}" fill="var(--water)"/><ellipse cx="${X}" cy="${fy}" rx="64" ry="25" fill="var(--card)" opacity=".55" stroke="${g}" stroke-width="1"/>`;
+  const on=S.stir==='med',a=on?ang:.2,dx=26*Math.cos(a),dy=9*Math.sin(a),G=[];
+  S.portions.forEach((p,j)=>{const u=undis(p);if(u<.006)return;for(let i=0;i<16;i++){const z=9.5*Math.cbrt(Math.max(0,u*(1+.04*i)-.012*i*(1-u)));if(z<1.6)continue;const R0=30+((i*7+j*3)%5)*6.5,b=(on?ang*(.16+.02*(i%3)):0)+i*2.4+j;G.push([X+R0*Math.cos(b),fy+R0*.36*Math.sin(b),z]);}});
+  G.sort((p,q)=>p[1]-q[1]);const cube=q=>`<rect x="${q[0]-q[2]/2}" y="${q[1]-q[2]}" width="${q[2]}" height="${q[2]}" fill="#fff" stroke="#5b6d72" stroke-width="1.1"/>`;
+  s+=G.filter(q=>q[1]<fy).map(cube).join('')+`<line x1="${X-dx}" y1="${fy-dy-3}" x2="${X+dx}" y2="${fy+dy-3}" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>`+G.filter(q=>q[1]>=fy).map(cube).join('');
+  return s+`</g><circle cx="${X}" cy="${Y}" r="${r}" fill="none" stroke="${g}" stroke-width="2.5"/><text x="${X-r-6}" y="${Y-52}" text-anchor="end" font-size="${slim()?17:13}" fill="var(--muted)" font-family="Assistant">תקריב</text>`;}
+function zoomDraw(c){const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);const v0=85,v1=105,Y=v=>H-8-(v-v0)/(v1-v0)*(H-16);
+  const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim();
+  g.fillStyle=col('--water');const ly=Y(clip(S.cyl,v0-1,v1+1));g.fillRect(42,ly,80,H-ly);g.strokeStyle=col('--glass');g.lineWidth=2;g.strokeRect(42,2,80,H-4);
+  g.beginPath();g.moveTo(43,ly-4);g.quadraticCurveTo(82,ly+5,121,ly-4);g.strokeStyle='#6d8790';g.stroke();
+  g.fillStyle=col('--muted');g.font='15px IBM Plex Mono';g.direction='ltr';
+  for(let v=v0;v<=v1;v++){const y=Y(v);g.strokeStyle=col('--muted');g.lineWidth=1.2;g.beginPath();g.moveTo(42,y);g.lineTo(42+(v%5?10:20),y);g.stroke();if(v%5===0)g.fillText(v,4,y+5);}g.fillStyle=col('--muted');g.fillText('mL',92,20);}
+function draw(){const cv=$('cv');$('cvGhost').hidden=S.collecting;cv.parentNode.hidden=!S.collecting;if(S.collecting)paintRun(cv,$('crec'));}
+function paintRun(cv,cr){const g=cv.getContext('2d');const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*devicePixelRatio;cv.height=h*devicePixelRatio;g.scale(devicePixelRatio,devicePixelRatio);g.direction='ltr';
+  const p={l:52,r:12,t:cr&&!cr.hidden?cr.offsetHeight+8:22,b:24},cs=getComputedStyle(document.documentElement),col=v=>cs.getPropertyValue(v).trim();
+  const t0=S.log.length?S.log[0][0]:0,t1=Math.max(t0+60,S.t),vis=S.log,top=Math.max(S.range===200?20:300,...vis.map(q=>q[1]))*1.12,ys=[1,2,5,10,25,50,100,250,500,1000,2000,2500,5000].find(v=>top/v<=5)||10000,ymax=Math.ceil(top/ys)*ys;
+  const X=t=>p.l+(t-t0)/(t1-t0)*(w-p.l-p.r),Y=v=>h-p.b-v/ymax*(h-p.t-p.b);
+  g.font='11px IBM Plex Mono, monospace';g.lineWidth=1;g.textAlign='left';
+  for(let v=0;v<=ymax+1e-9;v+=ys){g.strokeStyle=col('--grid');g.beginPath();g.moveTo(p.l,Y(v));g.lineTo(w-p.r,Y(v));g.stroke();g.fillStyle=col('--muted');g.fillText(v,4,Y(v)+4);}
+  g.fillText('µS/cm',4,10);
+  const pps=(w-p.l-p.r)/(t1-t0),st=[10,20,30,60,120,300].find(v=>v*pps>=46)||600;for(let t=Math.ceil(t0/st)*st;t<=t1-st*.4;t+=st)g.fillText(Math.round(t),X(t)-8,h-6);
+  g.direction='rtl';g.textAlign='right';g.fillText('זמן (s)',w-p.r,h-p.b-6);g.direction='ltr';g.textAlign='left';
+  g.setLineDash([4,4]);g.strokeStyle=col('--muted');for(const q of S.portions){if(q.tAdd<t0)continue;g.beginPath();g.moveTo(X(q.tAdd),p.t);g.lineTo(X(q.tAdd),h-p.b);g.stroke();}g.setLineDash([]);
+  g.strokeStyle=col('--acc');g.lineWidth=2.2;g.beginPath();vis.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.stroke();
+  for(const r of S.recs){if(r.t<t0)continue;g.fillStyle=r.sat?col('--warn'):col('--acc');g.beginPath();g.arc(X(r.t),Y(r.val),5,0,7);g.fill();}}
+function table(){let r='';for(let i=0;i<=NP;i++){const x=recOf(i),p=S.portions[i-1],d=S.dishes[i-1];const cur=x&&((S.stage==='rec'&&i===S.n)||((S.stage==='recW'||S.stage==='add'&&S.n===0)&&i===0));
+  r+=`<tr class="${cur?'new':''}"><td>${i?i:'מים'}</td><td>${d?d.mDisp.toFixed(2):''}</td><td>${x?(x.dec?x.val.toFixed(1):x.val)+(x.sat?'<br><span class="sat">מעל תחום המדידה</span>':''):''}${i===4&&S.pred!==null?`<span class="predtag">חיזוי: <span class="ltr">${S.pred}</span></span>`:''}</td></tr>`;}$('tb').innerHTML=r;}
+function go(){store();pre();spUI();{const [vx,vy,vw,vh]=VB(),H=S.stage==='weigh'?46:S.stage==='water'?42:meas()?(innerWidth>1250?30:28):S.probeIn?26:38,sb=$('stagebox');$('svg').setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);sb.style.setProperty('--ar',`${vw}/${vh}`);sb.style.setProperty('--mw',`calc(${H}vh * ${vw} / ${vh})`);document.body.classList.toggle('meas',meas());document.body.classList.toggle('stopped',S.stopped);if(lastScene!==S.stage){if((lastScene==='weigh'||lastScene==='water'))document.querySelectorAll('.fb').forEach(e=>e.remove());lastScene=S.stage;}document.body.classList.toggle('nobot',!['weigh','water'].includes(S.stage));document.body.classList.toggle('pre',PRE.includes(S.stage));}document.body.classList.toggle('prep',!S.collecting);$('lower').hidden=!S.collecting;const hasT=S.recs.length>0,tb=document.querySelector('#t-exp .tbl');tb.hidden=!hasT;$('lower').classList.toggle('notbl',!hasT||!$('lower').contains(tb));$('sideTbl').hidden=!hasT||!$('sideTbl').contains(tb);$('now').innerHTML='<span>'+nowTxt().replace(/(\d+(\.\d+)? ?(mL|g))/g,'<span class="ltr">$1</span>')+'</span>';side();overlay();table();draw();}
+document.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{S.ovr=true;setSp(+b.dataset.s);});
+/* ===== saving and restoring ===== */
+function store(){Lab.S.bench=S;Lab.save();}
+function load(b){S=fresh();if(b){for(const k in S)if(b[k]!==undefined&&b[k]!==null)S[k]=b[k];
+    Object.assign(S,{drop:null,rem:0,spat:null,pend:null,busy:false,pouring:false,tilt:0,anim:null,askR:false,askS:false});
+    if(S.stage==='weigh'){S.bal={dish:S.bal.dish,salt:full()?S.bal.salt:0,tare:full()?S.bal.tare:0};if(nd()===NP)S.stage='water';}
+    if(S.stage==='water'&&S.poured){S.cyl=0;S.stage='probe';}
+    if(S.stage==='probe'&&S.stir==='med')S.stage='recW';if(S.stage==='recW'&&recOf(0))S.stage='add';
+    if(S.stage==='rec'&&S.n>S.portions.length)S.n=S.portions.length;}}
+load(Lab.S.bench);requestAnimationFrame(loop);
+const vis=()=>Lab.S.tab==='exp';
+addEventListener('resize',()=>{if(vis())draw();});matchMedia('(max-width:820px)').addEventListener('change',()=>{if(vis())go();});matchMedia('(min-width:901px)').addEventListener('change',()=>{if(vis())go();});
+const mq=matchMedia('(max-width:1250px) and (min-width:901px)'),place=()=>{const t=document.querySelector('#t-exp .tbl');(mq.matches?$('sideTbl'):$('lower')).appendChild(t);};mq.addEventListener('change',()=>{place();if(vis())go();});place();
+return {show(){lastW=performance.now();spUI();go();},reset(){S=fresh();setSp(1);store();},paintRun:cv=>paintRun(cv,null),get S(){return S;}};
+})();
+
 /* ---------- start ---------- */
 go(S.tab==='gate'?'exp':S.tab);
-requestAnimationFrame(tick);
 })();
 </script>
 </body>
