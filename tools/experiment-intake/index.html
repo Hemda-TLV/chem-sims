@@ -12,7 +12,15 @@
 </head>
 <body><main>
 <header><h1>קליטת ניסוי חדש למאגר הכימיה</h1><p>טופס לניסויים שאינם ברמה 3. אפשר להתחיל בטופס ריק או לטעון טיוטה מקומית. הפרטים נשארים בדפדפן עד שתבחר לשמור קובץ או להדביק אותם בשיחה.</p></header>
-<section><label for="draft">טעינת טיוטה מקומית (JSON)</label><input id="draft" type="file" accept=".json,application/json"><button type="button" id="save" class="secondary">שמירת טיוטה מקומית</button><p id="status" role="status"></p></section>
+<section>
+<h2>שמירה והמשך עבודה</h2>
+<p id="draft-help">טיוטה היא קובץ שנשמר במחשב ושומר את מה שמילאת בטופס, כולל קישורים. אם קיבלת קובץ טיוטה מוכן או ששמרת אחד קודם, בחר אותו כאן והשדות יתמלאו. הסיומת של הקובץ היא <bdi>.json</bdi>.</p>
+<label for="draft">טעינת קובץ טיוטה מהמחשב</label>
+<input id="draft" type="file" accept=".json,application/json" aria-describedby="draft-help">
+<p id="save-help">רוצה להמשיך בפעם אחרת? שמור טיוטה וטען אותה כשתחזור. אם מסיימים עכשיו, אפשר לדלג על שמירת הטיוטה. שמירה או טעינה של טיוטה אינן מעדכנות את המאגר.</p>
+<button type="button" id="save" class="secondary" aria-describedby="save-help">שמירת טיוטה מקומית</button>
+<p id="status" role="status"></p>
+</section>
 <form id="intake">
 <section><h2>פרטי הניסוי</h2><p id="lists-status"></p><div class="grid" id="fields">
 <label class="wide">שם הניסוי *<input name="שם הניסוי" required></label>
