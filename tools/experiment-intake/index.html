@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <title>קליטת ניסוי חדש | חמד״ע</title>
 <style>
 *{box-sizing:border-box}body{font:16px/1.55 Arial,sans-serif;color:#23372e;background:#f4f6f2;margin:0}main{max-width:900px;margin:auto;padding:24px}h1{margin:0}h2{margin:0 0 12px}section{padding:20px;background:white;border:1px solid #d9e2da;border-radius:12px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}label{display:block;font-weight:bold}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;color:inherit;border:1px solid #91a599;border-radius:6px;padding:7px;background:white}textarea{resize:vertical}button{border:1px solid #245c47;border-radius:7px;background:#245c47;color:white;padding:8px 14px;margin:5px 0 5px 6px;cursor:pointer}button.secondary{background:white;color:#245c47}.source{padding:14px;margin:12px 0;border:1px solid #d9e2da;border-radius:8px}.source label{margin-bottom:6px}@media(max-width:640px){main{padding:14px}.grid{grid-template-columns:1fr}}
@@ -41,9 +41,10 @@
 </form>
 <template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר<input name="url" type="url" placeholder="https://" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
 </main>
-<!-- נתוני אתר המאגר, שנוצרים מהגיליון. קריאה בלבד. אם הקובץ לא נטען, הטופס עובד עם הרשימות שבקוד. -->
+<!-- הרשימות נקראות מהגיליון בכל פתיחה או רענון (live.js של אתר המאגר). אם הגיליון לא נקרא: העותק השמור באתר, ואחריו הרשימות שבקוד. קריאה בלבד. -->
 <script>document.write('<script src="/experiments-catalog/data/experiments.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
-<script>
+<script src="/experiments-catalog/js/live.js"></script>
+<script type="module">
 // רשימות גיבוי, מהלשונית "רשימות" בגיליון ב־26.12.2026. syncLists מחליפה אותן ברשימות שאתר המאגר מפרסם.
 const LISTS = {
   "רמה": ["רמה 2", "רמה 1", "ניסוי מעבדה כיתתי", "הדגמה", "פרויקט / עבודת גמר", "רמה 2 חלקי"],
@@ -54,10 +55,11 @@ const LISTS = {
 };
 const REQUIRED_PICK = 'רמה'; // רשימה סגורה: בלי "אחר"
 const SOURCE_LABELS = {title: 'כותרת', type: 'סוג', url: 'קישור', description: 'תיאור', year: 'שנת לימודים'};
-// אתר המאגר מפרסם את הלשונית "רשימות" במלואה (CATALOG.lists). רשימה חסרה או ריקה נשארת בגרסת הגיבוי.
-function syncLists() {
+// sheetLists: הרשימות כפי שהן עכשיו בגיליון, או null. CATALOG.lists: העותק השמור באתר המאגר. רשימה חסרה או ריקה נשארת בגרסת הגיבוי.
+function syncLists(sheetLists) {
   const backup = 'הרשימות נכונות ל־26.12.2026, וערך חסר אפשר לכתוב ב"אחר" או ב"הערות להמשך".';
-  const {date, lists} = window.CATALOG || {};
+  const {date, lists: saved} = window.CATALOG || {};
+  const lists = sheetLists || saved;
   if (!lists) return 'הרשימות מאתר המאגר לא נטענו. ' + backup;
   const missing = [];
   const live = name => {
@@ -79,9 +81,12 @@ function syncLists() {
     if (values.length) select.replaceChildren(new Option('לבחירה', ''), ...values.map(value => new Option(value, value)));
   }
   if (missing.length) return 'לא התקבלו מאתר המאגר הרשימות: ' + missing.join(', ') + '. במקומן מוצגות רשימות הגיבוי. ' + backup;
-  return 'הרשימות מעודכנות לפי הגיליון (נתוני אתר המאגר מ־' + date + ').';
+  return sheetLists ? 'הרשימות מעודכנות מהגיליון.' : 'הגיליון לא נקרא. מוצגות הרשימות מהעותק השמור מ־' + date + '. אפשר לרענן ולנסות שוב.';
 }
-document.getElementById('lists-status').textContent = syncLists();
+document.getElementById('lists-status').textContent = 'קורא את הרשימות מהגיליון…';
+document.querySelector('main').inert = true; // עד שהרשימות מוכנות, לכל היותר כמה שניות
+document.getElementById('lists-status').textContent = syncLists(window.liveLists ? await window.liveLists() : null);
+document.querySelector('main').inert = false;
 const byId = id => document.getElementById(id);
 const sourced = byId('sources');
 let dirty = false;
