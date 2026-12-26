@@ -3,69 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>קליטת ניסוי חדש | חמד״ע</title>
 <style>
-*{box-sizing:border-box}body{font:16px/1.55 Arial,sans-serif;color:#23372e;background:#f4f6f2;margin:0}main{max-width:900px;margin:auto;padding:24px}h1{margin:0}h2{margin:0 0 12px}section{padding:20px;background:white;border:1px solid #d9e2da;border-radius:12px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}label{display:block;font-weight:bold}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;color:inherit;border:1px solid #91a599;border-radius:6px;padding:7px;background:white}textarea{resize:vertical}button{border:1px solid #245c47;border-radius:7px;background:#245c47;color:white;padding:8px 14px;margin:5px 0 5px 6px;cursor:pointer}button.secondary{background:white;color:#245c47}.source{padding:14px;margin:12px 0;border:1px solid #d9e2da;border-radius:8px}.source label{margin-bottom:6px}#status{min-height:1.5em}@media(max-width:640px){main{padding:14px}.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{font:16px/1.55 Arial,sans-serif;color:#23372e;background:#f4f6f2;margin:0}main{max-width:900px;margin:auto;padding:24px}h1{margin:0}h2{margin:0 0 12px}section{padding:20px;background:white;border:1px solid #d9e2da;border-radius:12px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}label{display:block;font-weight:bold}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;color:inherit;border:1px solid #91a599;border-radius:6px;padding:7px;background:white}textarea{resize:vertical}button{border:1px solid #245c47;border-radius:7px;background:#245c47;color:white;padding:8px 14px;margin:5px 0 5px 6px;cursor:pointer}button.secondary{background:white;color:#245c47}.source{padding:14px;margin:12px 0;border:1px solid #d9e2da;border-radius:8px}.source label{margin-bottom:6px}@media(max-width:640px){main{padding:14px}.grid{grid-template-columns:1fr}}
+.pick{border:1px solid #d9e2da;border-radius:8px;padding:10px 12px;margin:0;min-width:0}.pick legend,.pick summary{font-weight:bold}.pick summary{cursor:pointer}.chosen{font-weight:normal;color:#245c47}.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 14px;margin:8px 0}.options label,.other{font-weight:normal}#status{white-space:pre-line}#status:empty{min-height:0;margin:0}
 </style>
 </head>
 <body><main>
 <header><h1>קליטת ניסוי חדש למאגר הכימיה</h1><p>טופס לניסויים שאינם ברמה 3. אפשר להתחיל בטופס ריק או לטעון טיוטה מקומית. הפרטים נשארים בדפדפן עד שתבחר לשמור קובץ או להדביק אותם בשיחה.</p></header>
 <section><label for="draft">טעינת טיוטה מקומית (JSON)</label><input id="draft" type="file" accept=".json,application/json"><button type="button" id="save" class="secondary">שמירת טיוטה מקומית</button><p id="status" role="status"></p></section>
 <form id="intake">
-<section><h2>פרטי הניסוי</h2><div class="grid" id="fields">
-<label>שם הניסוי *<input name="שם הניסוי" required ></label>
-<label>רמה<select name="רמה" required><option value="">לבחירה</option><option>רמה 1</option><option>רמה 2</option><option>רמה 2 חלקי</option><option>ניסוי מעבדה כיתתי</option><option>הדגמה</option><option>פרויקט / עבודת גמר</option></select></label>
-<label>נושאים<input name="נושאים"  ></label>
-<label>פרק לימוד<input name="פרק לימוד"  ></label>
-<label>שיטות מדידה<input name="שיטות מדידה"  ></label>
-<label>שיטת מדידה (פירוט)<input name="שיטת מדידה (פירוט)"  ></label>
+<section><h2>פרטי הניסוי</h2><p id="lists-status"></p><div class="grid" id="fields">
+<label class="wide">שם הניסוי *<input name="שם הניסוי" required></label>
+<div class="wide" data-pick="רמה"></div>
+<div class="wide" data-pick="נושאים"></div>
+<div class="wide" data-pick="פרק לימוד"></div>
+<div class="wide" data-pick="שיטות מדידה"></div>
+<label class="wide">שיטת מדידה (פירוט)<input name="שיטת מדידה (פירוט)"  ></label>
 <label class="wide">רקע וכיוון לחקר<textarea name="רקע וכיוון לחקר" rows="3"></textarea></label>
 <label class="wide">הערות פדגוגיות<textarea name="הערות פדגוגיות" rows="3"></textarea></label>
 <label>מילות מפתח<input name="מילות מפתח"  ></label>
-<label>מורים<input name="מורים"  ></label>
+<div class="wide" data-pick="מורים"></div>
 <label>שנים<input name="שנים"  ></label>
 <label>מצב ביצוע<select name="מצב ביצוע" ><option value="">לבחירה</option><option>טרם נוסה</option><option>נבדק על ידי מורה</option><option>בוצע עם תלמידים</option><option>בוצע חלקית</option><option>מתבצע כעת</option><option>נוסה ללא הצלחה</option><option>לא ידוע</option></select></label>
 <label class="wide">ביצוע בחמד״ע<textarea name="ביצוע בחמד״ע" rows="3"></textarea></label>
 <label class="wide">הערות לביצוע<textarea name="הערות לביצוע" rows="3"></textarea></label>
 <label>ניסויים קשורים<input name="ניסויים קשורים"  ></label>
 <label>תקציר לכרטיס<input name="תקציר לכרטיס"  ></label>
-<label>תמונה ראשית<input name="תמונה ראשית"  ></label>
 <label class="wide">איפה זה פוגש אותנו<textarea name="איפה זה פוגש אותנו" rows="3"></textarea></label>
-<label>קישור לתיקייה<input name="קישור לתיקייה"  dir="ltr"></label>
+<label>קישור לתיקייה<input name="קישור לתיקייה" type="url" placeholder="https://" dir="ltr"></label>
 <label>נתיב תיקייה מסונכרנת במחשב<input name="נתיב תיקייה מסונכרנת במחשב"  ></label>
 <label>מסמך להכנה<select name="מסמך להכנה" ><option value="">לבחירה</option><option>תיאור מלא</option><option>הוראות ניסוי</option><option>דף עבודה לתלמיד</option></select></label>
-</div><p>אפשר להזין כמה נושאים או פרקי לימוד, מופרדים בפסיקים. את מזהה CHEM ואת תאריכי הרישום קובעים בהצעה למאגר.</p></section>
-<section><h2>מקורות</h2><p>לכל קובץ בשיירפוינט הדבק קישור שיתוף ישיר. לדוח תלמידים הוסף שנת לימודים וכותרת ללא שמות תלמידים.</p><div id="sources"></div><button type="button" id="add" class="secondary">הוספת מקור</button></section>
-<section><h2>בדיקה והעברה לשיחה</h2><label>הערות להמשך<textarea id="notes" rows="3"></textarea></label><label><input id="reviewed" type="checkbox" required> בדקתי את הפרטים ואת שיוך הקישורים למקורות</label><button type="submit">הכנת טקסט להדבקה בשיחה</button><div id="handoff" hidden><label>טקסט להעברה לשיחה<textarea id="result" rows="12" readonly></textarea></label><button type="button" id="copy" class="secondary">העתקת הטקסט</button><span id="copy-status" role="status"></span></div></section>
+</div><p>שדות המסומנים בכוכבית הם חובה. ערך שאינו ברשימה כותבים בשורה "אחר", וכמה ערכים מפרידים בפסיקים. את מזהה CHEM ואת תאריכי הרישום קובעים בהצעה למאגר.</p></section>
+<section><h2>מקורות</h2><p>לכל קובץ בשיירפוינט הדבק קישור שיתוף ישיר. בדוח תלמידים חובה למלא שנת לימודים וכותרת, ללא שמות תלמידים.</p><div id="sources"></div><button type="button" id="add" class="secondary">הוספת מקור</button></section>
+<section><h2>בדיקה והעברה לשיחה</h2><label>הערות להמשך<textarea id="notes" rows="3"></textarea></label><label><input id="reviewed" type="checkbox" required> בדקתי את הפרטים ואת שיוך הקישורים למקורות *</label><button type="submit">הכנת טקסט להדבקה בשיחה</button><div id="handoff" hidden><label>טקסט להעברה לשיחה<textarea id="result" rows="12" readonly></textarea></label><button type="button" id="copy" class="secondary">העתקת הטקסט</button><span id="copy-status" role="status"></span></div></section>
 </form>
-<template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר או נתיב באתר<input name="url" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label><label>מורה<input name="teacher"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
+<template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר<input name="url" type="url" placeholder="https://" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
 </main>
+<!-- נתוני אתר המאגר, שנוצרים מהגיליון. קריאה בלבד. אם הקובץ לא נטען, הטופס עובד עם הרשימות שבקוד. -->
+<script src="/experiments-catalog/data/experiments.js"></script>
 <script>
+// רשימות גיבוי, מהלשונית "רשימות" בגיליון ב־26.12.2026. syncLists מעדכנת אותן מנתוני אתר המאגר.
+const LISTS = {
+  "רמה": ["רמה 2", "רמה 1", "ניסוי מעבדה כיתתי", "הדגמה", "פרויקט / עבודת גמר", "רמה 2 חלקי"],
+  "נושאים": ["חמצון-חיזור", "אלקטרוכימיה", "קינטיקה וקטליזה", "חומצה-בסיס", "שיווי משקל ומסיסות", "תרמודינמיקה ואנרגיה", "קומפלקסים ויוני מתכות", "ספקטרוסקופיה ובליעת אור", "פלואורסצנציה וזוהר", "פוטוכימיה וצילום", "טיהור מים וסביבה", "ספיחה", "כימיה ירוקה וקיימות", "פולימרים וג׳לים", "תרופות ושחרור מבוקר", "דיפוזיה", "כוחות בין-מולקולריים ופני שטח", "כימיה של מזון", "פיגמנטים וצבענים", "צביעת בדים, שיער וקוסמטיקה", "מיצוי והפרדה", "כימיה אורגנית וסינתזה", "ננוכימיה וחומרים", "חלבונים וביוכימיה", "בעירה וגזים", "חיישנים ומדידה"],
+  "פרק לימוד": ["כיתה י' - מבנה האטום", "כיתה י' - יסודות החקר", "כיתה י' - חומרים מולקולריים", "כיתה י' - תערובות ותרכובות", "כיתה י' - חומרים יוניים", "כיתה י' - מתכות", "כיתה י' - חומרים אטומריים", "כיתה י' - סריגים", "סטויכומטריה", "שיקועים", "חומצות ובסיסים", "סטויכומטריה - מסות", "סטויכומטריה - ריכוזים", "סטויכומטריה - גזים", "חמצון חיזור", "כוחות בין מולקולריים", "אנרגיה", "שיווי משקל כימי", "קינטיקה", "תרמודינמיקה", "ספקטרוסקופיה", "כימיה ירוקה-סביבתית", "פולימרים", "ביוכימיה"],
+  "שיטות מדידה": ["ספקטרופוטומטר – תחום נראה", "ספקטרופוטומטר – UV", "פלואורסצנציה / פלואורימטר", "צילום וניתוח צבע (RGB)", "חיישן אור / UV", "מד pH", "חיישן ORP", "כרומטוגרפיה (TLC, נייר, עמודה)", "כרומטוגרפיית גזים (GC)", "טיטרציה", "עכירות", "מדחום", "מיקרוסקופ", "טרם הוגדרה", "מאזניים", "שעון עצר", "משורה", "מד מוליכות", "וולטמטריה מחזורית", "מדידת זרם", "מדידת מתח", "צילום וניתוח דיגיטלי", "תצפית חזותית", "ספירה חזותית", "חיישן CO₂", "חיישן חמצן", "מדידת גובה", "מדידת ממדים", "מדידת נפח", "מד כוח", "ויסקומטר", "בדיקת חוזק במתיחה", "בדיקת חוזק מכני", "מבחן שקיעה"],
+  "מורים": ["איתן", "יעל", "אביב", "אירנה", "רעיה", "זאב", "יוליה", "רותי", "ולריה", "אלה", "בן", "רון", "אבי", "אסנת", "נטלי", "דינה", "ירדן", "רותם", "מרינה", "אושרית"]
+};
+const REQUIRED_PICK = 'רמה'; // רשימה סגורה: בלי "אחר"
+const SOURCE_LABELS = {title: 'כותרת', type: 'סוג', url: 'קישור', description: 'תיאור', year: 'שנת לימודים'};
+// פרקי הלימוד מגיעים מהאתר כרשימה מלאה. בשאר הרשימות נוספים ערכים חדשים שכבר נמצאים בשימוש במאגר.
+function syncLists() {
+  try {
+    const {date, chapters, experiments} = window.CATALOG;
+    const used = pick => experiments.flatMap(pick).filter(value => value && typeof value === 'string');
+    const live = {
+      'רמה': used(e => e.levels || []).filter(value => value !== 'רמה 3'),
+      'נושאים': used(e => e.topics || []),
+      'שיטות מדידה': used(e => e.methods || []),
+      'מורים': used(e => e.teachers || [])
+    };
+    const selects = [
+      [document.querySelector('[name="מצב ביצוע"]'), used(e => e.status || [])],
+      [document.getElementById('source').content.querySelector('[name="type"]'), used(e => (e.src || []).map(s => s.t))]
+    ];
+    if (chapters.length) LISTS['פרק לימוד'] = [...chapters];
+    for (const [name, values] of Object.entries(live)) LISTS[name] = [...new Set([...LISTS[name], ...values])];
+    for (const [select, values] of selects) {
+      for (const value of new Set(values)) {
+        if (![...select.options].some(option => option.value === value)) select.append(new Option(value, value));
+      }
+    }
+    return 'הרשימות מעודכנות לפי אתר המאגר (' + date + ').';
+  } catch {
+    return 'נתוני אתר המאגר לא נטענו. הרשימות נכונות ל־26.12.2026, וערך חסר אפשר לכתוב ב"אחר".';
+  }
+}
+document.getElementById('lists-status').textContent = syncLists();
 const byId = id => document.getElementById(id);
 const sourced = byId('sources');
-const fields = [...byId('fields').querySelectorAll('[name]')];
+let dirty = false;
+
+function make(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+// מפריד לפי פסיקים, אבל שומר ערך מהרשימה שיש בו פסיק, כמו "כרומטוגרפיה (TLC, נייר, עמודה)"
+function splitList(text, known) {
+  const byLength = [...known].sort((a, b) => b.length - a.length);
+  const out = [];
+  let rest = text;
+  while ((rest = rest.replace(/^[\s,;]+/, ''))) {
+    const hit = byLength.find(k => rest.startsWith(k) && /^\s*([,;]|$)/.test(rest.slice(k.length)));
+    const part = hit || rest.split(/[,;]/)[0];
+    out.push(part.trim());
+    rest = rest.slice(part.length);
+  }
+  return [...new Set(out)];
+}
+function buildPick(host) {
+  const name = host.dataset.pick;
+  const known = LISTS[name];
+  const closed = name === REQUIRED_PICK;
+  const boxes = known.map(value => make('input', {type: 'checkbox', value}));
+  const options = make('div', {className: 'options'}, ...boxes.map(box => make('label', {}, box, ' ' + box.value)));
+  const other = make('input', {type: 'text'});
+  const chosen = make('span', {className: 'chosen'});
+  const read = () => [...new Set([...boxes.filter(box => box.checked).map(box => box.value), ...splitList(other.value, known)])];
+  const refresh = () => {
+    const values = read();
+    chosen.textContent = values.length ? ': ' + values.join(', ') : '';
+    if (closed) boxes[0].setCustomValidity(values.length ? '' : 'צריך לבחור רמה אחת לפחות.');
+  };
+  if (closed) {
+    host.append(make('fieldset', {className: 'pick'}, make('legend', {}, name + ' *'), options));
+  } else {
+    host.append(make('details', {className: 'pick'}, make('summary', {}, name, chosen), options,
+      make('label', {className: 'other'}, 'אחר', other)));
+  }
+  host.addEventListener('input', refresh);
+  refresh();
+  return {
+    get: () => read().join(', '),
+    set(text) {
+      const values = splitList(text, known);
+      for (const box of boxes) box.checked = values.includes(box.value);
+      const unknown = values.filter(value => !known.includes(value));
+      other.value = closed ? '' : unknown.join(', ');
+      refresh();
+      return closed ? unknown.join(', ') : '';
+    },
+    unlisted: () => read().filter(value => !known.includes(value))
+  };
+}
+// כל שדה: get מחזיר טקסט, set מציב ומחזיר את מה שלא נקלט
+function plainField(input) {
+  return {
+    get: () => input.value.trim(),
+    set(text) {
+      input.value = text;
+      return input.tagName === 'SELECT' && input.value !== text ? text : '';
+    },
+    unlisted: () => []
+  };
+}
+const fields = new Map([...byId('fields').querySelectorAll('[name],[data-pick]')].map(node =>
+  node.dataset.pick ? [node.dataset.pick, buildPick(node)] : [node.name, plainField(node)]));
+
 function invalidateReview() {
   byId('reviewed').checked = false;
   byId('handoff').hidden = true;
+  byId('copy-status').textContent = '';
 }
+function changed() {
+  dirty = true;
+  byId('status').textContent = '';
+  invalidateReview();
+}
+function asText(value) {
+  if (typeof value === 'string') return value.trim();
+  if (typeof value === 'number') return String(value);
+  if (Array.isArray(value)) return value.map(asText).filter(Boolean).join(', ');
+  return value == null ? '' : JSON.stringify(value);
+}
+function checkSource(row) {
+  const get = name => row.querySelector('[name="' + name + '"]');
+  const report = get('type').value === 'דוח תלמידים';
+  get('title').setCustomValidity(report && !get('title').value.trim() ? 'בדוח תלמידים צריך כותרת, ללא שמות תלמידים.' : '');
+  get('year').setCustomValidity(report && !get('year').value.trim() ? 'בדוח תלמידים צריך שנת לימודים.' : '');
+}
+function checkUrl(input) {
+  const text = input.value.trim();
+  input.setCustomValidity(text && !/^https?:\/\/\S+$/.test(text) ? 'צריך קישור מלא שמתחיל ב־https://' : '');
+}
+function validate() {
+  const name = byId('fields').querySelector('[name="שם הניסוי"]');
+  name.setCustomValidity(name.value.trim() ? '' : 'צריך למלא את שם הניסוי.');
+  document.querySelectorAll('#intake input[type=url]').forEach(checkUrl);
+  [...sourced.children].forEach(checkSource);
+}
+// מחזיר את הערכים שלא נקלטו
 function addSource(values = {}) {
   const row = byId('source').content.firstElementChild.cloneNode(true);
+  const lost = [];
   for (const input of row.querySelectorAll('[name]')) {
-    input.value = typeof values[input.name] === 'string' ? values[input.name] : '';
+    const left = plainField(input).set(asText(values[input.name]));
+    if (left) lost.push(SOURCE_LABELS[input.name] + ': ' + left);
+  }
+  for (const [key, value] of Object.entries(values)) {
+    if (!(key in SOURCE_LABELS) && asText(value)) lost.push((key === 'teacher' ? 'מורה' : key) + ': ' + asText(value));
   }
   row.querySelector('.remove').onclick = () => {
     row.remove();
-    invalidateReview();
+    changed();
   };
   sourced.append(row);
-  return row;
+  return {row, lost};
 }
 function readDraft() {
   const sources = [...sourced.children].map(row => Object.fromEntries(
     [...row.querySelectorAll('[name]')].map(input => [input.name, input.value.trim()])
   )).filter(record => Object.values(record).some(Boolean));
-  return {version: 1, fields: Object.fromEntries(fields.map(input => [input.name, input.value.trim()])), sources, notes: byId('notes').value.trim()};
+  return {version: 1, fields: Object.fromEntries([...fields].map(([name, field]) => [name, field.get()])), sources, notes: byId('notes').value.trim()};
 }
 byId('draft').onchange = async event => {
   const file = event.target.files[0];
@@ -73,17 +215,31 @@ byId('draft').onchange = async event => {
   try {
     if (file.size > 1000000) throw new Error('size');
     const draft = JSON.parse(await file.text());
-    if (draft.version !== 1 || !draft.fields || Array.isArray(draft.fields) ||
+    if (!draft || draft.version !== 1 || !draft.fields || Array.isArray(draft.fields) ||
         typeof draft.fields !== 'object' || !Array.isArray(draft.sources) ||
         draft.sources.length > 50 || draft.sources.some(row => !row || typeof row !== 'object' || Array.isArray(row))) throw new Error('format');
-    for (const input of fields) {
-      input.value = typeof draft.fields[input.name] === 'string' ? draft.fields[input.name] : '';
+    if (dirty && !confirm('בטופס יש פרטים שלא נשמרו. לטעון את הטיוטה במקומם?')) return;
+    const lost = [];
+    for (const [name, field] of fields) {
+      const left = field.set(asText(draft.fields[name]));
+      if (left) lost.push(name + ': ' + left);
     }
-    byId('notes').value = typeof draft.notes === 'string' ? draft.notes : '';
+    for (const [name, value] of Object.entries(draft.fields)) {
+      if (!fields.has(name) && asText(value)) lost.push(name + ': ' + asText(value));
+    }
     sourced.replaceChildren();
-    for (const source of draft.sources) addSource(source);
+    draft.sources.forEach((source, index) => {
+      for (const item of addSource(source).lost) lost.push('מקור ' + (index + 1) + ', ' + item);
+    });
+    const unlisted = [...fields].filter(([, field]) => field.unlisted().length)
+      .map(([name, field]) => name + ': ' + field.unlisted().join(', '));
+    byId('notes').value = [asText(draft.notes), lost.length ? 'לא נקלט מהטיוטה:\n' + lost.join('\n') : ''].filter(Boolean).join('\n\n');
     invalidateReview();
-    byId('status').textContent = 'הטיוטה נטענה. אפשר לבדוק, לתקן ולהשלים.';
+    dirty = lost.length > 0;
+    const message = ['הטיוטה נטענה. אפשר לבדוק, לתקן ולהשלים.'];
+    if (lost.length) message.push('פרטים שלא נקלטו בשדות והועברו ל"הערות להמשך":', ...lost);
+    if (unlisted.length) message.push('ערכים שאינם ברשימות ונכנסו ל"אחר":', ...unlisted);
+    byId('status').textContent = message.join('\n');
   } catch {
     byId('status').textContent = 'לא ניתן לקרוא את הקובץ כטיוטת קליטה.';
   } finally {
@@ -97,24 +253,35 @@ byId('save').onclick = () => {
   link.download = 'chemistry-intake-draft.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  dirty = false;
 };
+window.addEventListener('beforeunload', event => {
+  if (dirty) event.preventDefault();
+});
 byId('add').onclick = () => {
-  addSource().querySelector('input').focus();
+  addSource().row.querySelector('input').focus();
   invalidateReview();
 };
 byId('intake').addEventListener('input', event => {
-  if (event.target.id !== 'reviewed' && event.target.id !== 'result') invalidateReview();
+  if (event.target.id !== 'reviewed' && event.target.id !== 'result') changed();
 });
+// בודק לפני שהדפדפן מחליט אם הטופס תקין
+byId('intake').querySelector('[type=submit]').addEventListener('click', validate);
+byId('intake').addEventListener('input', validate);
 byId('intake').onsubmit = event => {
   event.preventDefault();
   const draft = readDraft();
-  const lines = ['קליטת ניסוי חדש. הכן הצעה לאישור לפני כתיבה למאגר.', '', ...Object.entries(draft.fields).filter(([, value]) => value).map(([key, value]) => key + ' — ' + value)];
+  const lines = ['קליטת ניסוי חדש. הכן הצעה לאישור לפני כתיבה למאגר.', '', ...Object.entries(draft.fields).filter(([, value]) => value).map(([key, value]) => {
+    const unlisted = fields.get(key).unlisted();
+    return key + ' — ' + value + (unlisted.length ? ' (לא ברשימה: ' + unlisted.join(', ') + ')' : '');
+  })];
   if (draft.sources.length) {
-    lines.push('', 'מקורות', ...draft.sources.map(({title, type, url, description, year, teacher}, index) =>
-      [index + 1 + '. ' + (title || 'מקור'), type, url, description, year, teacher].filter(Boolean).join(' | ')));
+    lines.push('', 'מקורות', ...draft.sources.map((source, index) => (index + 1) + '. ' +
+      Object.entries(SOURCE_LABELS).filter(([key]) => source[key]).map(([key, label]) => label + ': ' + source[key]).join(' | ')));
   }
   if (draft.notes) lines.push('', 'הערות להמשך — ' + draft.notes);
   byId('result').value = lines.join('\n');
+  byId('copy-status').textContent = '';
   byId('handoff').hidden = false;
   byId('result').focus();
 };
@@ -122,6 +289,7 @@ byId('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(byId('result').value);
     byId('copy-status').textContent = 'הטקסט הועתק.';
+    dirty = false;
   } catch {
     byId('result').select();
     byId('copy-status').textContent = 'אפשר להעתיק את הטקסט המסומן.';
