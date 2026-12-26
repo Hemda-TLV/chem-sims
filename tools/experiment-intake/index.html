@@ -64,9 +64,7 @@ function syncLists() {
     const values = (Array.isArray(lists[name]) ? lists[name] : [])
       .filter(value => value && typeof value === 'string' && !(name === 'רמה' && value === 'רמה 3'));
     if (!values.length) missing.push(name);
-    return [...new Set(values.map(value =>
-      name === 'שיטות מדידה' && (value === 'מדחום' || value === 'מד חום') ? 'מד טמפרטורה' : value
-    ))];
+    return [...new Set(values)];
   };
   for (const name of Object.keys(LISTS)) {
     const values = live(name);
