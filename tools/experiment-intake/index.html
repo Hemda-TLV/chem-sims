@@ -42,9 +42,9 @@
 <template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר<input name="url" type="url" placeholder="https://" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
 </main>
 <!-- נתוני אתר המאגר, שנוצרים מהגיליון. קריאה בלבד. אם הקובץ לא נטען, הטופס עובד עם הרשימות שבקוד. -->
-<script src="/experiments-catalog/data/experiments.js"></script>
+<script>document.write('<script src="/experiments-catalog/data/experiments.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
 <script>
-// רשימות גיבוי, מהלשונית "רשימות" בגיליון ב־26.12.2026. syncLists מעדכנת אותן מנתוני אתר המאגר.
+// רשימות גיבוי, מהלשונית "רשימות" בגיליון ב־26.12.2026. syncLists מחליפה אותן ברשימות שאתר המאגר מפרסם.
 const LISTS = {
   "רמה": ["רמה 2", "רמה 1", "ניסוי מעבדה כיתתי", "הדגמה", "פרויקט / עבודת גמר", "רמה 2 חלקי"],
   "נושאים": ["חמצון-חיזור", "אלקטרוכימיה", "קינטיקה וקטליזה", "חומצה-בסיס", "שיווי משקל ומסיסות", "תרמודינמיקה ואנרגיה", "קומפלקסים ויוני מתכות", "ספקטרוסקופיה ובליעת אור", "פלואורסצנציה וזוהר", "פוטוכימיה וצילום", "טיהור מים וסביבה", "ספיחה", "כימיה ירוקה וקיימות", "פולימרים וג׳לים", "תרופות ושחרור מבוקר", "דיפוזיה", "כוחות בין-מולקולריים ופני שטח", "כימיה של מזון", "פיגמנטים וצבענים", "צביעת בדים, שיער וקוסמטיקה", "מיצוי והפרדה", "כימיה אורגנית וסינתזה", "ננוכימיה וחומרים", "חלבונים וביוכימיה", "בעירה וגזים", "חיישנים ומדידה"],
@@ -54,32 +54,32 @@ const LISTS = {
 };
 const REQUIRED_PICK = 'רמה'; // רשימה סגורה: בלי "אחר"
 const SOURCE_LABELS = {title: 'כותרת', type: 'סוג', url: 'קישור', description: 'תיאור', year: 'שנת לימודים'};
-// פרקי הלימוד מגיעים מהאתר כרשימה מלאה. בשאר הרשימות נוספים ערכים חדשים שכבר נמצאים בשימוש במאגר.
+// אתר המאגר מפרסם את הלשונית "רשימות" במלואה (CATALOG.lists). רשימה חסרה או ריקה נשארת בגרסת הגיבוי.
 function syncLists() {
-  try {
-    const {date, chapters, experiments} = window.CATALOG;
-    const used = pick => experiments.flatMap(pick).filter(value => value && typeof value === 'string');
-    const live = {
-      'רמה': used(e => e.levels || []).filter(value => value !== 'רמה 3'),
-      'נושאים': used(e => e.topics || []),
-      'שיטות מדידה': used(e => e.methods || []),
-      'מורים': used(e => e.teachers || [])
-    };
-    const selects = [
-      [document.querySelector('[name="מצב ביצוע"]'), used(e => e.status || [])],
-      [document.getElementById('source').content.querySelector('[name="type"]'), used(e => (e.src || []).map(s => s.t))]
-    ];
-    if (chapters.length) LISTS['פרק לימוד'] = [...chapters];
-    for (const [name, values] of Object.entries(live)) LISTS[name] = [...new Set([...LISTS[name], ...values])];
-    for (const [select, values] of selects) {
-      for (const value of new Set(values)) {
-        if (![...select.options].some(option => option.value === value)) select.append(new Option(value, value));
-      }
-    }
-    return 'הרשימות מעודכנות לפי אתר המאגר (' + date + ').';
-  } catch {
-    return 'נתוני אתר המאגר לא נטענו. הרשימות נכונות ל־26.12.2026, וערך חסר אפשר לכתוב ב"אחר".';
+  const backup = 'הרשימות נכונות ל־26.12.2026, וערך חסר אפשר לכתוב ב"אחר" או ב"הערות להמשך".';
+  const {date, lists} = window.CATALOG || {};
+  if (!lists) return 'הרשימות מאתר המאגר לא נטענו. ' + backup;
+  const missing = [];
+  const live = name => {
+    const values = (Array.isArray(lists[name]) ? lists[name] : [])
+      .filter(value => value && typeof value === 'string' && !(name === 'רמה' && value === 'רמה 3'));
+    if (!values.length) missing.push(name);
+    return [...new Set(values)];
+  };
+  for (const name of Object.keys(LISTS)) {
+    const values = live(name);
+    if (values.length) LISTS[name] = values;
   }
+  const selects = {
+    'מצב ביצוע': document.querySelector('[name="מצב ביצוע"]'),
+    'סוג מקור': document.getElementById('source').content.querySelector('[name="type"]')
+  };
+  for (const [name, select] of Object.entries(selects)) {
+    const values = live(name);
+    if (values.length) select.replaceChildren(new Option('לבחירה', ''), ...values.map(value => new Option(value, value)));
+  }
+  if (missing.length) return 'לא התקבלו מאתר המאגר הרשימות: ' + missing.join(', ') + '. במקומן מוצגות רשימות הגיבוי. ' + backup;
+  return 'הרשימות מעודכנות לפי הגיליון (נתוני אתר המאגר מ־' + date + ').';
 }
 document.getElementById('lists-status').textContent = syncLists();
 const byId = id => document.getElementById(id);
