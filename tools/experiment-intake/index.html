@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>קליטת ניסוי חדש | חמד״ע</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 Arial,sans-serif;color:#23372e;background:#f4f6f2;margin:0}main{max-width:900px;margin:auto;padding:24px}h1{margin:0}h2{margin:0 0 12px}section{padding:20px;background:white;border:1px solid #d9e2da;border-radius:12px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}label{display:block;font-weight:bold}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;color:inherit;border:1px solid #91a599;border-radius:6px;padding:7px;background:white}textarea{resize:vertical}button{border:1px solid #245c47;border-radius:7px;background:#245c47;color:white;padding:8px 14px;margin:5px 0 5px 6px;cursor:pointer}button.secondary{background:white;color:#245c47}.source{padding:14px;margin:12px 0;border:1px solid #d9e2da;border-radius:8px}.source label{margin-bottom:6px}#status{min-height:1.5em}@media(max-width:640px){main{padding:14px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><h1>קליטת ניסוי חדש למאגר הכימיה</h1><p>טופס לניסויים שאינם ברמה 3. אפשר להתחיל בטופס ריק או לטעון טיוטה מקומית. הפרטים נשארים בדפדפן עד שתבחר לשמור קובץ או להדביק אותם בשיחה.</p></header>
+<section><label for="draft">טעינת טיוטה מקומית (JSON)</label><input id="draft" type="file" accept=".json,application/json"><button type="button" id="save" class="secondary">שמירת טיוטה מקומית</button><p id="status" role="status"></p></section>
+<form id="intake">
+<section><h2>פרטי הניסוי</h2><div class="grid" id="fields">
+<label>שם הניסוי *<input name="שם הניסוי" required ></label>
+<label>רמה<select name="רמה" required><option value="">לבחירה</option><option>רמה 1</option><option>רמה 2</option><option>רמה 2 חלקי</option><option>ניסוי מעבדה כיתתי</option><option>הדגמה</option><option>פרויקט / עבודת גמר</option></select></label>
+<label>נושאים<input name="נושאים"  ></label>
+<label>פרק לימוד<input name="פרק לימוד"  ></label>
+<label>שיטות מדידה<input name="שיטות מדידה"  ></label>
+<label>שיטת מדידה (פירוט)<input name="שיטת מדידה (פירוט)"  ></label>
+<label class="wide">רקע וכיוון לחקר<textarea name="רקע וכיוון לחקר" rows="3"></textarea></label>
+<label class="wide">הערות פדגוגיות<textarea name="הערות פדגוגיות" rows="3"></textarea></label>
+<label>מילות מפתח<input name="מילות מפתח"  ></label>
+<label>מורים<input name="מורים"  ></label>
+<label>שנים<input name="שנים"  ></label>
+<label>מצב ביצוע<select name="מצב ביצוע" ><option value="">לבחירה</option><option>טרם נוסה</option><option>נבדק על ידי מורה</option><option>בוצע עם תלמידים</option><option>בוצע חלקית</option><option>מתבצע כעת</option><option>נוסה ללא הצלחה</option><option>לא ידוע</option></select></label>
+<label class="wide">ביצוע בחמד״ע<textarea name="ביצוע בחמד״ע" rows="3"></textarea></label>
+<label class="wide">הערות לביצוע<textarea name="הערות לביצוע" rows="3"></textarea></label>
+<label>ניסויים קשורים<input name="ניסויים קשורים"  ></label>
+<label>תקציר לכרטיס<input name="תקציר לכרטיס"  ></label>
+<label>תמונה ראשית<input name="תמונה ראשית"  ></label>
+<label class="wide">איפה זה פוגש אותנו<textarea name="איפה זה פוגש אותנו" rows="3"></textarea></label>
+<label>קישור לתיקייה<input name="קישור לתיקייה"  dir="ltr"></label>
+<label>נתיב תיקייה מסונכרנת במחשב<input name="נתיב תיקייה מסונכרנת במחשב"  ></label>
+<label>מסמך להכנה<select name="מסמך להכנה" ><option value="">לבחירה</option><option>תיאור מלא</option><option>הוראות ניסוי</option><option>דף עבודה לתלמיד</option></select></label>
+</div><p>אפשר להזין כמה נושאים או פרקי לימוד, מופרדים בפסיקים. את מזהה CHEM ואת תאריכי הרישום קובעים בהצעה למאגר.</p></section>
+<section><h2>מקורות</h2><p>לכל קובץ בשיירפוינט הדבק קישור שיתוף ישיר. לדוח תלמידים הוסף שנת לימודים וכותרת ללא שמות תלמידים.</p><div id="sources"></div><button type="button" id="add" class="secondary">הוספת מקור</button></section>
+<section><h2>בדיקה והעברה לשיחה</h2><label>הערות להמשך<textarea id="notes" rows="3"></textarea></label><label><input id="reviewed" type="checkbox" required> בדקתי את הפרטים ואת שיוך הקישורים למקורות</label><button type="submit">הכנת טקסט להדבקה בשיחה</button><div id="handoff" hidden><label>טקסט להעברה לשיחה<textarea id="result" rows="12" readonly></textarea></label><button type="button" id="copy" class="secondary">העתקת הטקסט</button><span id="copy-status" role="status"></span></div></section>
+</form>
+<template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר או נתיב באתר<input name="url" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label><label>מורה<input name="teacher"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const sourced = byId('sources');
+const fields = [...byId('fields').querySelectorAll('[name]')];
+function invalidateReview() {
+  byId('reviewed').checked = false;
+  byId('handoff').hidden = true;
+}
+function addSource(values = {}) {
+  const row = byId('source').content.firstElementChild.cloneNode(true);
+  for (const input of row.querySelectorAll('[name]')) {
+    input.value = typeof values[input.name] === 'string' ? values[input.name] : '';
+  }
+  row.querySelector('.remove').onclick = () => {
+    row.remove();
+    invalidateReview();
+  };
+  sourced.append(row);
+  return row;
+}
+function readDraft() {
+  const sources = [...sourced.children].map(row => Object.fromEntries(
+    [...row.querySelectorAll('[name]')].map(input => [input.name, input.value.trim()])
+  )).filter(record => Object.values(record).some(Boolean));
+  return {version: 1, fields: Object.fromEntries(fields.map(input => [input.name, input.value.trim()])), sources, notes: byId('notes').value.trim()};
+}
+byId('draft').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1000000) throw new Error('size');
+    const draft = JSON.parse(await file.text());
+    if (draft.version !== 1 || !draft.fields || Array.isArray(draft.fields) ||
+        typeof draft.fields !== 'object' || !Array.isArray(draft.sources) ||
+        draft.sources.length > 50 || draft.sources.some(row => !row || typeof row !== 'object' || Array.isArray(row))) throw new Error('format');
+    for (const input of fields) {
+      input.value = typeof draft.fields[input.name] === 'string' ? draft.fields[input.name] : '';
+    }
+    byId('notes').value = typeof draft.notes === 'string' ? draft.notes : '';
+    sourced.replaceChildren();
+    for (const source of draft.sources) addSource(source);
+    invalidateReview();
+    byId('status').textContent = 'הטיוטה נטענה. אפשר לבדוק, לתקן ולהשלים.';
+  } catch {
+    byId('status').textContent = 'לא ניתן לקרוא את הקובץ כטיוטת קליטה.';
+  } finally {
+    event.target.value = '';
+  }
+};
+byId('save').onclick = () => {
+  const file = new Blob([JSON.stringify(readDraft(), null, 2)], {type: 'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'chemistry-intake-draft.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+byId('add').onclick = () => {
+  addSource().querySelector('input').focus();
+  invalidateReview();
+};
+byId('intake').addEventListener('input', event => {
+  if (event.target.id !== 'reviewed' && event.target.id !== 'result') invalidateReview();
+});
+byId('intake').onsubmit = event => {
+  event.preventDefault();
+  const draft = readDraft();
+  const lines = ['קליטת ניסוי חדש. הכן הצעה לאישור לפני כתיבה למאגר.', '', ...Object.entries(draft.fields).filter(([, value]) => value).map(([key, value]) => key + ' — ' + value)];
+  if (draft.sources.length) {
+    lines.push('', 'מקורות', ...draft.sources.map(({title, type, url, description, year, teacher}, index) =>
+      [index + 1 + '. ' + (title || 'מקור'), type, url, description, year, teacher].filter(Boolean).join(' | ')));
+  }
+  if (draft.notes) lines.push('', 'הערות להמשך — ' + draft.notes);
+  byId('result').value = lines.join('\n');
+  byId('handoff').hidden = false;
+  byId('result').focus();
+};
+byId('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(byId('result').value);
+    byId('copy-status').textContent = 'הטקסט הועתק.';
+  } catch {
+    byId('result').select();
+    byId('copy-status').textContent = 'אפשר להעתיק את הטקסט המסומן.';
+  }
+};
+</script>
+</body></html>
