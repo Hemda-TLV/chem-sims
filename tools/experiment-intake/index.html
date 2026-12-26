@@ -42,8 +42,11 @@
 <template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר<input name="url" type="url" placeholder="https://" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
 </main>
 <!-- הרשימות נקראות מהגיליון בכל פתיחה או רענון (live.js של אתר המאגר). אם הגיליון לא נקרא: העותק השמור באתר, ואחריו הרשימות שבקוד. קריאה בלבד. -->
-<script>document.write('<script src="/experiments-catalog/data/experiments.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
-<script src="/experiments-catalog/js/live.js"></script>
+<script>
+// הזמן בכתובת גורם לדפדפן לטעון את הקבצים העדכניים ולא עותק ישן
+for (const file of ['data/experiments.js', 'js/live.js'])
+  document.write('<script src="/experiments-catalog/' + file + '?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');
+</script>
 <script type="module">
 // רשימות גיבוי, מהלשונית "רשימות" בגיליון ב־26.12.2026. syncLists מחליפה אותן ברשימות שאתר המאגר מפרסם.
 const LISTS = {
