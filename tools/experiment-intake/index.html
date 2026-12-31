@@ -11,7 +11,7 @@
 </style>
 </head>
 <body><main>
-<header><h1>קליטת ניסוי חדש למאגר הכימיה</h1><p>טופס לניסויים שאינם ברמה 3. אפשר להתחיל בטופס ריק או לטעון טיוטה מקומית. הפרטים נשארים בדפדפן עד שתבחר לשמור קובץ או להדביק אותם בשיחה.</p></header>
+<header><h1>קליטת ניסוי חדש למאגר הכימיה</h1><p>אפשר להתחיל בטופס ריק או לטעון טיוטה מקומית. הפרטים נשארים בדפדפן עד שתבחר לשמור קובץ או להדביק אותם בשיחה.</p><p><a href="https://docs.google.com/spreadsheets/d/1YefdTfxXTvwcdLEbZ8Rm_EP0h9L3ysHinStks4u8NVw/edit#gid=408523429" target="_blank" rel="noopener noreferrer">שגרת ההעלאה וכללי הקליטה במאגר</a></p></header>
 <section>
 <h2>שמירה והמשך עבודה</h2>
 <p id="draft-help">טיוטה היא קובץ שנשמר במחשב ושומר את מה שמילאת בטופס, כולל קישורים. אם קיבלת קובץ טיוטה מוכן או ששמרת אחד קודם, בחר אותו כאן והשדות יתמלאו. הסיומת של הקובץ היא <bdi>.json</bdi>.</p>
@@ -26,7 +26,7 @@
 <label class="wide">שם הניסוי *<input name="שם הניסוי" required></label>
 <div class="wide" data-pick="רמה"></div>
 <div class="wide" data-pick="נושאים"></div>
-<div class="wide" data-pick="פרק לימוד"></div>
+<div class="wide" id="curriculum-chapter" data-pick="פרק לימוד"></div>
 <div class="wide" data-pick="שיטות מדידה"></div>
 <label class="wide">שיטת מדידה (פירוט)<input name="שיטת מדידה (פירוט)"  ></label>
 <label class="wide">רקע וכיוון לחקר<textarea name="רקע וכיוון לחקר" rows="3"></textarea></label>
@@ -44,7 +44,7 @@
 <label>נתיב תיקייה מסונכרנת במחשב<input name="נתיב תיקייה מסונכרנת במחשב"  ></label>
 <label>מסמך להכנה<select name="מסמך להכנה" ><option value="">לבחירה</option><option>תיאור מלא</option><option>הוראות ניסוי</option><option>דף עבודה לתלמיד</option></select></label>
 </div><p>שדות המסומנים בכוכבית הם חובה. ערך שאינו ברשימה כותבים בשורה "אחר", וכמה ערכים מפרידים בפסיקים. את מזהה CHEM ואת תאריכי הרישום קובעים בהצעה למאגר.</p></section>
-<section><h2>מקורות</h2><p>לכל קובץ בשיירפוינט הדבק קישור שיתוף ישיר. בדוח תלמידים חובה למלא שנת לימודים וכותרת, ללא שמות תלמידים.</p><div id="sources"></div><button type="button" id="add" class="secondary">הוספת מקור</button></section>
+<section><h2>מקורות</h2><p>לכל קובץ בשיירפוינט הדבק קישור שיתוף ישיר. דף הרחבה למורה בוורד מוסיפים כמקור מסוג ״תיאור מלא״. בדוח תלמידים חובה למלא שנת לימודים וכותרת, ללא שמות תלמידים.</p><div id="sources"></div><button type="button" id="add" class="secondary">הוספת מקור</button></section>
 <section><h2>בדיקה והעברה לשיחה</h2><label>הערות להמשך<textarea id="notes" rows="3"></textarea></label><label><input id="reviewed" type="checkbox" required> בדקתי את הפרטים ואת שיוך הקישורים למקורות *</label><button type="submit">הכנת טקסט להדבקה בשיחה</button><div id="handoff" hidden><label>טקסט להעברה לשיחה<textarea id="result" rows="12" readonly></textarea></label><button type="button" id="copy" class="secondary">העתקת הטקסט</button><span id="copy-status" role="status"></span></div></section>
 </form>
 <template id="source"><fieldset class="source"><legend>מקור</legend><div class="grid"><label>כותרת<input name="title"></label><label>סוג מקור<select name="type"><option value="">לבחירה</option><option>מאמר</option><option>חומר נלווה</option><option>סרטון</option><option>אנימציה</option><option>תמונה</option><option>דוח תלמידים</option><option>הוראות ניסוי</option><option>הוראות ללבורנט</option><option>תיאור מלא</option><option>דף עבודה לתלמיד</option><option>תשובות לדף עבודה</option><option>מצגת</option><option>סימולציה</option><option>נתונים ותוצאות לדוגמה</option><option>מדריך למורה</option><option>רקע לתלמיד והכנה למבחן בעל פה</option></select></label><label class="wide">קישור ישיר<input name="url" type="url" placeholder="https://" dir="ltr"></label><label>תיאור<input name="description"></label><label>שנת לימודים<input name="year"></label></div><button type="button" class="secondary remove">הסרת מקור</button></fieldset></template>
@@ -58,7 +58,7 @@ for (const file of ['data/experiments.js', 'js/live.js'])
 <script type="module">
 // רשימות גיבוי, מהלשונית "רשימות" בגיליון ב־26.12.2026. syncLists מחליפה אותן ברשימות שאתר המאגר מפרסם.
 const LISTS = {
-  "רמה": ["רמה 2", "רמה 1", "ניסוי מעבדה כיתתי", "הדגמה", "פרויקט / עבודת גמר", "רמה 2 חלקי"],
+  "רמה": ["רמה 3", "רמה 2", "רמה 1", "ניסוי מעבדה כיתתי", "הדגמה", "פרויקט / עבודת גמר", "רמה 2 חלקי"],
   "נושאים": ["חמצון-חיזור", "אלקטרוכימיה", "קינטיקה וקטליזה", "חומצה-בסיס", "שיווי משקל ומסיסות", "תרמודינמיקה ואנרגיה", "קומפלקסים ויוני מתכות", "ספקטרוסקופיה ובליעת אור", "פלואורסצנציה וזוהר", "פוטוכימיה וצילום", "טיהור מים וסביבה", "ספיחה", "כימיה ירוקה וקיימות", "פולימרים וג׳לים", "תרופות ושחרור מבוקר", "דיפוזיה", "כוחות בין-מולקולריים ופני שטח", "כימיה של מזון", "פיגמנטים וצבענים", "צביעת בדים, שיער וקוסמטיקה", "מיצוי והפרדה", "כימיה אורגנית וסינתזה", "ננוכימיה וחומרים", "חלבונים וביוכימיה", "בעירה וגזים", "חיישנים ומדידה"],
   "פרק לימוד": ["כיתה י' - מבנה האטום", "כיתה י' - יסודות החקר", "כיתה י' - חומרים מולקולריים", "כיתה י' - תערובות ותרכובות", "כיתה י' - חומרים יוניים", "כיתה י' - מתכות", "כיתה י' - חומרים אטומריים", "כיתה י' - סריגים", "סטויכומטריה", "שיקועים", "חומצות ובסיסים", "סטויכומטריה - מסות", "סטויכומטריה - ריכוזים", "סטויכומטריה - גזים", "חמצון חיזור", "כוחות בין מולקולריים", "אנרגיה", "שיווי משקל כימי", "קינטיקה", "תרמודינמיקה", "ספקטרוסקופיה", "כימיה ירוקה-סביבתית", "פולימרים", "ביוכימיה"],
   "שיטות מדידה": ["ספקטרופוטומטר – תחום נראה", "ספקטרופוטומטר – UV", "פלואורסצנציה / פלואורימטר", "צילום וניתוח צבע (RGB)", "חיישן אור / UV", "מד pH", "חיישן ORP", "כרומטוגרפיה (TLC, נייר, עמודה)", "כרומטוגרפיית גזים (GC)", "טיטרציה", "עכירות", "מד טמפרטורה", "מיקרוסקופ", "טרם הוגדרה", "מאזניים", "שעון עצר", "משורה", "מד מוליכות", "וולטמטריה מחזורית", "מדידת זרם", "מדידת מתח", "צילום וניתוח דיגיטלי", "תצפית חזותית", "ספירה חזותית", "חיישן CO₂", "חיישן חמצן", "מדידת גובה", "מדידת ממדים", "מדידת נפח", "מד כוח", "ויסקומטר", "בדיקת חוזק במתיחה", "בדיקת חוזק מכני", "מבחן שקיעה"],
@@ -75,7 +75,7 @@ function syncLists(sheetLists) {
   const missing = [];
   const live = name => {
     const values = (Array.isArray(lists[name]) ? lists[name] : [])
-      .filter(value => value && typeof value === 'string' && !(name === 'רמה' && value === 'רמה 3'));
+      .filter(value => value && typeof value === 'string');
     if (!values.length) missing.push(name);
     return [...new Set(values)];
   };
@@ -168,6 +168,12 @@ function plainField(input) {
 }
 const fields = new Map([...byId('fields').querySelectorAll('[name],[data-pick]')].map(node =>
   node.dataset.pick ? [node.dataset.pick, buildPick(node)] : [node.name, plainField(node)]));
+const curriculumChapter = byId('curriculum-chapter');
+
+function updateCurriculumChapter() {
+  const levels = splitList(fields.get(REQUIRED_PICK).get(), LISTS[REQUIRED_PICK]);
+  curriculumChapter.hidden = levels.includes('רמה 3');
+}
 
 function invalidateReview() {
   byId('reviewed').checked = false;
@@ -219,11 +225,13 @@ function addSource(values = {}) {
   sourced.append(row);
   return {row, lost};
 }
-function readDraft() {
+function readDraft({forHandoff = false} = {}) {
   const sources = [...sourced.children].map(row => Object.fromEntries(
     [...row.querySelectorAll('[name]')].map(input => [input.name, input.value.trim()])
   )).filter(record => Object.values(record).some(Boolean));
-  return {version: 1, fields: Object.fromEntries([...fields].map(([name, field]) => [name, field.get()])), sources, notes: byId('notes').value.trim()};
+  const values = Object.fromEntries([...fields].map(([name, field]) => [name, field.get()]));
+  if (forHandoff && curriculumChapter.hidden) delete values[curriculumChapter.dataset.pick];
+  return {version: 1, fields: values, sources, notes: byId('notes').value.trim()};
 }
 byId('draft').onchange = async event => {
   const file = event.target.files[0];
@@ -243,6 +251,7 @@ byId('draft').onchange = async event => {
     for (const [name, value] of Object.entries(draft.fields)) {
       if (!fields.has(name) && asText(value)) lost.push(name + ': ' + asText(value));
     }
+    updateCurriculumChapter();
     sourced.replaceChildren();
     draft.sources.forEach((source, index) => {
       for (const item of addSource(source).lost) lost.push('מקור ' + (index + 1) + ', ' + item);
@@ -279,6 +288,7 @@ byId('add').onclick = () => {
   invalidateReview();
 };
 byId('intake').addEventListener('input', event => {
+  if (event.target.closest('[data-pick="רמה"]')) updateCurriculumChapter();
   if (event.target.id !== 'reviewed' && event.target.id !== 'result') changed();
 });
 // בודק לפני שהדפדפן מחליט אם הטופס תקין
@@ -286,7 +296,7 @@ byId('intake').querySelector('[type=submit]').addEventListener('click', validate
 byId('intake').addEventListener('input', validate);
 byId('intake').onsubmit = event => {
   event.preventDefault();
-  const draft = readDraft();
+  const draft = readDraft({forHandoff: true});
   const lines = ['קליטת ניסוי חדש. הכן הצעה לאישור לפני כתיבה למאגר.', '', ...Object.entries(draft.fields).filter(([, value]) => value).map(([key, value]) => {
     const unlisted = fields.get(key).unlisted();
     return key + ' — ' + value + (unlisted.length ? ' (לא ברשימה: ' + unlisted.join(', ') + ')' : '');
