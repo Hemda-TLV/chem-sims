@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מספקטרום לצבע | חמד״ע</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f6;--card:#fff;--ink:#18282d;--muted:#52676d;--line:#cedce0;--acc:#19576c;--soft:#e1eef1;--danger:#a02f22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}main{max-width:1160px;margin:auto;padding:24px 20px 40px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);line-height:1.2}h2{font-size:21px}h3{font-size:16px}p{margin:.45em 0}a{color:var(--acc)}.brand{font-size:14px;font-weight:bold;color:var(--acc);margin-bottom:5px}.muted,small{color:var(--muted)}.layout{margin-top:24px;display:grid;grid-template-columns:minmax(290px,365px) minmax(0,1fr);gap:16px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.control{margin-top:15px}label{display:block;font-weight:bold;font-size:14px;margin:0 0 5px}input,textarea,select,button{font:inherit;color:inherit}input:not([type=checkbox]),textarea,select{border:1px solid #a4bac1;border-radius:7px;background:white;padding:9px 10px;width:100%}input[type=file]{font-size:13px}input[type=checkbox]{width:17px;height:17px;vertical-align:middle}textarea{resize:vertical;min-height:140px;font:14px/1.4 monospace;direction:ltr;text-align:left}input[type=number],.ltr{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}button{cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:white;border-radius:7px;padding:9px 14px;font-weight:bold}button.secondary{background:white;color:var(--acc);font-weight:normal}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #e5a04e;outline-offset:2px}button:hover:not(:disabled){filter:brightness(.96)}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.check{font-weight:normal;display:flex;align-items:center;gap:7px;line-height:1.4}.status{font-size:14px;white-space:pre-line;min-height:0;color:var(--muted)}.error{color:var(--danger);font-weight:bold}.output-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.swatch{height:132px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;position:relative;overflow:hidden;background:white}.swatch span{background:#fff;color:#18282d;font-size:13px;font-weight:bold;padding:4px 10px;border-radius:15px;border:1px solid #d5d5d5}.metrics{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 18px}.metric{background:var(--soft);border-radius:9px;padding:10px 12px}.metric b{display:block;font-size:22px;line-height:1.4}.metric .ltr{display:block;text-align:right}.chart{width:100%;height:260px;display:block;margin:8px 0 16px}.info{background:#f4f8f9;border:1px solid var(--line);padding:10px 12px;border-radius:8px;font-size:14px;margin-top:12px}.info summary{cursor:pointer;color:var(--acc);font-weight:bold}.info code{direction:ltr;unicode-bidi:isolate}.alert{border-radius:9px;padding:11px 14px;margin-top:12px;font-size:15px;line-height:1.5}.alert b{display:block}.alert p{margin:2px 0 0}.alert.warn{background:#fff4dc;border:1px solid #d99a2b;color:#5b3c00}.alert.severe{background:#fdeae7;border:3px solid #b3261e;color:#6d140e;font-size:17px;padding:14px 16px}.alert.severe b{font-size:21px;line-height:1.35}.row{align-items:end}.dose{display:flex;align-items:center;gap:10px;direction:ltr}.dose input[type=range]{flex:1;min-width:0;padding:0;border:0;height:32px;accent-color:var(--acc)}.dose input[type=number]{width:86px;flex:none}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.quick button{padding:6px 12px;font-size:14px}.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:13px;margin:6px 0 0}.key{display:inline-flex;gap:5px;align-items:center}.key i{width:18px;height:3px;display:inline-block}.foot{border-top:1px solid var(--line);margin-top:23px;padding-top:12px;font-size:13px;color:var(--muted)}.formula{direction:ltr;text-align:center;font:16px Georgia,serif;padding:9px;line-height:1.5}.empty{opacity:.35}.mode[hidden],section[hidden],[hidden]{display:none!important}@media(max-width:760px){main{padding:16px 12px}.layout{grid-template-columns:1fr}.card{padding:15px}.chart{height:205px}.swatch{height:100px}}
+
+body .hemda-brand{margin:0 auto 6px}
+.tabs{display:flex;gap:6px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;background:none;color:var(--muted);font-weight:bold;padding:5px 10px}.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}section[hidden]{display:none}
+/* Compact layout: fits a laptop screen without scrolling */
+body{font-size:14px;line-height:1.4}main{max-width:1280px;padding:10px 16px 0}
+header{align-items:baseline;justify-content:flex-start;gap:4px 14px}header p{margin:0}header a{margin-inline-start:auto}
+h1{font-size:24px}h2{font-size:16px}small{font-size:12.5px;line-height:1.35;display:block}
+.layout{margin-top:8px;grid-template-columns:280px minmax(0,1fr);gap:10px;align-items:stretch}.card{padding:12px 14px;border-radius:10px}
+.control{margin-top:8px}label{font-size:13.5px;margin-bottom:3px}input:not([type=checkbox]),textarea,select{padding:5px 8px}
+.grid{height:186px;overflow-y:auto;border:1px solid #a4bac1;border-radius:7px;background:#fff}.grid table{border-collapse:collapse;width:100%;table-layout:fixed;counter-reset:r}.grid th{position:sticky;top:0;z-index:1;background:var(--soft);font-size:13px;padding:5px 4px;border-bottom:1px solid #a4bac1}.grid th:first-child{width:34px}.grid tbody tr{counter-increment:r}.grid tbody td{padding:0;border-bottom:1px solid #e3ebed;border-inline-start:1px solid #e3ebed}.grid tbody td:first-child{border-inline-start:0;text-align:center;font-size:11px;color:var(--muted);background:#f7fafa}.grid tbody td:first-child::before{content:counter(r)}.grid td input{border:0!important;border-radius:0!important;padding:3px 7px!important;height:25px;background:transparent!important;direction:ltr;text-align:left}.grid td input:focus-visible{outline-offset:-3px}.grid td input.bad{background:#fbd9d4!important}button{padding:6px 11px}.actions{margin-top:8px;gap:6px}
+.status{margin:6px 0 0;font-size:12.5px}.info{margin-top:8px;padding:6px 10px;font-size:13px}
+.result{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:18px}
+.swatches{margin:8px 0 5px;gap:8px}.swatch{height:96px;margin:8px 0 5px}.swatch span{font-size:12.5px;padding:2px 9px}
+.swatch span:empty{display:none}.codes{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:1px 12px;font-size:12.5px;margin-bottom:4px;color:var(--muted)}.codes b{color:var(--ink);font-variant-numeric:tabular-nums}.codes span:last-child{grid-column:1/-1}.quick{margin:4px 0 0}.quick button{padding:3px 10px;font-size:13px}.dose input[type=range]{height:26px}.dose input[type=number]{width:70px}
+.metric{background:var(--soft);border-radius:7px;padding:6px 10px;margin:9px 0}.metric b{display:inline;font-size:16px}
+.plot-head{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}.plot-head .legend{margin:0;gap:5px 10px}.plot-head .check{margin:0 auto 0 0;font-size:13px}
+.plot-head button,.draw-bar button{padding:3px 10px;font-size:13px}.plot-head button[aria-pressed=true]{background:var(--acc);color:#fff}.draw-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px;padding:5px 9px;border-radius:7px;background:#fff4dc;border:1px solid #d99a2b;font-size:13px}#draw-chip{display:none}@media(max-width:1000px){#draw-chip{display:block;flex-basis:100%;height:44px;border-radius:7px;border:1px solid var(--line)}}.link{border:0;padding:0;background:none;color:var(--acc);font-weight:bold;text-decoration:underline}.draw-bar>span{flex-basis:100%}#abs-chart.drawing{height:272px;cursor:crosshair;touch-action:none}#abs-chart.on-handle{cursor:grab}.chart{height:300px;margin:4px 0 0}#trans .chart{margin-top:2px}
+@media(min-width:761px){.plots:has(#trans[open]) .chart,.plots:has(#trans[open]) #abs-chart.drawing{height:178px}}
+.alert{margin:0 0 8px;padding:7px 11px;font-size:13.5px;line-height:1.4}.alert.severe{font-size:14px;padding:8px 12px;border-width:2px}.alert.severe b{font-size:17px}
+.foot{margin-top:8px;padding-top:6px;font-size:12px}@media(min-width:761px){.foot{padding-inline-end:250px}}@media(min-width:761px){body .hemda-brand{max-width:1280px;margin:-22px auto 4px;padding:0 16px;justify-content:flex-end}}
+body .hemda-brand__tag{padding:3px 12px 3px 9px;gap:9px;font-size:13px}body .hemda-brand svg{height:28px}body .hemda-brand__sub{font-size:11.5px}
+.layout.mix{grid-template-columns:320px minmax(0,1fr)}.mix .grid th{font-size:12.5px}.mix .grid td input{padding:3px 5px!important;font-size:12.5px}.picks{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:center;margin-top:8px}.picks[hidden]{display:none}.picks label{margin:0}.picks select{padding:3px 6px;min-width:0;width:100%}
+.subst{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;align-items:center;margin-top:8px}.subst .dose{grid-column:1/-1}.chip{width:22px;height:22px;border-radius:5px;border:1px solid var(--line);background:#fff}.subst .name{border:1px solid transparent;background:none;font-weight:bold;padding:2px 5px}.subst .name:hover,.subst .name:focus{border-color:#a4bac1;background:#fff}.subst .dose span{font-weight:bold}#m-range-a{accent-color:#c2185b}#m-range-b{accent-color:#1565c0}
+.mixcolor{display:grid;grid-template-columns:1fr 1fr;height:50px;margin-top:8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}.mixcolor[hidden]{display:none}.mixcolor div{display:flex;align-items:flex-end;justify-content:center;padding:4px}.mixcolor span{background:rgba(255,255,255,.88);border-radius:9px;padding:0 7px;font-size:11.5px}.conc{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:6px}.conc[hidden],.conc label[hidden]{display:none}.conc label{margin:0;font-size:12.5px}.conc input,.conc select{width:100%}.conclusion{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:6px 24px;margin-top:10px;padding:9px 14px 11px;border-radius:9px;background:var(--soft);border:1px solid var(--line)}.conclusion .control{margin-top:0}.answer{font-size:15px;line-height:1.5}.answer p{margin:2px 0}.answer b{font-size:17px}.answer small{margin-top:3px;font-size:13px}.answer .no{color:#b3261e;font-weight:bold}.share{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:5px 0;max-width:560px;color:#fff;font-weight:bold;font-size:13.5px;text-align:center;line-height:26px}.share div{min-width:0;overflow:hidden;white-space:nowrap}@media(max-width:760px){.conclusion{grid-template-columns:minmax(0,1fr)}}
+#m-chart{height:212px}#m-diff{height:70px}.plots h3{font-size:13.5px;margin:4px 0 0}.span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px;font-size:13px}.span input{width:72px}.export{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:9px}.export button{background:#fff}.export-label{font-size:13px;font-weight:bold}.actions .export-label{align-self:center}.span button{padding:4px 10px;font-size:13px}#m-fit-hint{display:inline}#m-fit:disabled{opacity:.45}
+@media(max-width:760px){.layout.mix{grid-template-columns:minmax(0,1fr)}.mix .grid td input,.span input{font-size:16px}}
+@media(max-width:1000px){.result{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.chart,#abs-chart.drawing{height:220px}.swatch{height:84px}input:not([type=checkbox]),textarea,select{font-size:16px}header a{margin-inline-start:0}}
+/* Narrow windows: controls stay beside the graph; on phones the sliders sit right under it */
+@media(min-width:561px) and (max-width:1000px){
+.layout,.layout.mix{grid-template-columns:minmax(0,1fr)}.result{grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:14px}
+.layout>.card:first-child{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-rows:min-content;gap:0 14px}.layout>.card:first-child>h2{grid-column:1/-1}.layout>.card:first-child>*{grid-column:2}.layout>.card:first-child>.control:nth-of-type(1){grid-column:1;grid-row:2/span 6}.layout>.card:first-child .grid{height:160px}
+.conc{grid-template-columns:1fr 1fr}.chart{height:250px}#m-chart{height:236px}#abs-chart.drawing{height:230px}}
+@media(max-width:560px){
+#panel-mix .result{display:flex;flex-direction:column;gap:0}#panel-mix .result>div{display:contents}:where(#panel-mix .result>div>*){order:4}
+#panel-mix .plot-head,#panel-mix #m-chart{order:1}#panel-mix .subst,#panel-mix .subst~.actions,#panel-mix .metric,#panel-mix .mixcolor,#panel-mix #m-color-alerts,#panel-mix #m-color-none{order:2}#panel-mix .plots h3,#panel-mix #m-diff,#panel-mix .span{order:3}
+#panel-mix .result h2+small{order:2;margin-top:6px}#panel-mix .result>div:first-child>h2{display:none}#panel-mix #m-chart{height:200px;flex:none}#panel-mix #m-diff{flex:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>מספקטרום לצבע</h1><nav class="tabs" role="tablist"><button type="button" role="tab" id="tab-color" aria-controls="panel-color" aria-selected="true">צבע התמיסה</button><button type="button" role="tab" id="tab-mix" aria-controls="panel-mix" aria-selected="false">יחס בתערובת</button></nav><a href="../../">לאתר הסימולציות</a></header>
+<section id="panel-color" role="tabpanel" aria-labelledby="tab-color">
+<div class="layout">
+<div class="card"><h2>הספקטרום שמדדתם</h2>
+<div class="control"><div class="grid" id="grid"><table><thead><tr><th></th><th scope="col">אורך גל (nm)</th><th scope="col">בליעה</th></tr></thead><tbody id="rows"></tbody></table></div><small>הקלידו, הדביקו מ-Excel או <button type="button" class="link" id="draw-link">ציירו גרף</button>. רצוי למדוד לפחות 380 עד 700 nm.</small></div>
+<div class="control" id="column-wrap" hidden><label for="column">בקובץ יש כמה מדידות. איזו להציג?</label><select id="column"></select></div>
+<div class="control"><label for="upload">או בחרו קובץ מהמחשב (CSV או Excel)</label><input type="file" id="upload" accept=".csv,.txt,.tsv,.xlsx,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+<div class="actions"><button type="button" class="secondary" id="example">אין לי מדידה: דוגמה</button><button type="button" class="secondary" id="clear">ניקוי הטבלה</button></div>
+<p id="color-status" class="status" role="status"></p>
+<details class="info"><summary>מה זה ספקטרום בליעה?</summary><p>הספקטרום מראה כמה אור התמיסה בולעת בכל אורך גל. מודדים אותו בספקטרופוטומטר.</p><p>הבליעה (A) היא מספר בלי יחידות. ככל שהיא גבוהה יותר, פחות אור עובר דרך התמיסה:</p><p>בליעה 0: כל האור עובר.<br>בליעה 1: עשירית מהאור עוברת (10%).<br>בליעה 2: מאית מהאור עוברת (1%).</p></details>
+</div>
+<div class="card" id="color-result">
+<div id="alerts" role="alert"></div>
+<div class="result"><div>
+<h2>הצבע הצפוי של התמיסה</h2>
+<div id="sample" class="swatch"><span id="sample-label"></span></div>
+<div class="codes" dir="ltr"><span>HEX <b id="hex">—</b></span><span>RGB <b id="rgb">—</b></span><span>CMY <b id="cmy">—</b></span></div>
+<small>הדמיה על מסך. במציאות הצבע עשוי להיות מעט שונה.</small>
+<div class="control"><label for="factor">פי כמה לשנות את הריכוז?</label><div class="dose"><input id="factor-range" type="range" min="0" max="5" step="0.1" value="1" aria-label="מחוון לשינוי הריכוז"><input id="factor" type="number" inputmode="decimal" min="0" step="any" value="1"></div><div class="quick" role="group" aria-label="ערכים מהירים"><button type="button" class="secondary" data-factor="0.5">חצי</button><button type="button" class="secondary" data-factor="1">בלי שינוי</button><button type="button" class="secondary" data-factor="2">פי 2</button></div></div>
+<p class="metric" title="חלק האור שהעין קולטת אחרי המעבר בתמיסה">בהירות ביחס לאור שנכנס: <b id="lightness">—</b></p>
+<small>הצבע מוצג כפי שהוא נראה דרך הקיווטה שבה מדדתם. בכלי רחב יותר התמיסה תיראה כהה יותר.</small>
+<div class="actions"><span class="export-label">ייצוא לדוח:</span><button type="button" class="secondary" id="image-color" disabled>הורדת תמונה</button><button type="button" class="secondary" id="download-color" disabled>הורדת Excel</button></div>
+</div><div class="plots">
+<div class="plot-head"><h2 id="abs-title">ספקטרום הבליעה</h2><div class="legend" id="abs-legend" hidden><span class="key"><i style="background:#19576c"></i><span id="abs-key">אחרי השינוי</span></span><span class="key"><i style="background:repeating-linear-gradient(90deg,#8a9aa0 0 4px,transparent 4px 7px)"></i>כפי שנמדד</span></div><button type="button" class="secondary" id="draw" aria-pressed="false">✎ ציור ספקטרום</button><label class="check"><input type="checkbox" id="band" checked> צבעי הספקטרום</label></div>
+<div class="draw-bar" id="draw-bar" hidden><span><b>מצויר, לא מדידה.</b> <span id="draw-hint"></span></span><button type="button" class="secondary" id="add-peak">+ הוספת שיא</button><button type="button" class="secondary" id="draw-undo" disabled>ביטול אחרון</button><button type="button" class="secondary" id="draw-flat">גרף ריק</button><i id="draw-chip" aria-hidden="true"></i></div>
+<canvas id="abs-chart" class="chart" role="img" aria-label="גרף בליעה כתלות באורך הגל"></canvas>
+<details class="info" id="trans"><summary>איזה אור עובר דרך התמיסה?</summary><small>איזה חלק מהאור עובר בכל אורך גל. האור שעובר הוא שקובע את הצבע שרואים.</small><canvas id="trans-chart" class="chart" role="img" aria-label="גרף אחוז העברת אור כתלות באורך הגל"></canvas></details>
+</div></div>
+</div></div>
+<details class="info"><summary>איך החישוב עובד? מה המגבלות?</summary><div class="formula">T(λ) = 10<sup>−A(λ)</sup></div><p>לכל אורך גל מחשבים איזה חלק מהאור עובר, במרווחים של 1 ננומטר. מכפילים באור יום תקני (D65), ובעזרת פונקציות התאמת הצבע CIE 1931 (צופה תקני 2°) מחשבים איזה צבע העין רואה. לבסוף ממירים לצבעי מסך (sRGB). ערכי CMY הם המשלימים של RGB: כמה ציאן, מג׳נטה וצהוב דרושים כדי לקבל את הצבע. הם מחושבים בפשטות ואינם מותאמים למדפסת מסוימת. הבהירות היחסית (Y) היא ביחס לאור שנכנס לתמיסה.</p><p>החישוב מתאים לאור שעובר בתמיסה צלולה. הוא אינו מתאים למוצק, לתמיסה עכורה שמפזרת אור או לחומר פלואורסצנטי.</p><p>שינוי הריכוז מחושב לפי חוק בר־למברט, בהנחה שצורת הספקטרום אינה משתנה עם הריכוז. קיווטה עבה יותר משפיעה באותו אופן: עובי כפול נותן אותו צבע כמו ריכוז כפול.</p><p>ערכי בליעה שליליים מוחלפים באפס לפני החישוב. מספיק למדוד מ-380 עד 700 nm, כי העין כמעט אינה רגישה מחוץ לתחום הזה. אם חסר חלק בתוך התחום, מניחים ששם אין בליעה ומוצגת אזהרה. אזהרות על בליעה גבוהה מתייחסות לערכים שנמדדו, לפני שינוי הריכוז: ב-A = 2 רק 1% מהאור מגיע לגלאי, וב-A = 3 רק 0.1%.</p><p>מקורות: <a href="https://doi.org/10.25039/CIE.DS.xvudnb9b" target="_blank" rel="noopener">CIE 1931 2° CMF</a> ו-<a href="https://doi.org/10.25039/CIE.DS.hjfjmt59" target="_blank" rel="noopener">CIE D65</a>. מקור הרעיון מפורט בתחתית הדף.</p></details>
+</section>
+<section id="panel-mix" role="tabpanel" aria-labelledby="tab-mix" hidden>
+<div class="layout mix">
+<div class="card"><h2>שלושה ספקטרומים</h2>
+<div class="control"><div class="grid" id="m-grid"><table><thead><tr><th></th><th scope="col">nm</th><th scope="col">חומר א</th><th scope="col">חומר ב</th><th scope="col">תערובת</th></tr></thead><tbody id="m-rows"></tbody></table></div><small>בליעה של כל חומר לבדו ושל התערובת. הקלידו או הדביקו מ-Excel.</small></div>
+<div class="control"><label for="m-upload">או בחרו קבצים (CSV או Excel)</label><input type="file" id="m-upload" multiple accept=".csv,.txt,.tsv,.xlsx"></div>
+<div class="picks" id="m-picks" hidden><label for="m-pick-a">חומר א נקי</label><select id="m-pick-a"></select><label for="m-pick-b">חומר ב נקי</label><select id="m-pick-b"></select><label for="m-pick-x">תערובת</label><select id="m-pick-x"></select><label for="m-pick-bg">רקע (לא חובה)</label><select id="m-pick-bg"></select></div>
+<div class="actions"><button type="button" class="secondary" id="m-example">אין לי מדידה: דוגמה</button><button type="button" class="secondary" id="m-clear">ניקוי הטבלה</button></div>
+<p id="m-status" class="status" role="status"></p>
+</div>
+<div class="card"><div id="m-alerts" role="alert"></div>
+<div class="result"><div>
+<h2>כמה יש מכל חומר?</h2>
+<small>הזיזו עד שהקו המחושב יתלכד עם התערובת. 100% פירושם אותו ריכוז כמו בתמיסה הנקייה.</small>
+<div class="subst"><i class="chip" id="m-chip-a"></i><input class="name" id="m-name-a" value="חומר א" aria-label="שם חומר א" maxlength="30"><div class="dose"><input id="m-range-a" type="range" min="0" max="150" step="1" value="0" aria-label="חומר א, אחוז מהתמיסה הנקייה"><input id="m-val-a" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="חומר א, אחוז מהתמיסה הנקייה"><span>%</span></div></div><div class="subst"><i class="chip" id="m-chip-b"></i><input class="name" id="m-name-b" value="חומר ב" aria-label="שם חומר ב" maxlength="30"><div class="dose"><input id="m-range-b" type="range" min="0" max="150" step="1" value="0" aria-label="חומר ב, אחוז מהתמיסה הנקייה"><input id="m-val-b" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="חומר ב, אחוז מהתמיסה הנקייה"><span>%</span></div></div>
+<div class="actions"><button type="button" id="m-fit" disabled>ההתאמה הטובה ביותר</button><small id="m-fit-hint">קודם נסו בעצמכם.</small></div>
+<div class="mixcolor" id="m-colors" hidden><div id="m-col-x"><span>צבע לפי המדידה</span></div><div id="m-col-c"><span>צבע לפי המחוונים</span></div></div><div id="m-color-alerts" role="alert"></div><small id="m-color-none" hidden></small>
+<p class="metric">הפרש ממוצע מהמדידה: <b id="m-rms">—</b></p>
+</div><div class="plots">
+<div class="plot-head"><h2>המדידה מול החישוב</h2><div class="legend"><span class="key"><i style="background:#17272e"></i>תערובת שנמדדה</span><span class="key"><i style="background:#e07a00"></i>מחושב</span><span class="key"><i style="background:#c2185b"></i><span id="m-key-a">חומר א</span></span><span class="key"><i style="background:#1565c0"></i><span id="m-key-b">חומר ב</span></span></div></div>
+<canvas id="m-chart" class="chart" role="img" aria-label="גרף התערובת שנמדדה, התערובת המחושבת והחלק של כל חומר"></canvas>
+<h3>הפרש: נמדד פחות מחושב</h3>
+<canvas id="m-diff" class="chart" role="img" aria-label="גרף ההפרש בין המדידה לחישוב"></canvas>
+<div class="span"><span>התאמה בטווח</span><input id="m-lo" type="number" inputmode="decimal" value="420" aria-label="תחילת הטווח"><span>עד</span><input id="m-hi" type="number" inputmode="decimal" value="700" aria-label="סוף הטווח"><span>nm</span></div>
+</div></div>
+<div class="conclusion"><div><h2>המסקנה</h2><div class="answer" id="m-answer" aria-live="polite"></div></div><div><div class="control"><label for="m-mode">מה ידוע על ריכוזי התמיסות הנקיות?</label><select id="m-mode"><option value="unknown">לא ידוע</option><option value="same">שתיהן באותו ריכוז</option><option value="known">ידוע הריכוז של כל אחת</option></select></div>
+<div class="conc" id="m-conc" hidden><label id="m-ca-wrap"><span id="m-ca-label">א</span><input id="m-ca" type="number" inputmode="decimal" min="0" step="any"></label><label id="m-cb-wrap">ב<input id="m-cb" type="number" inputmode="decimal" min="0" step="any"></label><label>יחידות<select id="m-unit"><option>M</option><option>mM</option><option>µM</option><option>g/L</option></select></label></div>
+</div><div class="export"><span class="export-label">ייצוא לדוח:</span><button type="button" class="secondary" id="m-image" disabled>הורדת תמונה</button><button type="button" class="secondary" id="m-download" disabled>הורדת Excel</button></div></div></div></div>
+<details class="info"><summary>איך זה עובד, ולמה לא צריך לדעת את מקדם הבליעה?</summary><p>לפי חוק בר־למברט, הבליעה של תערובת היא סכום הבליעות של החומרים שבה, בכל אורך גל. לכן מחפשים כמה מכל ספקטרום נקי צריך לחבר כדי לקבל את התערובת.</p><p>לחומרים שונים יש מקדמי בליעה שונים, ולכן אי אפשר להשוות ביניהם לפי גובה הבליעה בלבד. הספקטרום הנקי כבר כולל את מקדם הבליעה של החומר, ולכן האחוז שהתקבל הוא הריכוז בתערובת חלקי הריכוז בתמיסה הנקייה. אם שתי התמיסות הנקיות היו באותו ריכוז, היחס בין האחוזים הוא היחס בין הריכוזים.</p><p>״ההתאמה הטובה ביותר״ היא שיטת הריבועים הפחותים על כל אורכי הגל בטווח, בלי ערכים שליליים.</p><p>הצבעים מחושבים מתוך הספקטרומים, כמו בלשונית "צבע התמיסה". שני צבעים יכולים להיראות דומים גם כשהספקטרומים שונים, ולכן צבע זהה עוד לא מוכיח שהיחס נכון.</p><p><b>מתי זה לא נכון?</b> כשיש בתערובת חומר שלישי שבולע, כשהחומרים מגיבים ונוצר חומר חדש, כשהממס או ה-pH משנים את הספקטרום, כשהתמיסה עכורה, או כשהקיווטות שונות בעוביין. אז גרף ההפרש בדרך כלל לא יהיה ישר.</p></details>
+</section>
+<footer class="foot">החישובים מבוצעים מקומית בדפדפן. קבצים שהוזנו אינם נשלחים לשרת.<br>הכלי מבוסס על תוכנית MATLAB שנלוותה למאמר <a href="https://doi.org/10.1021/acs.jchemed.6c00094" target="_blank" rel="noopener"><bdi dir="ltr">Exploring Factors Shifting Chemical Equilibrium with Copper(II) Bromide Complexes: A Guided Inquiry Experiment</bdi></a>, <bdi dir="ltr">Literák, Sáblík, Štušek, Jarolímková, Klebanová, J. Chem. Educ. (2026)</bdi>, ברישיון <a href="https://creativecommons.org/licenses/by/4.0/deed.he" target="_blank" rel="noopener">CC BY 4.0</a>. בחמד״ע הותאם לדפדפן והורחב: הזנת נתונים, ציור ספקטרום, אזהרות וחישוב היחס בתערובת.<br>תודה לנרי ולמאיה על המדידות.</footer>
+</main>
+<script>
+// CIE 1931 2° and D65, λ=360..800 nm, 1 nm steps. Data from official CIE CSVs.
+// Source DOIs 10.25039/CIE.DS.xvudnb9b and 10.25039/CIE.DS.hjfjmt59.
+// Official CSV md5: 17cca777db64b17170f06f67ce9d3ab7; 03d4eb9b837c60671627c946fb534deb.
+const CIE = [[0.0001299,3.917e-06,0.0006061,46.6383],[0.000145847,4.393581e-06,0.0006808792,47.1834],[0.0001638021,4.929604e-06,0.0007651456,47.7285],[0.0001840037,5.532136e-06,0.0008600124,48.2735],[0.0002066902,6.208245e-06,0.0009665928,48.8186],[0.0002321,6.965e-06,0.001086,49.3637],[0.000260728,7.813219e-06,0.001220586,49.9088],[0.000293075,8.767336e-06,0.001372729,50.4539],[0.000329388,9.839844e-06,0.001543579,50.9989],[0.000369914,1.104323e-05,0.001734286,51.544],[0.0004149,1.239e-05,0.001946,52.0891],[0.0004641587,1.388641e-05,0.002177777,51.8777],[0.000518986,1.555728e-05,0.002435809,51.6664],[0.000581854,1.744296e-05,0.002731953,51.455],[0.0006552347,1.958375e-05,0.003078064,51.2437],[0.0007416,2.202e-05,0.003486,51.0323],[0.0008450296,2.483965e-05,0.003975227,50.8209],[0.0009645268,2.804126e-05,0.00454088,50.6096],[0.001094949,3.153104e-05,0.00515832,50.3982],[0.001231154,3.521521e-05,0.005802907,50.1869],[0.001368,3.9e-05,0.006450001,49.9755],[0.00150205,4.28264e-05,0.007083216,50.4428],[0.001642328,4.69146e-05,0.007745488,50.91],[0.001802382,5.15896e-05,0.008501152,51.3773],[0.001995757,5.71764e-05,0.009414544,51.8446],[0.002236,6.4e-05,0.01054999,52.3118],[0.002535385,7.234421e-05,0.0119658,52.7791],[0.002892603,8.221224e-05,0.01365587,53.2464],[0.003300829,9.350816e-05,0.01558805,53.7137],[0.003753236,0.0001061361,0.01773015,54.1809],[0.004243,0.00012,0.02005001,54.6482],[0.004762389,0.000134984,0.02251136,57.4589],[0.005330048,0.000151492,0.02520288,60.2695],[0.005978712,0.000170208,0.02827972,63.0802],[0.006741117,0.000191816,0.03189704,65.8909],[0.00765,0.000217,0.03621,68.7015],[0.008751373,0.0002469067,0.04143771,71.5122],[0.01002888,0.00028124,0.04750372,74.3229],[0.0114217,0.00031852,0.05411988,77.1336],[0.01286901,0.0003572667,0.06099803,79.9442],[0.01431,0.000396,0.06785001,82.7549],[0.01570443,0.0004337147,0.07448632,83.628],[0.01714744,0.000473024,0.08136156,84.5011],[0.01878122,0.000517876,0.08915364,85.3742],[0.02074801,0.0005722187,0.09854048,86.2473],[0.02319,0.00064,0.1102,87.1204],[0.02620736,0.00072456,0.1246133,87.9936],[0.02978248,0.0008255,0.1417017,88.8667],[0.03388092,0.00094116,0.1613035,89.7398],[0.03846824,0.00106988,0.1832568,90.6129],[0.04351,0.00121,0.2074,91.486],[0.0489956,0.001362091,0.2336921,91.6806],[0.0550226,0.001530752,0.2626114,91.8752],[0.0617188,0.001720368,0.2947746,92.0697],[0.069212,0.001935323,0.3307985,92.2643],[0.07763,0.00218,0.3713,92.4589],[0.08695811,0.0024548,0.4162091,92.6535],[0.09717672,0.002764,0.4654642,92.8481],[0.1084063,0.0031178,0.5196948,93.0426],[0.1207672,0.0035264,0.5795303,93.2372],[0.13438,0.004,0.6456,93.4318],[0.1493582,0.00454624,0.7184838,92.7568],[0.1653957,0.00515932,0.7967133,92.0819],[0.1819831,0.00582928,0.8778459,91.4069],[0.198611,0.00654616,0.959439,90.732],[0.21477,0.0073,1.0390501,90.057],[0.2301868,0.008086507,1.1153673,89.3821],[0.2448797,0.00890872,1.1884971,88.7071],[0.2587773,0.00976768,1.2581233,88.0322],[0.2718079,0.01066443,1.3239296,87.3572],[0.2839,0.0116,1.3856,86.6823],[0.2949438,0.01257317,1.4426352,88.5006],[0.3048965,0.01358272,1.4948035,90.3188],[0.3137873,0.01462968,1.5421903,92.1371],[0.3216454,0.01571509,1.5848807,93.9554],[0.3285,0.01684,1.62296,95.7736],[0.3343513,0.01800736,1.6564048,97.5919],[0.3392101,0.01921448,1.6852959,99.4102],[0.3431213,0.02045392,1.7098745,101.228],[0.3461296,0.02171824,1.7303821,103.047],[0.34828,0.023,1.74706,104.865],[0.3495999,0.02429461,1.7600446,106.079],[0.3501474,0.02561024,1.7696233,107.294],[0.350013,0.02695857,1.7762637,108.508],[0.349287,0.02835125,1.7804334,109.722],[0.34806,0.0298,1.7826,110.936],[0.3463733,0.03131083,1.7829682,112.151],[0.3442624,0.03288368,1.7816998,113.365],[0.3418088,0.03452112,1.7791982,114.579],[0.3390941,0.03622571,1.7758671,115.794],[0.3362,0.038,1.77211,117.008],[0.3331977,0.03984667,1.7682589,117.088],[0.3300411,0.041768,1.764039,117.169],[0.3266357,0.043766,1.7589438,117.249],[0.3228868,0.04584267,1.7524663,117.33],[0.3187,0.048,1.7441,117.41],[0.3140251,0.05024368,1.7335595,117.49],[0.308884,0.05257304,1.7208581,117.571],[0.3032904,0.05498056,1.7059369,117.651],[0.2972579,0.05745872,1.6887372,117.732],[0.2908,0.06,1.6692,117.812],[0.2839701,0.06260197,1.6475287,117.517],[0.2767214,0.06527752,1.6234127,117.222],[0.2689178,0.06804208,1.5960223,116.927],[0.2604227,0.07091109,1.564528,116.632],[0.2511,0.0739,1.5281,116.336],[0.2408475,0.077016,1.4861114,116.041],[0.2298512,0.0802664,1.4395215,115.746],[0.2184072,0.0836668,1.3898799,115.451],[0.2068115,0.0872328,1.3387362,115.156],[0.19536,0.09098,1.28764,114.861],[0.1842136,0.09491755,1.2374223,114.967],[0.1733273,0.09904584,1.1878243,115.073],[0.1626881,0.1033674,1.1387611,115.18],[0.1522833,0.1078846,1.090148,115.286],[0.1421,0.1126,1.0419,115.392],[0.1321786,0.117532,0.9941976,115.498],[0.1225696,0.1226744,0.9473473,115.604],[0.1132752,0.1279928,0.9014531,115.711],[0.1042979,0.1334528,0.8566193,115.817],[0.09564,0.13902,0.8129501,115.923],[0.08729955,0.1446764,0.7705173,115.212],[0.07930804,0.1504693,0.7294448,114.501],[0.07171776,0.1564619,0.6899136,113.789],[0.06458099,0.1627177,0.6521049,113.078],[0.05795001,0.1693,0.6162,112.367],[0.05186211,0.1762431,0.5823286,111.656],[0.04628152,0.1835581,0.5504162,110.945],[0.04115088,0.1912735,0.5203376,110.233],[0.03641283,0.199418,0.4919673,109.522],[0.03201,0.20802,0.46518,108.811],[0.0279172,0.2171199,0.4399246,108.865],[0.0241444,0.2267345,0.4161836,108.92],[0.020687,0.2368571,0.3938822,108.974],[0.0175404,0.2474812,0.3729459,109.028],[0.0147,0.2586,0.3533,109.082],[0.01216179,0.2701849,0.3348578,109.137],[0.00991996,0.2822939,0.3175521,109.191],[0.00796724,0.2950505,0.3013375,109.245],[0.006296346,0.308578,0.2861686,109.3],[0.0049,0.323,0.272,109.354],[0.003777173,0.3384021,0.2588171,109.199],[0.00294532,0.3546858,0.2464838,109.044],[0.00242488,0.3716986,0.2347718,108.888],[0.002236293,0.3892875,0.2234533,108.733],[0.0024,0.4073,0.2123,108.578],[0.00292552,0.4256299,0.2011692,108.423],[0.00383656,0.4443096,0.1901196,108.268],[0.00517484,0.4633944,0.1792254,108.112],[0.00698208,0.4829395,0.1685608,107.957],[0.0093,0.503,0.1582,107.802],[0.01214949,0.5235693,0.1481383,107.501],[0.01553588,0.544512,0.1383758,107.2],[0.01947752,0.56569,0.1289942,106.898],[0.02399277,0.5869653,0.1200751,106.597],[0.0291,0.6082,0.1117,106.296],[0.03481485,0.6293456,0.1039048,105.995],[0.04112016,0.6503068,0.09666748,105.694],[0.04798504,0.6708752,0.08998272,105.392],[0.05537861,0.6908424,0.08384531,105.091],[0.06327,0.71,0.07824999,104.79],[0.07163501,0.7281852,0.07320899,105.08],[0.08046224,0.7454636,0.06867816,105.37],[0.08973996,0.7619694,0.06456784,105.66],[0.09945645,0.7778368,0.06078835,105.95],[0.1096,0.7932,0.05725001,106.239],[0.1201674,0.8081104,0.05390435,106.529],[0.1311145,0.8224962,0.05074664,106.819],[0.1423679,0.8363068,0.04775276,107.109],[0.1538542,0.8494916,0.04489859,107.399],[0.1655,0.862,0.04216,107.689],[0.1772571,0.8738108,0.03950728,107.361],[0.18914,0.8849624,0.03693564,107.032],[0.2011694,0.8954936,0.03445836,106.704],[0.2133658,0.9054432,0.03208872,106.375],[0.2257499,0.9148501,0.02984,106.047],[0.2383209,0.9237348,0.02771181,105.719],[0.2510668,0.9320924,0.02569444,105.39],[0.2639922,0.9399226,0.02378716,105.062],[0.2771017,0.9472252,0.02198925,104.733],[0.2904,0.954,0.0203,104.405],[0.3038912,0.9602561,0.01871805,104.369],[0.3175726,0.9660074,0.01724036,104.333],[0.3314384,0.9712606,0.01586364,104.297],[0.3454828,0.9760225,0.01458461,104.261],[0.3597,0.9803,0.0134,104.225],[0.3740839,0.9840924,0.01230723,104.19],[0.3886396,0.9874182,0.01130188,104.154],[0.4033784,0.9903128,0.01037792,104.118],[0.4183115,0.9928116,0.009529306,104.082],[0.4334499,0.9949501,0.008749999,104.046],[0.4487953,0.9967108,0.0080352,103.641],[0.464336,0.9980983,0.0073816,103.237],[0.480064,0.999112,0.0067854,102.832],[0.4959713,0.9997482,0.0062428,102.428],[0.5120501,1.0,0.005749999,102.023],[0.5282959,0.9998567,0.0053036,101.618],[0.5446916,0.9993046,0.0048998,101.214],[0.5612094,0.9983255,0.0045342,100.809],[0.5778215,0.9968987,0.0042024,100.405],[0.5945,0.995,0.0039,100.0],[0.6112209,0.9926005,0.0036232,99.6334],[0.6279758,0.9897426,0.0033706,99.2668],[0.6447602,0.9864444,0.0031414,98.9003],[0.6615697,0.9827241,0.0029348,98.5337],[0.6784,0.9786,0.002749999,98.1671],[0.6952392,0.9740837,0.0025852,97.8005],[0.7120586,0.9691712,0.0024386,97.4339],[0.7288284,0.9638568,0.0023094,97.0674],[0.7455188,0.9581349,0.0021968,96.7008],[0.7621,0.952,0.0021,96.3342],[0.7785432,0.9454504,0.002017733,96.2796],[0.7948256,0.9384992,0.0019482,96.225],[0.8109264,0.9311628,0.0018898,96.1703],[0.8268248,0.9234576,0.001840933,96.1157],[0.8425,0.9154,0.0018,96.0611],[0.8579325,0.9070064,0.001766267,96.0065],[0.8730816,0.8982772,0.0017378,95.9519],[0.8878944,0.8892048,0.0017112,95.8972],[0.9023181,0.8797816,0.001683067,95.8426],[0.9163,0.87,0.001650001,95.788],[0.9297995,0.8598613,0.001610133,95.0778],[0.9427984,0.849392,0.0015644,94.3675],[0.9552776,0.838622,0.0015136,93.6573],[0.9672179,0.8275813,0.001458533,92.947],[0.9786,0.8163,0.0014,92.2368],[0.9893856,0.8047947,0.001336667,91.5266],[0.9995488,0.793082,0.00127,90.8163],[1.0090892,0.781192,0.001205,90.1061],[1.0180064,0.7691547,0.001146667,89.3958],[1.0263,0.757,0.0011,88.6856],[1.0339827,0.7447541,0.0010688,88.8177],[1.040986,0.7324224,0.0010494,88.9497],[1.047188,0.7200036,0.0010356,89.0818],[1.0524667,0.7074965,0.0010212,89.2138],[1.0567,0.6949,0.001,89.3459],[1.0597944,0.6822192,0.00096864,89.478],[1.0617992,0.6694716,0.00092992,89.61],[1.0628068,0.6566744,0.00088688,89.7421],[1.0629096,0.6438448,0.00084256,89.8741],[1.0622,0.631,0.0008,90.0062],[1.0607352,0.6181555,0.00076096,89.9655],[1.0584436,0.6053144,0.00072368,89.9248],[1.0552244,0.5924756,0.00068592,89.8841],[1.0509768,0.5796379,0.00064544,89.8434],[1.0456,0.5668,0.0006,89.8026],[1.0390369,0.5539611,0.0005478667,89.7619],[1.0313608,0.5411372,0.0004916,89.7212],[1.0226662,0.5283528,0.0004354,89.6805],[1.0130477,0.5156323,0.0003834667,89.6398],[1.0026,0.503,0.00034,89.5991],[0.9913675,0.4904688,0.0003072533,89.4091],[0.9793314,0.4780304,0.00028316,89.219],[0.9664916,0.4656776,0.00026544,89.029],[0.9528479,0.4534032,0.0002518133,88.8389],[0.9384,0.4412,0.00024,88.6489],[0.923194,0.42908,0.0002295467,88.4589],[0.907244,0.417036,0.00022064,88.2688],[0.890502,0.405032,0.00021196,88.0788],[0.87292,0.393032,0.0002021867,87.8887],[0.8544499,0.381,0.00019,87.6987],[0.835084,0.3689184,0.0001742133,87.2577],[0.814946,0.3568272,0.00015564,86.8167],[0.794186,0.3447768,0.00013596,86.3757],[0.772954,0.3328176,0.0001168533,85.9347],[0.7514,0.321,0.0001,85.4936],[0.7295836,0.3093381,8.613333e-05,85.0526],[0.7075888,0.2978504,7.46e-05,84.6116],[0.6856022,0.2865936,6.5e-05,84.1706],[0.6638104,0.2756245,5.693333e-05,83.7296],[0.6424,0.265,4.999999e-05,83.2886],[0.6215149,0.2547632,4.416e-05,83.3297],[0.6011138,0.2448896,3.948e-05,83.3707],[0.5811052,0.2353344,3.572e-05,83.4118],[0.5613977,0.2260528,3.264e-05,83.4528],[0.5419,0.217,3e-05,83.4939],[0.5225995,0.2081616,2.765333e-05,83.535],[0.5035464,0.1995488,2.556e-05,83.576],[0.4847436,0.1911552,2.364e-05,83.6171],[0.4661939,0.1829744,2.181333e-05,83.6581],[0.4479,0.175,2e-05,83.6992],[0.4298613,0.1672235,1.813333e-05,83.332],[0.412098,0.1596464,1.62e-05,82.9647],[0.394644,0.1522776,1.42e-05,82.5975],[0.3775333,0.1451259,1.213333e-05,82.2302],[0.3608,0.1382,1e-05,81.863],[0.3444563,0.1315003,7.733333e-06,81.4958],[0.3285168,0.1250248,5.4e-06,81.1285],[0.3130192,0.1187792,3.2e-06,80.7613],[0.2980011,0.1127691,1.333333e-06,80.394],[0.2835,0.107,0.0,80.0268],[0.2695448,0.1014762,0.0,80.0456],[0.2561184,0.09618864,0.0,80.0644],[0.2431896,0.09112296,0.0,80.0831],[0.2307272,0.08626485,0.0,80.1019],[0.2187,0.0816,0.0,80.1207],[0.2070971,0.07712064,0.0,80.1395],[0.1959232,0.07282552,0.0,80.1583],[0.1851708,0.06871008,0.0,80.177],[0.1748323,0.06476976,0.0,80.1958],[0.1649,0.061,0.0,80.2146],[0.1553667,0.05739621,0.0,80.4209],[0.14623,0.05395504,0.0,80.6272],[0.13749,0.05067376,0.0,80.8336],[0.1291467,0.04754965,0.0,81.0399],[0.1212,0.04458,0.0,81.2462],[0.1136397,0.04175872,0.0,81.4525],[0.106465,0.03908496,0.0,81.6588],[0.09969044,0.03656384,0.0,81.8652],[0.09333061,0.03420048,0.0,82.0715],[0.0874,0.032,0.0,82.2778],[0.08190096,0.02996261,0.0,81.8784],[0.07680428,0.02807664,0.0,81.4791],[0.07207712,0.02632936,0.0,81.0797],[0.06768664,0.02470805,0.0,80.6804],[0.0636,0.0232,0.0,80.281],[0.05980685,0.02180077,0.0,79.8816],[0.05628216,0.02050112,0.0,79.4823],[0.05297104,0.01928108,0.0,79.0829],[0.04981861,0.01812069,0.0,78.6836],[0.04677,0.017,0.0,78.2842],[0.04378405,0.01590379,0.0,77.4279],[0.04087536,0.01483718,0.0,76.5716],[0.03807264,0.01381068,0.0,75.7153],[0.03540461,0.01283478,0.0,74.859],[0.0329,0.01192,0.0,74.0027],[0.03056419,0.01106831,0.0,73.1465],[0.02838056,0.01027339,0.0,72.2902],[0.02634484,0.009533311,0.0,71.4339],[0.02445275,0.008846157,0.0,70.5776],[0.0227,0.00821,0.0,69.7213],[0.02108429,0.007623781,0.0,69.9101],[0.01959988,0.007085424,0.0,70.0989],[0.01823732,0.006591476,0.0,70.2876],[0.01698717,0.006138485,0.0,70.4764],[0.01584,0.005723,0.0,70.6652],[0.01479064,0.005343059,0.0,70.854],[0.01383132,0.004995796,0.0,71.0428],[0.01294868,0.004676404,0.0,71.2315],[0.0121292,0.004380075,0.0,71.4203],[0.01135916,0.004102,0.0,71.6091],[0.01062935,0.003838453,0.0,71.8831],[0.009938846,0.003589099,0.0,72.1571],[0.009288422,0.003354219,0.0,72.4311],[0.008678854,0.003134093,0.0,72.7051],[0.008110916,0.002929,0.0,72.979],[0.007582388,0.002738139,0.0,73.253],[0.007088746,0.002559876,0.0,73.527],[0.006627313,0.002393244,0.0,73.801],[0.006195408,0.002237275,0.0,74.075],[0.005790346,0.002091,0.0,74.349],[0.005409826,0.001953587,0.0,73.0745],[0.005052583,0.00182458,0.0,71.8],[0.004717512,0.00170358,0.0,70.5255],[0.004403507,0.001590187,0.0,69.251],[0.004109457,0.001484,0.0,67.9765],[0.003833913,0.001384496,0.0,66.702],[0.003575748,0.001291268,0.0,65.4275],[0.003334342,0.001204092,0.0,64.153],[0.003109075,0.001122744,0.0,62.8785],[0.002899327,0.001047,0.0,61.604],[0.002704348,0.0009765896,0.0,62.4322],[0.00252302,0.0009111088,0.0,63.2603],[0.002354168,0.0008501332,0.0,64.0885],[0.002196616,0.0007932384,0.0,64.9166],[0.00204919,0.00074,0.0,65.7448],[0.00191096,0.0006900827,0.0,66.573],[0.001781438,0.00064331,0.0,67.4011],[0.00166011,0.000599496,0.0,68.2293],[0.001546459,0.0005584547,0.0,69.0574],[0.001439971,0.00052,0.0,69.8856],[0.001340042,0.0004839136,0.0,70.4057],[0.001246275,0.0004500528,0.0,70.9259],[0.001158471,0.0004183452,0.0,71.446],[0.00107643,0.0003887184,0.0,71.9662],[0.0009999493,0.0003611,0.0,72.4863],[0.0009287358,0.0003353835,0.0,73.0064],[0.0008624332,0.0003114404,0.0,73.5266],[0.0008007503,0.0002891656,0.0,74.0467],[0.000743396,0.0002684539,0.0,74.5669],[0.0006900786,0.0002492,0.0,75.087],[0.0006405156,0.0002313019,0.0,73.9376],[0.0005945021,0.0002146856,0.0,72.7881],[0.0005518646,0.0001992884,0.0,71.6387],[0.000512429,0.0001850475,0.0,70.4893],[0.0004760213,0.0001719,0.0,69.3398],[0.0004424536,0.0001597781,0.0,68.1904],[0.0004115117,0.0001486044,0.0,67.041],[0.0003829814,0.0001383016,0.0,65.8916],[0.0003566491,0.0001287925,0.0,64.7421],[0.0003323011,0.00012,0.0,63.5927],[0.0003097586,0.0001118595,0.0,61.8752],[0.0002888871,0.0001043224,0.0,60.1578],[0.0002695394,9.73356e-05,0.0,58.4403],[0.0002515682,9.084587e-05,0.0,56.7229],[0.0002348261,8.48e-05,0.0,55.0054],[0.000219171,7.914667e-05,0.0,53.288],[0.0002045258,7.3858e-05,0.0,51.5705],[0.0001908405,6.8916e-05,0.0,49.8531],[0.0001780654,6.430267e-05,0.0,48.1356],[0.0001661505,6e-05,0.0,46.4182],[0.0001550236,5.598187e-05,0.0,48.4569],[0.0001446219,5.22256e-05,0.0,50.4956],[0.0001349098,4.87184e-05,0.0,52.5344],[0.000125852,4.544747e-05,0.0,54.5731],[0.000117413,4.24e-05,0.0,56.6118],[0.0001095515,3.956104e-05,0.0,58.6505],[0.0001022245,3.691512e-05,0.0,60.6892],[9.539445e-05,3.444868e-05,0.0,62.728],[8.90239e-05,3.214816e-05,0.0,64.7667],[8.307527e-05,3e-05,0.0,66.8054],[7.751269e-05,2.799125e-05,0.0,66.4631],[7.231304e-05,2.611356e-05,0.0,66.1209],[6.745778e-05,2.436024e-05,0.0,65.7786],[6.292844e-05,2.272461e-05,0.0,65.4364],[5.870652e-05,2.12e-05,0.0,65.0941],[5.477028e-05,1.977855e-05,0.0,64.7518],[5.109918e-05,1.845285e-05,0.0,64.4096],[4.767654e-05,1.721687e-05,0.0,64.0673],[4.448567e-05,1.606459e-05,0.0,63.7251],[4.150994e-05,1.499e-05,0.0,63.3828],[3.873324e-05,1.398728e-05,0.0,63.4749],[3.614203e-05,1.305155e-05,0.0,63.567],[3.372352e-05,1.217818e-05,0.0,63.6592],[3.146487e-05,1.136254e-05,0.0,63.7513],[2.935326e-05,1.06e-05,0.0,63.8434],[2.737573e-05,9.885877e-06,0.0,63.9355],[2.552433e-05,9.217304e-06,0.0,64.0276],[2.379376e-05,8.592362e-06,0.0,64.1198],[2.21787e-05,8.009133e-06,0.0,64.2119],[2.067383e-05,7.4657e-06,0.0,64.304],[1.927226e-05,6.959567e-06,0.0,63.8188],[1.79664e-05,6.487995e-06,0.0,63.3336],[1.674991e-05,6.048699e-06,0.0,62.8484],[1.561648e-05,5.639396e-06,0.0,62.3632],[1.455977e-05,5.2578e-06,0.0,61.8779],[1.357387e-05,4.901771e-06,0.0,61.3927],[1.265436e-05,4.56972e-06,0.0,60.9075],[1.179723e-05,4.260194e-06,0.0,60.4223],[1.099844e-05,3.971739e-06,0.0,59.9371],[1.025398e-05,3.7029e-06,0.0,59.4519]];
+const $=id=>document.getElementById(id);
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*(i/(n-1)));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let colorResult=null;
+let drawn=null,peaks=[],picked=-1,strokes=[],reference=null; // drawn: absorbance at 360..800 nm, 1 nm steps
+function message(id,s,error=false){$(id).textContent=s;$(id).classList.toggle('error',error)}
+function positive(id,zero=true){const raw=$(id).value.trim(),v=Number(raw);if(!raw||!Number.isFinite(v)||v<0||(!zero&&v===0))throw Error('יש להזין מספר '+(zero?'לא שלילי':'חיובי')+' בשדה "'+document.querySelector('label[for='+id+']').textContent+'"');return v}
+const NUM=/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+const ltr=t=>'\u2066'+t+'\u2069';
+const lineText=t=>ltr(t.replace(/\t/g,'  ').slice(0,60));
+// Reads pasted tables and instrument exports: header lines, extra columns, trailing separators, decimal commas.
+function readTable(text){
+ const notes=[];
+ const lines=text.replace(/[\uFEFF\u200e\u200f]/g,'').replace(/\u2212/g,'-').replace(/\u00a0/g,' ').split(/\r?\n/).map((t,i)=>({t:t.trimEnd(),n:i+1})).filter(l=>l.t.trim()&&!l.t.trim().startsWith('#'));
+ if(!lines.length)throw Error('אין נתונים. .');
+ const numeric=lines.filter(l=>/^\s*"?[+-]?[\d.]/.test(l.t)),probe=numeric.length?numeric:lines,most=re=>probe.filter(l=>re.test(l.t)).length>probe.length/2;
+ const sep=most(/\t/)?'\t':most(/;/)?';':most(/,\s/)?',':most(/\d\s+[+-]?[\d.]/)?' ':most(/,/)?',':' ';
+ const split=t=>{const p=(sep===' '?t.trim().split(/\s+/):t.split(sep)).map(x=>x.trim().replace(/^"(.*)"$/,'$1').trim());while(p.length&&p.at(-1)==='')p.pop();return p};
+ const cells=lines.map(l=>({...l,p:split(l.t)}));
+ let num=x=>NUM.test(x)?Number(x):NaN;
+ if(sep!==','){
+  const withComma=cells.flatMap(c=>c.p).filter(x=>/^[+-]?\d*(,\d+)+(\.\d+)?(e[+-]?\d+)?$/i.test(x));
+  if(withComma.length){
+   const thousands=withComma.some(x=>/,.*[.,]/.test(x));
+   num=x=>{const y=x.replace(/,/g,thousands?'':'.');return NUM.test(y)?Number(y):NaN};
+   notes.push(thousands?'הפסיק בתוך המספרים נקרא כמפריד אלפים.':'הפסיק בתוך המספרים נקרא כנקודה עשרונית.');
+  }
+ }
+ const isRow=c=>c.p.filter(x=>!Number.isNaN(num(x))).length>=2&&(!Number.isNaN(num(c.p[0]))||c.p[0]==='');
+ const first=cells.findIndex(isRow);
+ if(first<0){
+  const one=cells.find(c=>c.p.length===1&&!Number.isNaN(num(c.p[0])));
+  throw Error(one?'נמצאה רק עמודה אחת (שורה '+one.n+': '+lineText(one.t)+'). יש להעתיק גם את עמודת אורך הגל וגם את עמודת הבליעה.':'לא נמצאו שורות עם מספרים. יש להדביק שתי עמודות: אורך גל ובליעה.');
+ }
+ let last=cells.length-1;while(!isRow(cells[last]))last--;
+ // A broken numeric row at the end is an error, not a footer.
+ for(let i=last+1;i<cells.length;i++)if(!Number.isNaN(num(cells[i].p[0]))){last=i}
+ if(first>1)notes.push(first+' שורות הכותרת שבראש הקובץ לא נכללו בחישוב.');
+ if(last<cells.length-1)notes.push('שורות טקסט בסוף הנתונים לא נכללו בחישוב.');
+ const body=cells.slice(first,last+1),width=Math.max(...body.map(c=>c.p.length));
+ if(sep===','&&(width===3||width===4)&&!body.some(c=>c.t.includes('.'))&&body.every(c=>c.p.length===width&&c.p.every(x=>/^[+-]?\d+$/.test(x))&&Math.abs(c.p.at(-2))<=9)&&body.some(c=>c.p.at(-1).length>1))throw Error('נראה שהפסיק משמש גם כנקודה עשרונית וגם כמפריד בין העמודות, ולכן אי אפשר לדעת היכן מסתיים כל מספר (שורה '+body[0].n+': '+lineText(body[0].t)+'). פתחו את הקובץ ב-Excel, העתיקו את שתי העמודות והדביקו כאן.');
+ const col=j=>body.map(c=>num(c.p[j]??''));
+ const isIndex=v=>v.length>2&&(v[0]===0||v[0]===1)&&v.every((x,i)=>x===v[0]+i);
+ let wl=0;while(wl<width-2&&isIndex(col(wl)))wl++;
+ const w=col(wl),header=first>0?cells[first-1].p:[],columns=[];
+ for(let j=wl+1;j<width;j++){
+  const v=col(j);if(v.every(Number.isNaN)||(j>wl+1&&v.every((x,i)=>Object.is(x,w[i]))))continue;
+  columns.push({j,name:header.length>j&&header[j]?header[j].replace(/\s*:\s*(absorbance|abs)\s*(\(.*\))?$/i,'')||header[j]:'עמודה '+(j+1)});
+ }
+ for(const n of new Set(columns.map(c=>c.name))){const same=columns.filter(c=>c.name===n);if(same.length>1)same.forEach(c=>c.name+=' (עמודה '+(c.j+1)+')')}
+ if(!columns.length)throw Error('לא נמצאה עמודת בליעה. יש להדביק שתי עמודות: אורך גל ובליעה.');
+ const cell=(c,j)=>{const x=c.p[j]??'',v=num(x);return Number.isNaN(v)?x:String(v)};
+ return {w:body.map(c=>cell(c,wl)),columns:columns.map(c=>({name:c.name,v:body.map(r=>cell(r,c.j))})),notes};
+}
+// The editable table: one wavelength column and one or more absorbance columns (one is shown at a time).
+const MIN_ROWS=12,blankTable=()=>({w:[],columns:[{name:'',v:[]}],notes:[],example:false});
+let table=blankTable(),shown=0;
+const typed=x=>{const y=x.trim().replace(/\u2212/g,'-').replace(',','.');return NUM.test(y)?Number(y):NaN};
+function rowHTML(){const tr=document.createElement('tr');tr.append(document.createElement('td'));['אורך גל','בליעה'].forEach((n,k)=>{const td=document.createElement('td'),i=document.createElement('input');i.type='text';i.inputMode='decimal';i.autocomplete='off';i.dataset.k=k;i.setAttribute('aria-label',n);td.append(i);tr.append(td)});return tr}
+function renderGrid(){
+ const n=Math.max(MIN_ROWS,table.w.length+1),frag=document.createDocumentFragment();
+ for(let i=0;i<n;i++){const tr=rowHTML(),[a,b]=tr.querySelectorAll('input');a.value=table.w[i]??'';b.value=table.columns[shown].v[i]??'';frag.append(tr)}
+ $('rows').replaceChildren(frag);$('grid').scrollTop=0;
+ const many=table.columns.length>1;$('column-wrap').hidden=!many;
+ $('column').replaceChildren(...(many?table.columns:[]).map((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.name;return o}));$('column').value=shown;
+}
+function setTable(t){leaveDrawing();table=t;shown=0;setFactor(1,false);renderGrid();calcColor()}
+class CellError extends Error{constructor(row,k,text){super('שורה '+(row+1)+' בטבלה: '+text);this.row=row;this.k=k}}
+function pickColumn(){
+ const pts=[],seen=new Map(),notes=[],col=table.columns[shown].v,n=Math.max(table.w.length,col.length);let empty=0;
+ for(let i=0;i<n;i++){
+  const a=(table.w[i]??'').trim(),b=(col[i]??'').trim();if(!a&&!b)continue;
+  const w=typed(a),v=typed(b);
+  if(!a)throw new CellError(i,0,'חסר אורך גל.');
+  if(Number.isNaN(w))throw new CellError(i,0,'אורך הגל '+ltr(a.slice(0,20))+' אינו מספר.');
+  if(!b){empty++;continue}
+  if(Number.isNaN(v))throw new CellError(i,1,'הבליעה '+ltr(b.slice(0,20))+' אינה מספר. תקנו או מחקו אותה.');
+  if(w<=0)throw new CellError(i,0,'אורך הגל צריך להיות גדול מאפס.');
+  if(seen.has(w)){if(seen.get(w).v===v)continue;throw new CellError(i,0,'אורך הגל '+w+' nm כבר מופיע בשורה '+(seen.get(w).i+1)+' עם בליעה אחרת. השאירו מדידה אחת.')}
+  seen.set(w,{v,i});pts.push([w,v]);
+ }
+ if(empty)notes.push(empty===1?'שורה אחת בלי ערך בליעה לא נכללה.':empty+' שורות בלי ערך בליעה לא נכללו.');
+ pts.sort((a,b)=>a[0]-b[0]);
+ if(pts.length<2)return {pts:null,notes};
+ if(pts[0][0]>800||pts.at(-1)[0]<360)throw Error('הנתונים הם בטווח '+ltr(pts[0][0]+'–'+pts.at(-1)[0])+', ואין בהם אורכי גל בתחום 360–800 nm. בדקו שאורך הגל נמצא בטור הראשון ושהיחידות הן ננומטר.');
+ return {pts,notes};
+}
+function interp(pts,w){if(w<pts[0][0]||w>pts.at(-1)[0])return 0;let lo=0,hi=pts.length-1;while(hi-lo>1){const mid=(hi+lo)>>1;if(pts[mid][0]<=w)lo=mid;else hi=mid}const [x,y]=pts[lo], [x2,y2]=pts[hi];return y+(y2-y)*(w-x)/(x2-x)}
+function toRGB(xyz){
+ const [x,y,z]=xyz;const lin=[3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z];const clip=lin.some(v=>v<-.001||v>1.001);
+ const rgb=lin.map(v=>{v=clamp(v,0,1);return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055))});
+ return {rgb,hex:'#'+rgb.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase(),clip};
+}
+function spectrum(pts,scale){
+ let sums=[0,0,0],base=[0,0,0],rows=[];
+ for(let i=0;i<CIE.length;i++){
+   const w=i+360,[x,y,z,d65]=CIE[i],a=interp(pts,w)*scale,t=10**(-a),ill=d65;
+   [x,y,z].forEach((v,j)=>{sums[j]+=v*ill*t;base[j]+=v*ill});rows.push([w,a,t]);
+ }
+ const den=base[1];
+ return {rows,sample:toRGB(sums.map(v=>v/den)),blank:toRGB(base.map(v=>v/den)),Y:sums[1]/base[1],base};
+}
+function alertBox(a){const d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');d.className='alert '+a.level;b.textContent=(a.level==='severe'?'⚠ ':'')+a.title;p.textContent=a.text;d.append(b,p);return d}
+function showAlerts(list){$('alerts').replaceChildren(...list.map(alertBox))}
+function clearColor(){colorResult=null;showAlerts([]);$('download-color').disabled=$('image-color').disabled=true;$('sample').style.background='#fff';['hex','rgb','cmy','lightness'].forEach(id=>$(id).textContent='—');$('sample-label').textContent='הצבע יופיע כאן';drawColor()}
+// The eye hardly responds outside this range, so a spectrum that covers it is complete for colour.
+const FULL=[380,700],NEAR=5; // instruments start at e.g. 380.2, so a few nm short still counts
+// Short gaps at the ends keep the edge value instead of dropping to zero.
+function padEnds(pts){const lo=pts[0],hi=pts.at(-1);return [...(lo[0]>360&&lo[0]<=FULL[0]+NEAR?[[360,lo[1]]]:[]),...pts,...(hi[0]<800&&hi[0]>=FULL[1]-NEAR?[[800,hi[1]]]:[])]}
+const measuredRows=()=>{const r=colorResult;return !r?[]:r.range?r.rows.filter(x=>x[0]>=r.range[0]&&x[0]<=r.range[1]):r.rows};
+const visible=p=>p[0]>=360&&p[0]<=800;
+const span=p=>p.length===1?'ב-'+p[0][0]+' nm':'בין '+p[0][0]+' ל-'+p.at(-1)[0]+' nm';
+// Checks on the values as measured, before any change of concentration or path length.
+function checkMeasured(pts,name){
+ const alerts=[],notes=[],vis=pts.filter(visible);if(!vis.length)return {alerts,notes};
+ const top=vis.reduce((a,b)=>b[1]>a[1]?b:a),low=vis.reduce((a,b)=>b[1]<a[1]?b:a),neg=vis.filter(p=>p[1]<0),fmt=v=>ltr(String(Number(v.toPrecision(3))));
+ if(top[1]>10||/%\s*T\b|transm|העברה/i.test(name)){
+  alerts.push({level:'severe',title:'ייתכן שאלה אינם ערכי בליעה',text:'הערך הגבוה ביותר הוא '+fmt(top[1])+'. בדקו שבחרתם את עמודת הבליעה ולא אחוז העברה (%T).'});
+ }else if(top[1]>2){
+  const hi=vis.filter(p=>p[1]>2);
+  alerts.push({level:'severe',title:'הבליעה גבוהה מדי: הצבע המחושב אינו אמין',text:'נמדדה בליעה מעל 2 '+span(hi)+' (מרבית: A = '+fmt(top[1])+' ב-'+top[0]+' nm). פחות מ-1% מהאור הגיע לגלאי, ולכן הערכים עצמם אינם מדויקים. מהלו את התמיסה ומדדו שוב.'});
+ }else if(top[1]>1.5){
+  alerts.push({level:'warn',title:'בליעה גבוהה: הדיוק יורד',text:'הבליעה המרבית היא A = '+fmt(top[1])+' ב-'+top[0]+' nm. מעל 1.5 מעט אור מגיע לגלאי. כדאי למהול את התמיסה ולמדוד שוב.'});
+ }
+ if(neg.length){
+  if(low[1]<-.05)alerts.push({level:'severe',title:'ערכים שליליים אופסו: ייתכן שיש בעיה במדידה',text:neg.length+' מתוך '+vis.length+' ערכים בתחום הנראה שליליים, '+span(neg)+' (הנמוך ביותר: '+fmt(low[1])+' ב-'+low[0]+' nm). הם הוחלפו באפס. בליעה שלילית כזאת מעידה בדרך כלל על בעיה באיפוס (בלנק), בקיווטה או במכשיר, וייתכן שגם שאר הערכים מוסטים. מומלץ לאפס ולמדוד שוב.'});
+  else notes.push(neg.length+' ערכים שליליים קטנים הוחלפו באפס.');
+ }
+ return {alerts,notes};
+}
+function checkRange(pts,scale,result){
+ const lo=pts[0][0],hi=pts.at(-1)[0];if(lo<=FULL[0]+NEAR&&hi>=FULL[1]-NEAR)return null;
+ // Share of the colour calculation that falls outside the measured range.
+ let out=[0,0,0];CIE.forEach(([x,y,z,d],i)=>{const w=i+360;if(w<lo||w>hi)[x,y,z].forEach((v,j)=>out[j]+=v*d)});
+ const share=Math.max(...out.map((v,j)=>v/result.base[j]));
+ // Compare with the assumption that absorbance stays at its edge value.
+ const held=[...(lo>360?[[Math.min(360,lo-1),pts[0][1]]]:[]),...pts,...(hi<800?[[Math.max(800,hi+1),pts.at(-1)[1]]]:[])];
+ const other=spectrum(held,scale).sample.rgb,shift=Math.max(...other.map((v,j)=>Math.abs(v-result.sample.rgb[j])));
+ const missing=[lo>FULL[0]+NEAR?FULL[0]+'–'+lo:'',hi<FULL[1]-NEAR?hi+'–'+FULL[1]:''].filter(Boolean).map(ltr).join(' ו-')+' nm';
+ if(share>.05||shift>12)return {level:'severe',title:'חסר חלק חשוב מהספקטרום: הצבע עלול להיות שגוי',text:'אין מדידות בתחום '+missing+'. החישוב הניח ששם אין בליעה כלל, והנחה אחרת עשויה לתת צבע שונה. מומלץ למדוד גם בתחום הזה.'};
+ return {level:'warn',title:'הטווח שנמדד חלקי',text:'אין מדידות בתחום '+missing+', והחישוב הניח ששם אין בליעה. השפעת התחום הזה על הצבע קטנה.'};
+}
+// Wide gaps between measurements, counted only inside the visible range.
+function checkGaps(pts){
+ const gaps=pts.slice(1).map((p,i)=>[Math.max(pts[i][0],FULL[0]),Math.min(p[0],FULL[1])]).filter(g=>g[1]-g[0]>20).sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]));
+ if(!gaps.length)return null;
+ const n=pts.filter(p=>p[0]>=FULL[0]-NEAR&&p[0]<=FULL[1]+NEAR).length,[lo,hi]=gaps[0],where=ltr(Math.round(lo)+'–'+Math.round(hi))+' nm';
+ if(hi-lo>40)return {level:'severe',title:n<20?'מעט מדי מדידות: הצבע הוא ניחוש':'חסרות מדידות באמצע הספקטרום: הצבע עלול להיות שגוי',text:(n<20?'יש רק '+n+' מדידות בתחום הנראה. ':'')+'בין המדידות מתחו קו ישר, והרווח הגדול ביותר הוא '+where+'. שיא שנמצא שם לא ייראה, והצבע עלול להיות שגוי. מומלץ למדוד לפחות כל 10 nm.'};
+ return {level:'warn',title:'המדידות רחוקות זו מזו',text:'הרווח הגדול ביותר הוא '+where+'. ייתכן ששיא צר התפספס. מומלץ למדוד לפחות כל 10 nm.'};
+}
+function calcColor(){
+ if(drawn){calcDrawn();return}
+ try{
+  document.querySelectorAll('#rows .bad').forEach(x=>x.classList.remove('bad'));
+  const picked=pickColumn(),measured=picked.pts;
+  if(!measured){clearColor();message('color-status',table.w.length?'הזינו לפחות שתי מדידות.':'');return}
+  const scale=positive('factor');
+  const check=checkMeasured(measured,table.columns[shown].name);
+  const pts=measured.map(([w,v])=>[w,Math.max(0,v)]);
+  if(!Number.isFinite(scale)||pts.some(p=>!Number.isFinite(p[1]*scale)))throw Error('ערכי הבליעה המחושבים גדולים מדי. בדקו את הנתונים ואת שינוי הריכוז.');
+  const padded=padEnds(pts),result=spectrum(padded,scale);colorResult={...result,points:pts.map(p=>[p[0],p[1]*scale,10**(-p[1]*scale)]),range:[pts[0][0],pts.at(-1)[0]],original:scale!==1?result.rows.map(r=>[r[0],r[1]/scale]):null};if(scale===0)colorResult.original=result.rows.map(r=>[r[0],interp(padded,r[0])]);
+  $('sample').style.background=result.sample.hex;$('hex').textContent=result.sample.hex;$('sample-label').textContent='';$('rgb').textContent=result.sample.rgb.join(', ');$('cmy').textContent=result.sample.rgb.map(v=>Math.round(100-v/2.55)+'%').join(', ');$('lightness').textContent=(result.Y*100).toFixed(1)+'%';
+  $('download-color').disabled=$('image-color').disabled=false;
+  const alerts=[...check.alerts],part=checkRange(pts,scale,result);if(part)alerts.push(part);const gaps=checkGaps(pts);if(gaps)alerts.push(gaps);
+  alerts.sort((a,b)=>(b.level==='severe')-(a.level==='severe'));showAlerts(alerts);
+  const notes=['נקראו '+pts.length+' מדידות, מ-'+pts[0][0]+' עד '+pts.at(-1)[0]+' nm.',...table.notes,...picked.notes,...check.notes];
+  if(result.sample.clip)notes.push('הצבע האמיתי חזק ממה שהמסך יכול להציג.');
+  if(alerts.length)notes.unshift(alerts.length===1?'הצבע חושב, אבל יש אזהרה ליד התוצאה.':'הצבע חושב, אבל יש '+alerts.length+' אזהרות ליד התוצאה.');
+  if(table.example)notes.unshift('דוגמה: נתונים מומצאים, לא מדידה.');
+  message('color-status',notes.join('\n'));drawColor();
+ }catch(e){clearColor();message('color-status',e.message,true);if(e instanceof CellError){const x=$('rows').rows[e.row]?.querySelectorAll('input')[e.k];if(x){x.classList.add('bad');$('grid').scrollTop=Math.max(0,x.closest('tr').offsetTop-60)}}}
+}
+function example(){$('upload').value='';setTable({...readTable(range(380,780,81).map(w=>w.toFixed(0)+','+(1.2*Math.exp(-.5*((w-610)/43)**2)+.10*Math.exp(-.5*((w-430)/26)**2)).toFixed(5)).join('\n')),example:true})}
+
+$('example').onclick=example;
+$('clear').onclick=()=>{$('upload').value='';setTable(blankTable())};
+// Minimal .xlsx reader: first worksheet that holds a numeric table, returned as tab-separated text.
+async function readXlsx(b){
+ const v=new DataView(b.buffer),files={};let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+ let p=v.getUint32(e+16,true);
+ for(let i=v.getUint16(e+10,true);i>0;i--){const n=v.getUint16(p+28,true);files[new TextDecoder().decode(b.subarray(p+46,p+46+n))]={m:v.getUint16(p+10,true),size:v.getUint32(p+20,true),at:v.getUint32(p+42,true)};p+=46+n+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+ const xml=async name=>{const f=files[name],start=f.at+30+v.getUint16(f.at+26,true)+v.getUint16(f.at+28,true),raw=new Blob([b.subarray(start,start+f.size)]);const t=await new Response(f.m?raw.stream().pipeThrough(new DecompressionStream('deflate-raw')):raw).text();return new DOMParser().parseFromString(t,'application/xml')};
+ const all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],str=n=>all(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const shared=files['xl/sharedStrings.xml']?all(await xml('xl/sharedStrings.xml'),'si').map(str):[];
+ const sheets=Object.keys(files).filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort((x,y)=>x.localeCompare(y,'en',{numeric:true}));let first=null;
+ for(const name of sheets){
+  let numericRows=0;
+  const rows=all(await xml(name),'row').map(r=>{const out=[];let nums=0;
+   all(r,'c').forEach((c,i)=>{const ref=(c.getAttribute('r')||'').replace(/\d/g,''),j=ref?[...ref].reduce((s,x)=>s*26+x.charCodeAt(0)-64,0)-1:i,type=c.getAttribute('t'),val=all(c,'v')[0]?.textContent??'';
+    if(type==='s')out[j]=shared[Number(val)]??'';else if(type==='inlineStr')out[j]=str(c);else if(type&&type!=='n')out[j]=val;else if(val!==''){out[j]=String(Number(val));nums++}
+    if(type&&type!=='n'&&/^\s*[+-]?[\d.,]+\s*$/.test(out[j]??''))nums++});
+   if(nums>1)numericRows++;return Array.from(out,x=>(x??'').replace(/[\t\r\n]+/g,' ')).join('\t')});
+  // Drop columns that are empty on every row before the table starts.
+  let text=rows.filter(r=>r.trim());while(text.length&&text.every(r=>r.startsWith('\t')))text=text.map(r=>r.slice(1));
+  text=text.join('\n');first??=text;if(numericRows>1)return text;
+ }
+ return first;
+}
+async function readFile(f){
+ const b=new Uint8Array(await f.arrayBuffer());
+ if(b[0]===0x50&&b[1]===0x4b){try{return await readXlsx(b)}catch{throw Error('לא ניתן לקרוא את קובץ ה-Excel. פתחו אותו, העתיקו את שתי העמודות והדביקו כאן.')}}
+ if(b[0]===0xd0&&b[1]===0xcf)throw Error('זהו קובץ Excel בפורמט ישן (xls) או קובץ מוגן בסיסמה. שמרו אותו כ-xlsx, או העתיקו את שתי העמודות והדביקו כאן.');
+ if((b[0]===255&&b[1]===254)||(b[0]===254&&b[1]===255))return new TextDecoder(b[0]===255?'utf-16le':'utf-16be').decode(b);
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1255').decode(b)}
+}
+$('upload').onchange=async()=>{const f=$('upload').files[0];if(!f)return;if(f.size>2e6){clearColor();message('color-status','הקובץ גדול מדי (מעל 2 MB).',true);return}try{setTable(readTable(await readFile(f)))}catch(e){setTable(blankTable());message('color-status',e.message,true)}};
+$('column').onchange=()=>{leaveDrawing();const c=Number($('column').value),keep=$('grid').scrollTop;shown=c;renderGrid();$('grid').scrollTop=keep;calcColor()};
+function setFactor(v,calc=true){$('factor').value=v;$('factor-range').value=v;if(calc)calcColor()}
+$('factor-range').oninput=()=>setFactor($('factor-range').value);
+$('factor').oninput=()=>{$('factor-range').value=$('factor').value||0;calcColor()};
+document.querySelectorAll('[data-factor]').forEach(b=>b.onclick=()=>setFactor(b.dataset.factor));
+// ---- Drawing a spectrum by hand on the absorbance graph
+let axisTop=2;
+function drawTop(max){if(!stroke)axisTop=Math.max(2,2*Math.ceil(max/2-.001));return axisTop}
+let stroke=null;
+// A drawing is a freehand line plus ready-made Gaussian peaks {c: nm, h: absorbance, s: width parameter}.
+const HALF=1.1774,bell=(p,w)=>p.h*Math.exp(-.5*((w-p.c)/p.s)**2);
+const sketchAt=w=>drawn[clamp(Math.round(w)-360,0,440)]+peaks.reduce((a,p)=>a+bell(p,w),0);
+const sketch=()=>drawn.map((a,i)=>a+peaks.reduce((t,p)=>t+bell(p,360+i),0));
+const widthAt=p=>p.c+HALF*p.s<=795?p.c+HALF*p.s:p.c-HALF*p.s;
+function handles(){const g=$('abs-chart').plot,f=Number($('factor').value)||0,X=w=>g.left+(w-360)/440*(g.right-g.left),Y=w=>clamp(g.bottom-sketchAt(w)*f/g.yTop*(g.bottom-g.top),g.top,g.bottom);return peaks.flatMap((p,i)=>[{i,kind:'top',x:X(p.c),y:Y(p.c)},{i,kind:'width',x:X(widthAt(p)),y:Y(widthAt(p))}])}
+function drawHandles(){
+ if(exporting||!drawn||!peaks.length||!$('abs-chart').plot)return;const ctx=$('abs-chart').getContext('2d');ctx.save();
+ for(const h of handles()){ctx.beginPath();ctx.arc(h.x,h.y,h.kind==='top'?7:6,0,7);ctx.fillStyle=h.kind==='top'?(h.i===picked?'#d06a00':'#19576c'):'#fff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=h.kind==='top'?'#fff':(h.i===picked?'#d06a00':'#19576c');ctx.stroke()}
+ const p=peaks[picked];if(p){const h=handles().find(x=>x.i===picked),low=h.y<34;ctx.font='bold 12px Arial';ctx.direction='ltr';ctx.textAlign='center';ctx.textBaseline='middle';const t=Math.round(p.c)+' nm',w=ctx.measureText(t).width+10,y=h.y+(low?22:-20);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(h.x-w/2,y-9,w,18);ctx.fillStyle='#8a4600';ctx.fillText(t,h.x,y)}
+ ctx.restore();
+}
+function hint(){$('draw-hint').textContent=peaks.length?'גררו את הנקודה המלאה למקום ולגובה, ואת הריקה לרוחב.':'ציירו על הגרף, או הוסיפו שיא וגררו אותו.';$('add-peak').disabled=peaks.length>=6}
+function calcDrawn(){
+ try{
+  const scale=positive('factor'),result=spectrum(sketch().map((a,i)=>[360+i,a]),scale);
+  colorResult={...result,original:reference};showAlerts([]);
+  $('sample').style.background=result.sample.hex;$('hex').textContent=result.sample.hex;$('draw-chip').style.background=result.sample.hex;$('sample-label').textContent='';$('rgb').textContent=result.sample.rgb.join(', ');$('cmy').textContent=result.sample.rgb.map(v=>Math.round(100-v/2.55)+'%').join(', ');$('lightness').textContent=(result.Y*100).toFixed(1)+'%';
+  $('download-color').disabled=$('image-color').disabled=false;
+  message('color-status','מוצג ספקטרום מצויר.'+(table.w.some(Boolean)?' הנתונים בטבלה לא השתנו.':''));drawColor();
+ }catch(e){clearColor();message('color-status',e.message,true)}
+}
+function showDrawing(on){$('draw').setAttribute('aria-pressed',on);$('draw').textContent=on?(table.w.some(Boolean)?'חזרה לנתוני הטבלה':'סיום הציור'):'✎ ציור ספקטרום';$('draw-bar').hidden=!on;$('abs-chart').classList.toggle('drawing',on);$('draw-undo').disabled=!strokes.length;hint()}
+function leaveDrawing(){if(!drawn)return;drawn=null;peaks=[];picked=-1;strokes=[];reference=null;stroke=null;setFactor(1,false);showDrawing(false)}
+// Concentration changes become part of the drawing, so that the line follows the pointer.
+function bakeFactor(){const f=Number($('factor').value);if($('factor').value.trim()&&f>=0&&Number.isFinite(f)&&f!==1){drawn=drawn.map(a=>a*f);peaks=peaks.map(p=>({...p,h:p.h*f})).filter(p=>p.h>.01)}setFactor(1,false)}
+function remember(){strokes.push({drawn:drawn.slice(),peaks:peaks.map(p=>({...p}))});if(strokes.length>50)strokes.shift();$('draw-undo').disabled=false}
+$('draw').onclick=()=>{
+ if(drawn){leaveDrawing();calcColor();return}
+ const rows=colorResult?.rows;reference=rows?(colorResult.original||rows).map(r=>[r[0],r[1]]):null;
+ drawn=rows?rows.map(r=>r[1]):Array(441).fill(0);strokes=[];setFactor(1,false);showDrawing(true);calcColor();
+};
+$('draw-link').onclick=()=>{if(!drawn)$('draw').click();$('draw-bar').scrollIntoView({block:'nearest'});if(innerWidth<=760)$('abs-chart').scrollIntoView({block:'center'})};
+function restore(){({drawn,peaks}=strokes.pop());picked=-1;$('draw-undo').disabled=!strokes.length;hint()}
+$('add-peak').onclick=()=>{
+ bakeFactor();calcColor();remember();
+ // Put the new peak where it is farthest from the existing ones.
+ const c=peaks.length?[440,480,520,560,600,640].sort((a,b)=>Math.min(...peaks.map(p=>Math.abs(p.c-b)))-Math.min(...peaks.map(p=>Math.abs(p.c-a))))[0]:540;
+ peaks.push({c,h:1,s:30});picked=peaks.length-1;hint();calcColor();
+};
+$('draw-undo').onclick=()=>{if(strokes.length){restore();setFactor(1,false);calcColor()}};
+$('draw-flat').onclick=()=>{bakeFactor();remember();drawn=Array(441).fill(0);peaks=[];picked=-1;hint();calcColor()};
+function pointAt(e){const c=$('abs-chart'),r=c.getBoundingClientRect(),g=c.plot;return [clamp(Math.round((e.clientX-r.left-g.left)/(g.right-g.left)*440),0,440),clamp((g.bottom-(e.clientY-r.top))/(g.bottom-g.top)*g.yTop,0,g.yTop)]}
+function drawTo([i,a]){
+ const [i0,a0]=stroke.last,n=Math.abs(i-i0),d=Math.sign(i-i0);
+ for(let k=n?1:0;k<=n;k++)drawn[i0+d*k]=n?a0+(a-a0)*k/n:a;
+ stroke.last=[i,a];stroke.lo=Math.min(stroke.lo,i);stroke.hi=Math.max(stroke.hi,i);
+}
+// Hand tremor is smoothed only around the part that was drawn (Gaussian, about 7 nm), fading into the untouched curve.
+function smoothStroke({lo,hi}){
+ const src=drawn.slice(),sd=7,reach=21;
+ for(let i=Math.max(0,lo-reach);i<=Math.min(440,hi+reach);i++){
+  let sum=0,weight=0;for(let k=-reach;k<=reach;k++){const g=Math.exp(-.5*(k/sd)**2);sum+=g*src[clamp(i+k,0,440)];weight+=g}
+  const away=Math.max(0,lo-i,i-hi),mix=1-Math.max(0,away-reach/2)/(reach/2+1);drawn[i]=src[i]+(sum/weight-src[i])*mix;
+ }
+}
+function handleNear(e){
+ if(!drawn||!peaks.length)return null;const r=$('abs-chart').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,reach=e.pointerType==='touch'?28:13;
+ return handles().map(h=>({...h,d:Math.hypot(h.x-x,h.y-y)-(h.kind==='top'?2:0)})).filter(h=>h.d<=reach).sort((a,b)=>a.d-b.d)[0]||null;
+}
+function dragHandle(e){
+ const p=peaks[stroke.peak],[i,a]=pointAt(e);
+ if(stroke.kind==='width'){p.s=clamp(Math.abs(360+i-p.c)/HALF,6,110);return}
+ p.c=360+i;p.h=0;p.h=clamp(a-sketchAt(p.c),0,$('abs-chart').plot.yTop);
+}
+$('abs-chart').addEventListener('pointerdown',e=>{
+ if(!drawn||stroke||e.button!==0)return;e.preventDefault();$('abs-chart').setPointerCapture(e.pointerId);
+ const near=handleNear(e);bakeFactor();calcColor();remember();
+ if(near){picked=near.i;stroke={id:e.pointerId,peak:near.i,kind:near.kind,moved:false};drawColor();return}
+ // A freehand stroke turns the peaks into part of the line.
+ drawn=sketch();peaks=[];picked=-1;hint();const p=pointAt(e);stroke={id:e.pointerId,last:p,lo:p[0],hi:p[0]};drawTo(p);
+});
+$('abs-chart').addEventListener('pointermove',e=>{
+ if(!stroke){$('abs-chart').classList.toggle('on-handle',Boolean(handleNear(e)));return}
+ if(e.pointerId!==stroke.id)return;
+ if(stroke.peak!==undefined){stroke.moved=true;dragHandle(e)}else{const list=e.getCoalescedEvents?.()||[];(list.length?list:[e]).forEach(x=>drawTo(pointAt(x)))}
+ calcColor();
+});
+for(const t of ['pointerup','pointercancel'])$('abs-chart').addEventListener(t,e=>{
+ if(!stroke||e.pointerId!==stroke.id)return;const done=stroke;stroke=null;
+ if(done.peak!==undefined){
+  if(!done.moved){strokes.pop();$('draw-undo').disabled=!strokes.length}
+  else if(peaks[done.peak].h<.03){peaks.splice(done.peak,1);picked=-1;hint()} // dragged down to the axis: removed
+ }else if(done.hi-done.lo<2)restore();else smoothStroke(done);
+ calcColor();
+});
+// Keyboard: arrows move the chosen peak.
+$('abs-chart').tabIndex=0;
+$('abs-chart').addEventListener('keydown',e=>{const p=drawn&&peaks[picked],d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!p||!d)return;e.preventDefault();if(!e.repeat)remember();p.c=clamp(p.c+d[0],360,800);p.h=clamp(p.h+d[1],.1,$('abs-chart').plot.yTop);calcColor()});
+$('band').onchange=drawColor;$('trans').ontoggle=drawColor;
+const at=x=>({row:x.closest('tr').sectionRowIndex,k:Number(x.dataset.k)});
+function store(x){const {row,k}=at(x),list=k?table.columns[shown].v:table.w;while(list.length<row)list.push('');list[row]=x.value;table.example=false;if(row===$('rows').rows.length-1&&x.value)$('rows').append(rowHTML())}
+$('rows').addEventListener('input',e=>{store(e.target);e.target.classList.remove('bad')});
+$('rows').addEventListener('change',()=>{leaveDrawing();calcColor()});
+$('rows').addEventListener('keydown',e=>{const d={Enter:1,ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const {row,k}=at(e.target),next=$('rows').rows[row+d];if(next){next.querySelectorAll('input')[k].focus()}else e.target.blur()});
+$('rows').addEventListener('paste',e=>{
+ const text=e.clipboardData.getData('text'),lines=text.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean),single=lines.every(l=>!/[\t;]/.test(l)&&l.split(/\s+/).filter(p=>!Number.isNaN(typed(p))).length<2&&(l.match(/,/g)||[]).length<2);
+ if(lines.length<2&&single)return; // an ordinary value: let the browser paste it into the cell
+ e.preventDefault();
+ // One column copied on its own fills downwards from the chosen cell.
+ const oneColumn=single&&(lines.filter(l=>l.includes(',')).length===0||lines.every(l=>!l.includes(',')||Number(l.split(',')[0])<150));
+ try{
+  if(oneColumn){
+   const vals=[...lines];while(vals.length&&Number.isNaN(typed(vals[0])))vals.shift();if(!vals.length)throw Error('לא נמצאו מספרים בטקסט שהודבק.');
+   const {row,k}=at(e.target),list=k?table.columns[shown].v:table.w;while(list.length<row)list.push('');vals.forEach((v,i)=>list[row+i]=v);
+   while(table.w.length<list.length)table.w.push('');table.example=false;table.notes=[];leaveDrawing();const c=shown;renderGrid();$('column').value=c;calcColor();
+  }else{$('upload').value='';setTable(readTable(text))}
+ }catch(err){message('color-status','ההדבקה לא נקלטה. '+err.message,true)}
+});
+let exporting=false;
+function save(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+// Minimal .xlsx writer (uncompressed zip). Each sheet is {name, widths, rows}; the first row is a bold heading.
+function saveXlsx(name,sheets){
+ const esc=t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u2066-\u2069]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]),head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/';
+ const files={'[Content_Types].xml':head+'<Types xmlns="'+pkg+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':head+'<Relationships xmlns="'+pkg+'relationships"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':head+'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+sheets.map((t,i)=>'<sheet name="'+esc(t.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':head+'<Relationships xmlns="'+pkg+'relationships">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
+ 'xl/styles.xml':head+'<styleSheet xmlns="'+main+'"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'};
+ sheets.forEach((t,i)=>files['xl/worksheets/sheet'+(i+1)+'.xml']=head+'<worksheet xmlns="'+main+'"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols>'+t.widths.map((w,k)=>'<col min="'+(k+1)+'" max="'+(k+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+t.rows.map((row,y)=>'<row r="'+(y+1)+'">'+row.map((v,x)=>{const at=' r="'+String.fromCharCode(65+x)+(y+1)+'"'+(y?'':' s="1"');return typeof v==='number'?'<c'+at+'><v>'+v+'</v></c>':'<c'+at+' t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}).join('')+'</row>').join('')+'</sheetData></worksheet>');
+ const enc=new TextEncoder(),crc=b=>{let c=-1;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return ~c>>>0},parts=[],dir=[];let at=0;
+ for(const [n,t] of Object.entries(files)){const nb=enc.encode(n),b=enc.encode(t),h=new DataView(new ArrayBuffer(30)),d=new DataView(new ArrayBuffer(46)),c=crc(b);
+  const common=(v,o)=>{v.setUint16(o,20,true);v.setUint16(o+6,0,true);v.setUint16(o+8,0x21,true);v.setUint32(o+10,c,true);v.setUint32(o+14,b.length,true);v.setUint32(o+18,b.length,true);v.setUint16(o+22,nb.length,true)};
+  h.setUint32(0,0x04034b50,true);common(h,4);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);common(d,6);d.setUint32(42,at,true);
+  parts.push(h,nb,b);dir.push(d,nb);at+=30+nb.length+b.length}
+ const size=dir.reduce((q,x)=>q+x.byteLength,0),e=new DataView(new ArrayBuffer(22)),n=dir.length/2;e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,size,true);e.setUint32(16,at,true);
+ save(new Blob([...parts,...dir,e],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name)}
+// Draws the charts again at a fixed size, so that the picture looks the same from a phone and from a computer.
+function shots(list,draw){
+ const keep=list.map(([id])=>$(id).getAttribute('style'));exporting=true;
+ try{list.forEach(([id,w,h])=>$(id).style.cssText='position:fixed;left:-9999px;top:0;min-width:0;max-width:none;width:'+w+'px!important;height:'+h+'px!important');draw();
+  return list.map(([id])=>{const c=document.createElement('canvas'),o=$(id);c.width=o.width;c.height=o.height;c.getContext('2d').drawImage(o,0,0);return c})}
+ finally{exporting=false;list.forEach(([id],i)=>keep[i]===null?$(id).removeAttribute('style'):$(id).setAttribute('style',keep[i]));draw()}}
+// Builds the picture from blocks placed one under the other.
+function savePicture(name,blocks){
+ const W=900,pad=26,c=document.createElement('canvas'),x=c.getContext('2d'),font=(size,bold)=>(bold?'bold ':'')+size+'px Arial';
+ const wrap=(t,size,bold)=>{x.font=font(size,bold);const out=[];let line='';for(const w of t.split(' ')){const next=line?line+' '+w:w;if(line&&x.measureText(next).width>W-2*pad){out.push(line);line=w}else line=next}out.push(line);return out};
+ const plan=blocks.map(b=>b.text?{...b,lines:wrap(b.text,b.size||16,b.bold),h:0}:b);for(const b of plan)if(b.text)b.h=b.lines.length*((b.size||16)*1.45)+4;
+ const H=plan.reduce((q,b)=>q+b.h,0)+2*pad-6;c.width=W*2;c.height=Math.ceil(H*2);x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.direction='rtl';let y=pad-6;
+ for(const b of plan){x.textAlign='right';x.textBaseline='top';
+  if(b.text){x.fillStyle=b.color||'#17272e';x.font=font(b.size||16,b.bold);b.lines.forEach((t,i)=>x.fillText(t,W-pad,y+4+i*(b.size||16)*1.45))}
+  else if(b.chart)x.drawImage(b.chart,pad,y,W-2*pad,b.h-8);
+  else if(b.swatches){const n=b.swatches.length,w=Math.min(300,(W-2*pad-(n-1)*12)/n);b.swatches.forEach(([col,label],i)=>{const left=W-pad-(i+1)*w-i*12;x.fillStyle=col;x.fillRect(left,y+4,w,54);x.strokeStyle='#8a9aa0';x.strokeRect(left,y+4,w,54);x.fillStyle='#17272e';x.font=font(14);x.fillText(label,left+w,y+63)})}
+  else if(b.keys){x.font=font(15);x.textBaseline='middle';let right=W-pad;for(const [col,label,dash] of b.keys){x.strokeStyle=col;x.lineWidth=3.5;x.setLineDash(dash?[6,4]:[]);x.beginPath();x.moveTo(right,y+14);x.lineTo(right-26,y+14);x.stroke();x.setLineDash([]);x.fillStyle='#17272e';x.fillText(label,right-33,y+14);right-=33+x.measureText(label).width+24}x.lineWidth=1}
+  y+=b.h}
+ c.toBlob(b=>save(b,name),'image/png')}
+const warnings=(...ids)=>ids.flatMap(id=>[...$(id).querySelectorAll('.alert')]).map(d=>({text:d.querySelector('b').textContent,bold:true,size:15,color:d.classList.contains('severe')?'#a01818':'#7a5200'}));
+const round=(v,n=5)=>Number(v.toPrecision(n));
+const colorSource=()=>drawn?'ספקטרום מצויר, לא מדידה':table.example?'דוגמה: נתונים מומצאים, לא מדידה':'ספקטרום שנמדד';
+$('download-color').onclick=()=>{if(!colorResult)return;const c=colorResult.sample,f=Number($('factor').value);
+ saveXlsx('spectrum-color.xlsx',[{name:'נתונים',widths:[16,16,18],rows:[['אורך גל (nm)','בליעה (A)','העברת אור (%)'],...(colorResult.points||measuredRows()).map(r=>[round(r[0]),round(r[1]),round(r[2]*100)])]},
+  {name:'צבע',widths:[34,60],rows:[['פרט','ערך'],['מקור הנתונים',colorSource()],['פי כמה שונה הריכוז',f],['HEX',c.hex],['RGB',c.rgb.join(', ')],['CMY',$('cmy').textContent],['בהירות ביחס לאור שנכנס',$('lightness').textContent],...warnings('alerts').map(w=>['אזהרה',w.text])]}])};
+$('image-color').onclick=()=>{if(!colorResult)return;const c=colorResult.sample,f=Number($('factor').value),orig=!$('abs-legend').hidden,[chart]=shots([['abs-chart',848,400]],drawColor);
+ savePicture('spectrum-color.png',[{text:'ספקטרום הבליעה והצבע הצפוי',size:22,bold:true},{text:colorSource()+(f!==1?'. הריכוז שונה פי '+ltr(f):''),size:15,color:drawn||table.example?'#a01818':'#52676d'},...(orig?[{keys:[['#19576c',$('abs-key').textContent],['#8a9aa0','כפי שנמדד',true]],h:30}]:[]),{chart,h:408},{swatches:[[c.hex,'הצבע הצפוי']],h:88},{text:['HEX '+c.hex,'RGB '+c.rgb.join(', '),'CMY '+$('cmy').textContent].map(ltr).join('   |   '),size:15},...warnings('alerts')])};
+// Approximate screen colours of single wavelengths, from the CIE 1931 functions; brightness follows the eye's sensitivity.
+const BAND=(()=>{const lin=CIE.map(([x,y,z])=>[3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z].map(v=>Math.max(0,v)));
+ return lin.map(c=>{const m=Math.max(...c),k=m>0?Math.min(1,m/.25)**.7/m:0;return 'rgb('+c.map(v=>{v*=k;return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055))}).join(',')+')'})})();
+function niceStep(max,n=4){const raw=max/n,p=10**Math.floor(Math.log10(raw));return [1,2,2.5,5,10].map(k=>k*p).find(v=>v>=raw*.999)}
+// Responsive, device-pixel-aware canvas charts with round tick values.
+function graph(id,series,yTop,step,yLabel){
+ const c=$(id),r=c.getBoundingClientRect();if(!r.width||!r.height)return;const w=r.width,h=r.height,dpr=exporting?2:Math.min(devicePixelRatio||1,2);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+ const band=$('band').checked,left=58,right=w-18,top=14,bottom=h-(band?60:44),xMin=360,xMax=800;
+ c.plot={left,right,top,bottom,yTop};
+ const X=x=>left+(x-xMin)/(xMax-xMin)*(right-left),Y=y=>bottom-y/yTop*(bottom-top);
+ ctx.font='12px Arial';ctx.direction='ltr';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#52676d';
+ for(let i=0;i*step<=yTop*1.0001;i++){const y=i*step,yy=Y(y);ctx.strokeStyle='#e0e8ea';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillText(Number(y.toPrecision(6)),left-7,yy)}
+ const below=bottom+(band?20:6);
+ ctx.textAlign='center';ctx.textBaseline='top';for(let x=400;x<=800;x+=w<450?100:50){const xx=X(x);ctx.strokeStyle='#edf1f2';ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();ctx.fillText(x,xx,below)}
+ if(band){const fill=ctx.createLinearGradient(left,0,right,0);BAND.forEach((col,i)=>fill.addColorStop(i/(BAND.length-1),col));ctx.fillStyle=fill;ctx.fillRect(left,bottom+3,right-left,13);ctx.fillStyle='#52676d'}
+ ctx.strokeStyle='#789098';ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();
+ ctx.direction='rtl';ctx.fillStyle='#52676d';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('אורך גל (nm)',(left+right)/2,h-5);ctx.save();ctx.translate(13,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.textBaseline='middle';ctx.fillText(yLabel,0,0);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(left,top-2,right-left,bottom-top+4);ctx.clip();
+ series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=s.dash?1.8:2.4;ctx.setLineDash(s.dash?[5,4]:[]);ctx.beginPath();s.points.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)));ctx.stroke()});
+ ctx.restore();
+}
+function drawColor(){
+ const rows=measuredRows(),range=colorResult?.range,orig=colorResult?.original?.filter(r=>!range||(r[0]>=range[0]&&r[0]<=range[1])),max=Math.max(rows.length?.1:1,...rows.map(r=>r[1]),...(orig||[]).map(r=>r[1])),step=niceStep(max);
+ $('abs-legend').hidden=!orig;$('abs-key').textContent=drawn?'מצויר':'אחרי השינוי';
+ graph('abs-chart',[...(orig?[{color:'#8a9aa0',dash:true,points:orig}]:[]),{color:'#19576c',points:rows.map(r=>[r[0],r[1]])}],drawn?drawTop(max):step*Math.ceil(max/step-.001),drawn?drawTop(max)/4:step,'בליעה (A)');drawHandles();
+ graph('trans-chart',[{color:'#00966d',points:rows.map(r=>[r[0],r[2]*100])}],100,25,'העברת אור (%)');
+}
+// ======== Second tab: how much of each substance is in a mixture ========
+const ROLES=['a','b','x'],ROLE_NAME={a:'חומר א',b:'חומר ב',x:'התערובת',bg:'הרקע'};
+const EXAMPLE={"w":[382,385,388,391,394,397,400,403,406,409,412,415,418,421,424,427,430,433,436,439,442,445,448,451,454,457,460,463,466,469,472,475,478,481,484,487,490,493,496,499,502,505,508,511,514,517,520,523,526,529,532,535,538,541,544,547,550,553,556,559,562,565,568,571,574,577,580,583,586,589,592,595,598,601,604,607,610,613,616,619,622,625,628,631,634,637,640,643,646,649,652,655,658,661,664,667,670,673,676,679,682,685,688,691,694,697,700,703,706,709,712,715,718,721,724,727,730,733,736,739,742,745,748,751],"a":[0.2836,0.2789,0.2834,0.3041,0.3114,0.2998,0.2851,0.274,0.2663,0.2585,0.2566,0.2579,0.2625,0.268,0.275,0.2811,0.2893,0.3018,0.3143,0.3322,0.3528,0.3802,0.4111,0.4438,0.4838,0.5277,0.5738,0.6217,0.6671,0.7131,0.7564,0.8016,0.8439,0.8834,0.9178,0.9522,0.9739,1.0044,1.0297,1.0441,1.0648,1.0829,1.0906,1.0943,1.094,1.0938,1.0898,1.0782,1.0703,1.0649,1.0503,1.0327,1.0122,0.9933,0.9717,0.9468,0.917,0.8709,0.8267,0.7726,0.7136,0.6443,0.5666,0.4715,0.3968,0.325,0.2629,0.2083,0.1507,0.1138,0.0868,0.0638,0.0469,0.0335,0.0194,0.0125,0.0078,0.0037,0.001,-0.0015,-0.004,-0.0038,-0.0049,-0.0042,-0.0055,-0.0058,-0.006,-0.0061,-0.0067,-0.0067,-0.0067,-0.0063,-0.0056,-0.0061,-0.0069,-0.0068,-0.0067,-0.0057,-0.0058,-0.0055,-0.0053,-0.0059,-0.0067,-0.007,-0.0069,-0.0067,-0.0056,-0.0055,-0.0049,-0.0057,-0.0058,-0.0069,-0.0069,-0.0071,-0.0064,-0.0065,-0.0069,-0.0069,-0.0071,-0.0072,-0.0071,-0.0069,-0.007,-0.0072],"b":[0.1274,0.1205,0.1254,0.1356,0.1312,0.113,0.0908,0.0791,0.0664,0.0568,0.0528,0.0525,0.0536,0.0543,0.0571,0.0598,0.0627,0.0654,0.0673,0.0698,0.0723,0.0735,0.0736,0.0744,0.077,0.0793,0.0804,0.0808,0.082,0.0823,0.0827,0.0832,0.0832,0.0837,0.0842,0.0858,0.0838,0.0814,0.0813,0.0767,0.0686,0.0599,0.054,0.0479,0.0433,0.0478,0.0607,0.0794,0.1018,0.1294,0.1562,0.1832,0.2173,0.2433,0.2694,0.2946,0.3175,0.3453,0.3679,0.3917,0.4158,0.4427,0.4743,0.5184,0.5586,0.6014,0.6463,0.6898,0.7341,0.7558,0.7597,0.7406,0.6982,0.6375,0.5403,0.4579,0.3765,0.3014,0.2368,0.1813,0.1282,0.0956,0.0706,0.0517,0.0362,0.0252,0.0161,0.0097,0.0046,0.0016,-0.0008,-0.0029,-0.0039,-0.0059,-0.0077,-0.008,-0.0084,-0.0085,-0.0079,-0.0079,-0.0085,-0.009,-0.01,-0.0105,-0.0107,-0.0112,-0.0104,-0.0102,-0.01,-0.0105,-0.0113,-0.0116,-0.0114,-0.0119,-0.0101,-0.0102,-0.0113,-0.0113,-0.0118,-0.0118,-0.0122,-0.012,-0.0121,-0.0126],"x":[0.2009,0.1893,0.2021,0.2146,0.2079,0.1936,0.1773,0.1664,0.1572,0.1504,0.1454,0.1458,0.1472,0.1497,0.153,0.1568,0.161,0.1667,0.1731,0.1829,0.1934,0.2076,0.2202,0.235,0.2542,0.2754,0.2953,0.3168,0.3394,0.3628,0.3833,0.4071,0.4288,0.4492,0.4678,0.4899,0.5055,0.5193,0.5328,0.5398,0.5434,0.5458,0.5467,0.5442,0.5403,0.5394,0.546,0.5514,0.5608,0.5735,0.5843,0.5916,0.602,0.6083,0.6143,0.6178,0.6192,0.6119,0.6042,0.5945,0.5798,0.5647,0.5486,0.5341,0.5249,0.5212,0.5221,0.5256,0.5253,0.5221,0.5111,0.4898,0.4562,0.4131,0.3473,0.2934,0.2413,0.1926,0.1522,0.1162,0.0813,0.0601,0.0445,0.0337,0.0244,0.018,0.0133,0.0092,0.0053,0.0033,0.0015,-0.0002,-0.0014,-0.0036,-0.0051,-0.0048,-0.0045,-0.0035,-0.003,-0.0024,-0.0024,-0.0032,-0.0045,-0.0061,-0.0071,-0.0078,-0.0076,-0.0072,-0.0067,-0.0065,-0.0063,-0.0067,-0.0063,-0.0058,-0.0049,-0.0046,-0.0054,-0.0064,-0.0066,-0.0083,-0.009,-0.0092,-0.0089,-0.0088]};
+const blankMix=()=>({w:[],cols:[],role:{a:-1,b:-1,x:-1,bg:-1},picks:false,example:false,notes:[],fitted:false});
+let mix=blankMix(),mixResult=null;
+const frac=k=>{const v=$('m-val-'+k).value.trim(),n=Number(v);return v&&Number.isFinite(n)&&n>=0?n/100:NaN};
+function setFrac(k,f){const p=Math.round(f*1000)/10;$('m-val-'+k).value=p;$('m-range-'+k).value=p}
+function mixCell(k,i){const c=mix.cols[mix.role[k]];return c?.v[i]??''}
+function renderMix(keep=false){
+ const top=$('m-grid').scrollTop,frag=document.createDocumentFragment(),n=Math.max(7,mix.w.length+1);
+ for(let i=0;i<n;i++)frag.append(mixRow([mix.w[i]??'',...ROLES.map(k=>mixCell(k,i))]));
+ $('m-rows').replaceChildren(frag);$('m-grid').scrollTop=keep?top:0;
+ $('m-picks').hidden=!mix.picks;
+ for(const k of [...ROLES,'bg']){const o=mix.cols.map((c,i)=>new Option(c.name,i));$('m-pick-'+k).replaceChildren(new Option(k==='bg'?'ללא':'בחרו…',-1),...o);$('m-pick-'+k).value=mix.role[k]}
+}
+function mixRow(vals){const tr=document.createElement('tr');tr.append(document.createElement('td'));vals.forEach((v,k)=>{const td=document.createElement('td'),i=document.createElement('input');i.type='text';i.inputMode='decimal';i.autocomplete='off';i.value=v;i.dataset.k=k;i.setAttribute('aria-label',['אורך גל','בליעה של חומר א','בליעה של חומר ב','בליעה של התערובת'][k]);td.append(i);tr.append(td)});return tr}
+function resetFit(){setFrac('a',0);setFrac('b',0);mix.fitted=false;$('m-fit').disabled=true;$('m-fit-hint').hidden=false}
+// Adds measured columns to the table; other wavelength grids are interpolated onto the first one.
+function addColumns(t,only){
+ const fresh=!mix.w.some(x=>String(x).trim());let first=mix.cols.length;
+ if(fresh){mix.w=t.w.slice();mix.cols=[];mix.role={a:-1,b:-1,x:-1,bg:-1};first=0;mix.cols=t.columns.map(c=>({name:c.name,v:c.v.slice()}))}
+ else{const same=t.w.length===mix.w.length&&t.w.every((w,i)=>typed(w)===typed(String(mix.w[i])));
+  for(const c of t.columns){if(same){mix.cols.push({name:c.name,v:c.v.slice()});continue}
+   const p=t.w.map((w,i)=>[typed(w),typed(c.v[i])]).filter(q=>q.every(Number.isFinite)).sort((a,b)=>a[0]-b[0]);if(p.length<2)continue;
+   mix.cols.push({name:c.name,v:mix.w.map(w=>{const x=typed(String(w));return x>=p[0][0]&&x<=p.at(-1)[0]?String(Number(interp(p,x).toPrecision(6))):''})})}}
+ mix.example=false;
+ const added=mix.cols.length-first;
+ if(only&&added===1){mix.role[only]=first;return}
+ const free=ROLES.filter(k=>mix.role[k]<0);
+ // With many measurements the user must say which is which; guessing would be wrong silently.
+ if(added<=free.length)free.slice(0,added).forEach((k,i)=>mix.role[k]=first+i);
+}
+function mixNames(){for(const k of ['a','b']){const c=mix.cols[mix.role[k]];if(c&&!/^עמודה \d+$/.test(c.name)&&!$('m-name-'+k).dataset.own)$('m-name-'+k).value=c.name.slice(0,30)}}
+function mixPoints(){
+ const out=[],seen=new Map(),dup=[];
+ for(let i=0;i<mix.w.length;i++){
+  const raw=[mix.w[i]??'',...ROLES.map(k=>mixCell(k,i)),mix.role.bg>=0?mixCell('bg',i):'0'].map(x=>String(x).trim());
+  if(raw.slice(0,4).every(x=>!x))continue;
+  const v=raw.map(typed);
+  for(let j=0;j<5;j++)if(raw[j]&&Number.isNaN(v[j])){const e=Error('שורה '+(i+1)+' בטבלה: הערך '+ltr(raw[j].slice(0,20))+' אינו מספר.');e.cell=[i,j];throw e}
+  if(!raw[0]){const e=Error('שורה '+(i+1)+' בטבלה: חסר אורך גל.');e.cell=[i,0];throw e}
+  if(seen.has(v[0])){const e=Error('אורך הגל '+v[0]+' nm מופיע פעמיים (שורות '+(seen.get(v[0])+1)+' ו-'+(i+1)+').');e.cell=[i,0];throw e}
+  seen.set(v[0],i);if(v.some(Number.isNaN))continue;
+  out.push({w:v[0],a:v[1]-v[4],b:v[2]-v[4],x:v[3]-v[4]});
+ }
+ return out.sort((p,q)=>p.w-q.w);
+}
+// Least squares for x = a·A + b·B without negative amounts.
+function bestFit(p){
+ let aa=0,bb=0,ab=0,ax=0,bx=0;for(const q of p){aa+=q.a*q.a;bb+=q.b*q.b;ab+=q.a*q.b;ax+=q.a*q.x;bx+=q.b*q.x}
+ const d=aa*bb-ab*ab;if(!(aa>0&&bb>0)||d<=1e-9*aa*bb)return null;
+ let a=(ax*bb-bx*ab)/d,b=(bx*aa-ax*ab)/d;if(a<0){a=0;b=Math.max(0,bx/bb)}else if(b<0){b=0;a=Math.max(0,ax/aa)}return {a,b};
+}
+const nm=k=>$('m-name-'+k).value.trim()||ROLE_NAME[k];
+const isolate=t=>'\u2068'+t+'\u2069';
+function mixAlerts(p){
+ const out=[],top=k=>p.reduce((m,q)=>q[k]>m[k]?q:m,p[0]),label={a:isolate(nm('a')),b:isolate(nm('b')),x:'התערובת'};
+ const ln=k=>Math.sqrt(p.reduce((s,q)=>s+q[k]*q[k],0)),cos=p.reduce((s,q)=>s+q.a*q.b,0)/(ln('a')*ln('b'));
+ if(cos>.97)out.push({similar:true,level:'severe',title:'הספקטרומים של שני החומרים דומים מדי',text:'כמעט כל יחס ביניהם ייתן אותו קו, ולכן אי אפשר לסמוך על התוצאה. בדקו שבחרתם שני חומרים שונים.'});
+ for(const k of ['a','b'])if(top(k).a!==undefined&&top(k)[k]<.05)out.push({level:'warn',title:label[k]+' כמעט אינו בולע בטווח הזה',text:'הבליעה המרבית היא '+ltr(top(k)[k].toFixed(3))+'. האחוז שלו לא יהיה אמין.'});
+ const high=ROLES.filter(k=>top(k)[k]>1.5);
+ if(high.length){const very=high.some(k=>top(k)[k]>2);out.push({level:very?'severe':'warn',title:very?'בליעה גבוהה מדי':'בליעה גבוהה: הדיוק יורד',text:high.map(k=>label[k]+': A = '+ltr(top(k)[k].toFixed(2))+' ב-'+Math.round(top(k).w)+' nm').join('. ')+'. מהלו ומדדו שוב.'})}
+ const neg=ROLES.filter(k=>p.some(q=>q[k]<-.05));
+ if(neg.length)out.push({level:'warn',title:'יש ערכי בליעה שליליים',text:'ב'+neg.map(k=>label[k]).join(', ')+'. ייתכן שהאיפוס (בלנק) לא היה תקין. אם מדדתם את הממס לבדו, בחרו אותו כרקע.'});
+ if(mix.fitted&&mixResult&&p.length>2){const m=top('x').x;if(mixResult.rms>.05*m||mixResult.worst>Math.max(.04,.12*m))out.unshift({misfit:true,level:'severe',title:'שני החומרים לא מסבירים את התערובת',text:'גם בהתאמה הטובה ביותר נשאר הפרש של עד '+ltr(mixResult.worst.toFixed(2))+'. ייתכן שיש חומר שלישי, שנוצר חומר חדש, או שאחד הספקטרומים השתנה. אל תסתמכו על האחוזים.'})}
+ return out;
+}
+const pct=v=>(v>0&&v<.01?'פחות מ-1':String(Math.round(v*100)))+'%';
+function answer(a,b,similar,misfit){
+ const box=$('m-answer'),mode=$('m-mode').value,unit=$('m-unit').value,add=(t,cls)=>{const e=document.createElement(cls==='small'?'small':'p');if(cls==='no')e.className='no';t.split(/(\*\*.+?\*\*)/).forEach(x=>{if(x.startsWith('**')){const q=document.createElement('b');q.textContent=x.slice(2,-2);e.append(q)}else e.append(x)});box.append(e);return e};box.replaceChildren();
+ if(!mixResult){add('המסקנה תופיע כאן אחרי שיהיו נתונים לשלושת הספקטרומים.','small');return}
+ if(!(a+b>0)){add('הזיזו את המחוונים, והמסקנה תופיע כאן.','small');return}
+ if(similar){add('אי אפשר לקבוע יחס: שני הספקטרומים הנקיים דומים מדי.','no');return}
+ if(misfit)add('לא אמין, ראו את האזהרה למעלה.','no');
+ else if(!mix.fitted&&mixResult.rms>.04*Math.max(...mixResult.p.map(q=>q.x)))add('הקווים עוד לא מתלכדים, ולכן זו עדיין לא המסקנה אלא רק מצב המחוונים:','no');
+ const A=isolate(nm('a')),B=isolate(nm('b')),num=id=>{const r=$(id).value.trim(),v=Number(r);return r&&Number.isFinite(v)&&v>0?v:null},sig=v=>ltr(Number(v.toPrecision(2))+' '+unit);
+ const ca=mode==='unknown'?null:num('m-ca'),cb=mode==='known'?num('m-cb'):mode==='same'?ca:null;
+ // Each percentage is relative to the same substance's own pure solution.
+ const one=(k,f,c)=>add(k+': הריכוז בתערובת הוא **'+pct(f)+'** מהריכוז שלו בתמיסה הנקייה'+(c?', כלומר **'+sig(f*c)+'** (בנקייה: '+sig(c)+')':'')+'.');
+ one(A,a,ca);one(B,b,cb);
+ if(mode==='unknown'){add('ממי יש יותר? עוד אי אפשר לדעת, כי כל אחוז הוא ביחס לתמיסה נקייה אחרת. אם ידוע משהו על הריכוזים שלהן, ציינו זאת ותקבלו גם יחס.','small');return}
+ if(mode==='known'&&(!ca||!cb)){add('הזינו את שני הריכוזים כדי לראות ממי יש יותר.','small');return}
+ const x=a*(ca||1),y=b*(cb||1),t=x+y,mass=unit==='g/L';
+ add(mass?'מתוך המסה של שני החומרים בתערובת:':'מתוך המולים של שני החומרים בתערובת:');
+ const bar=document.createElement('div');bar.className='share';for(const [n,v,f,c] of [[A,x/t,x/t,'#c2185b'],[B,y/t,y/t,'#1565c0']]){const d=document.createElement('div');d.style.cssText='flex:'+v+' 1 0;background:'+c;if(v>.001){d.textContent=v>.2?n+' '+pct(f):'';d.title=n+' '+pct(f);bar.append(d)}}box.append(bar);
+ if(Math.min(x,y)/t<=.2)add(A+' '+pct(x/t)+', '+B+' '+pct(y/t)+'.');
+ add('זו הערכה, בהנחה שאין בתערובת חומר נוסף שבולע'+(mode==='same'?' ושתי התמיסות הנקיות היו באמת באותו ריכוז '+(mass?'בגרם לליטר.':'מולרי.'):'.'),'small');
+}
+function calcMix(){
+ document.querySelectorAll('#m-rows .bad').forEach(x=>x.classList.remove('bad'));
+ $('m-key-a').textContent=nm('a');$('m-key-b').textContent=nm('b');
+ const same=$('m-mode').value==='same';$('m-conc').hidden=$('m-mode').value==='unknown';$('m-cb-wrap').hidden=same;$('m-ca-label').textContent=same?'הריכוז (לא חובה)':'א';
+ mixResult=null;$('m-rms').textContent='—';$('m-download').disabled=$('m-image').disabled=true;let msg='',err=false;
+ try{
+  const all=mixPoints(),lo=Number($('m-lo').value),hi=Number($('m-hi').value);
+  const missing=ROLES.filter(k=>mix.role[k]<0||!mix.cols[mix.role[k]].v.some(v=>String(v).trim()));
+  if(missing.length){if(mix.w.length)msg=(mix.picks&&mix.cols.length>3&&missing.length===3?'נקראו '+mix.cols.length+' מדידות. בחרו מי חומר א, מי חומר ב ומי התערובת.':'עדיין חסר: '+missing.map(k=>ROLE_NAME[k]).join(', ')+'.')}
+  else if(!(hi>lo))throw Error('טווח ההתאמה אינו תקין.');
+  else{
+   const p=all.filter(q=>q.w>=lo&&q.w<=hi);
+   if(new Set(ROLES.map(k=>mix.role[k])).size<3)throw Error('בחרתם אותה מדידה פעמיים. חומר א, חומר ב והתערובת צריכים להיות שלוש מדידות שונות.');
+   if(p.length<2)throw Error('צריך לפחות שני אורכי גל שנמדדו בשלושת הספקטרומים, בתוך טווח ההתאמה.');
+   const a=frac('a'),b=frac('b');if(Number.isNaN(a)||Number.isNaN(b))throw Error('האחוזים צריכים להיות מספרים לא שליליים.');
+   const diff=q=>q.x-a*q.a-b*q.b;
+   mixResult={all,p,a,b,lo,hi,rms:Math.sqrt(p.reduce((s,q)=>s+diff(q)**2,0)/p.length),worst:Math.max(...p.map(q=>Math.abs(diff(q))))};
+   $('m-rms').textContent=mixResult.rms.toFixed(3);$('m-download').disabled=$('m-image').disabled=false;
+   msg=(mix.example?'דוגמה: מדידות אמיתיות מחמד״ע, Red 40 וברומופנול כחול.\n':'')+p.length+' אורכי גל משמשים להתאמה.'+(p.length===2?' עם שני אורכי גל בלבד אין דרך לבדוק אם ההתאמה נכונה.':'')+(mix.role.bg>=0?'\nהרקע הוחסר משלושת הספקטרומים.':'');
+  }
+ }catch(e){msg=e.message;err=true;if(e.cell){const x=$('m-rows').rows[e.cell[0]]?.querySelectorAll('input')[e.cell[1]];if(x){x.classList.add('bad');$('m-grid').scrollTop=Math.max(0,x.closest('tr').offsetTop-60)}}}
+ message('m-status',msg,err);
+ const list=mixResult?mixAlerts(mixResult.p):[];$('m-alerts').replaceChildren(...list.map(alertBox));
+ answer(frac('a'),frac('b'),list.some(x=>x.similar),list.some(x=>x.misfit));
+ // Colours need a spectrum that covers the visible range, not a few separate wavelengths.
+ const m=mixResult,full=m&&m.all.length>10&&m.all[0].w<=FULL[0]+20&&m.all.at(-1).w>=FULL[1]-20,hue=f=>spectrum(padEnds(m.all.map(q=>[q.w,Math.max(0,f(q))])),1).sample.hex;
+ for(const k of ['a','b'])$('m-chip-'+k).style.background=full?hue(q=>q[k]):'#fff';
+ $('m-colors').hidden=!full;
+ // The colour is shown, so say what it is missing. The worst of the three spectra decides.
+ const warn=[];if(full){const sets=['x','a','b'].map(k=>m.all.map(q=>[q.w,Math.max(0,q[k])])),parts=sets.map(t=>checkRange(t,1,spectrum(padEnds(t),1))).filter(Boolean);if(parts.length)warn.push(parts.find(t=>t.level==='severe')||parts[0]);const gaps=checkGaps(sets[0]);if(gaps)warn.push(gaps)}
+ $('m-color-alerts').replaceChildren(...warn.map(alertBox));
+ const why=m&&!full?'הצבעים אינם מוצגים: צריך יותר מ-10 מדידות, שמכסות לפחות 400–680 nm.':'';$('m-color-none').textContent=why;$('m-color-none').hidden=!why;
+ if(full){$('m-col-x').style.background=hue(q=>q.x);$('m-col-c').style.background=hue(q=>m.a*q.a+m.b*q.b)}
+ drawMix();
+}
+function mixGraph(id,series,y0,y1,step,xr,lo,hi,label,xText){
+ const c=$(id),r=c.getBoundingClientRect();if(!r.width||!r.height)return;const w=r.width,h=r.height,dpr=exporting?2:Math.min(devicePixelRatio||1,2);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+ const left=58,right=w-14,top=9,bottom=h-(xText?38:8),X=x=>left+(x-xr[0])/(xr[1]-xr[0])*(right-left),Y=y=>bottom-(y-y0)/(y1-y0)*(bottom-top);
+ ctx.fillStyle='#eef1f2';if(lo>xr[0])ctx.fillRect(left,top,X(Math.min(lo,xr[1]))-left,bottom-top);if(hi<xr[1])ctx.fillRect(X(Math.max(hi,xr[0])),top,right-X(Math.max(hi,xr[0])),bottom-top);
+ ctx.font='12px Arial';ctx.direction='ltr';ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let i=Math.ceil(y0/step-.001);i*step<=y1+step*.001;i++){const v=i*step,yy=Y(v);ctx.strokeStyle=i===0?'#789098':'#e0e8ea';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.fillStyle='#52676d';ctx.fillText(Number(v.toPrecision(6)),left-6,yy)}
+ ctx.textAlign='center';ctx.textBaseline='top';for(let x=Math.ceil(xr[0]/50)*50;x<=xr[1];x+=w<450?100:50){ctx.strokeStyle='#e7edef';ctx.beginPath();ctx.moveTo(X(x),top);ctx.lineTo(X(x),bottom);ctx.stroke();if(xText){ctx.fillStyle='#52676d';ctx.fillText(x,X(x),bottom+5)}}
+ ctx.direction='rtl';ctx.fillStyle='#52676d';ctx.textBaseline='alphabetic';if(xText)ctx.fillText('אורך גל (nm)',(left+right)/2,h-3);ctx.save();ctx.translate(12,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.textBaseline='middle';ctx.fillText(label,0,0);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(left,top-2,right-left,bottom-top+4);ctx.clip();
+ for(const s of series){ctx.strokeStyle=ctx.fillStyle=s.color;ctx.lineWidth=s.width;ctx.setLineDash(s.dash||[]);ctx.beginPath();s.points.forEach(([x,y],i)=>i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y)));if(s.points.length>12)ctx.stroke();else s.points.forEach(([x,y])=>{ctx.beginPath();ctx.arc(X(x),Y(y),s.width+2,0,7);ctx.fill()})}
+ ctx.restore();
+}
+function drawMix(){
+ const m=mixResult,lo=m?m.lo:420,hi=m?m.hi:700,pts=m?m.all.filter(q=>q.w>=350&&q.w<=800):[];
+ let xr=[380,750];if(pts.length)xr=[Math.min(pts[0].w,lo),Math.max(pts.at(-1).w,hi)].map((v,i)=>clamp(v,i?400:350,i?800:600));
+ const S=f=>pts.map(q=>[q.w,f(q)]),a=m?m.a:0,b=m?m.b:0,inside=pts.filter(q=>q.w>=lo&&q.w<=hi);
+ const vals=inside.flatMap(q=>[q.x,a*q.a+b*q.b]),max=Math.max(.1,...vals),min=Math.min(0,...vals),step=niceStep(max*1.03);
+ mixGraph('m-chart',m?[{color:'#c2185b',width:1.6,points:S(q=>a*q.a)},{color:'#1565c0',width:1.6,points:S(q=>b*q.b)},{color:'#17272e',width:3,points:S(q=>q.x)},{color:'#e07a00',width:2.2,dash:[6,4],points:S(q=>a*q.a+b*q.b)}]:[],min<-.005?Math.floor(min/step*2)/2*step:0,pts.length?step*Math.ceil(max*1.03/step-.001):1,pts.length?step:.25,xr,lo,hi,'בליעה (A)',true);
+ // The scale never shrinks below ±0.05, so that noise does not look like a real difference.
+ const big=Math.max(.05,...inside.map(q=>Math.abs(q.x-a*q.a-b*q.b)))*1.08;
+ mixGraph('m-diff',m?[{color:'#6a1b9a',width:1.8,points:S(q=>q.x-a*q.a-b*q.b)}]:[],-big,big,[1,.5,.2,.1,.05].find(v=>v<=big)||.05,xr,lo,hi,'הפרש',false);
+}
+function loadMix(fn){try{fn();resetFit();mixNames();renderMix();calcMix()}catch(e){message('m-status',e.message,true)}}
+for(const k of ['a','b']){
+ const moved=()=>{mix.fitted=false;if(mixResult){$('m-fit').disabled=false;$('m-fit-hint').hidden=true}calcMix()};
+ $('m-range-'+k).oninput=()=>{$('m-val-'+k).value=$('m-range-'+k).value;moved()};$('m-val-'+k).oninput=()=>{$('m-range-'+k).value=$('m-val-'+k).value||0;moved()};
+ $('m-name-'+k).oninput=()=>{$('m-name-'+k).dataset.own='1';calcMix()};
+}
+$('m-fit').onclick=()=>{if(!mixResult)return;const f=bestFit(mixResult.p);if(!f){message('m-status','אי אפשר למצוא התאמה: שני הספקטרומים הנקיים זהים בצורתם, או שאחד מהם אפס.',true);return}setFrac('a',f.a);setFrac('b',f.b);mix.fitted=true;calcMix()};
+for(const id of ['m-mode','m-unit'])$(id).onchange=calcMix;for(const id of ['m-ca','m-cb'])$(id).oninput=calcMix;
+for(const id of ['m-lo','m-hi'])$(id).onchange=()=>{mix.fitted=false;calcMix()};
+for(const k of [...ROLES,'bg'])$('m-pick-'+k).onchange=()=>{mix.role[k]=Number($('m-pick-'+k).value);mix.fitted=false;mix.example=false;mixNames();renderMix(true);if(k!=='bg')resetFit();calcMix()};
+const clearNames=()=>['a','b'].forEach(k=>{delete $('m-name-'+k).dataset.own;$('m-name-'+k).value=ROLE_NAME[k]});
+$('m-clear').onclick=()=>{$('m-upload').value='';loadMix(()=>{mix=blankMix();clearNames()})};
+$('m-example').onclick=()=>{$('m-upload').value='';loadMix(()=>{mix=blankMix();clearNames();mix.w=EXAMPLE.w.map(String);mix.cols=[['Red 40','a'],['ברומופנול כחול','b'],['תערובת','x']].map(([name,k])=>({name,v:EXAMPLE[k].map(String)}));mix.role={a:0,b:1,x:2,bg:-1};mix.example=true;$('m-mode').value='unknown'})};
+$('m-upload').onchange=async()=>{const files=[...$('m-upload').files];if(!files.length)return;
+ try{const tables=[];for(const f of files){if(f.size>2e6)throw Error('הקובץ '+isolate(f.name)+' גדול מדי (מעל 2MB).');const t=readTable(await readFile(f));if(t.columns.length===1)t.columns[0].name=f.name.replace(/\.[^.]+$/,'');tables.push(t)}
+  loadMix(()=>{if(mix.example){mix=blankMix();clearNames()}tables.forEach(t=>addColumns(t));mix.picks=true})}catch(e){message('m-status',e.message,true)}$('m-upload').value=''};
+$('m-rows').addEventListener('input',e=>{const x=e.target,i=x.closest('tr').sectionRowIndex,k=Number(x.dataset.k);let list=mix.w;
+ if(k){const role=ROLES[k-1];if(mix.role[role]<0){mix.cols.push({name:ROLE_NAME[role],v:[]});mix.role[role]=mix.cols.length-1}list=mix.cols[mix.role[role]].v}
+ while(list.length<i)list.push('');list[i]=x.value;while(mix.w.length<list.length)mix.w.push('');mix.example=false;x.classList.remove('bad');if(i===$('m-rows').rows.length-1&&x.value)$('m-rows').append(mixRow(['','','','']))});
+$('m-rows').addEventListener('change',()=>{mix.fitted=false;calcMix()});
+$('m-rows').addEventListener('keydown',e=>{const d={Enter:1,ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const tr=$('m-rows').rows[e.target.closest('tr').sectionRowIndex+d];if(tr)tr.querySelectorAll('input')[Number(e.target.dataset.k)].focus();else e.target.blur()});
+$('m-rows').addEventListener('paste',e=>{
+ const text=e.clipboardData.getData('text'),lines=text.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean),single=lines.every(l=>!/[\t;]/.test(l)&&l.split(/\s+/).filter(p=>!Number.isNaN(typed(p))).length<2&&(l.match(/,/g)||[]).length<2);
+ if(lines.length<2&&single)return;e.preventDefault();
+ const row=e.target.closest('tr').sectionRowIndex,k=Number(e.target.dataset.k),role=k?ROLES[k-1]:null;
+ loadMix(()=>{
+  if(mix.example){mix=blankMix();clearNames()}
+  if(single&&(lines.every(l=>!l.includes(','))||lines.every(l=>!l.includes(',')||Number(l.split(',')[0])<150))){ // one column fills downwards
+   const vals=[...lines];while(vals.length&&Number.isNaN(typed(vals[0])))vals.shift();if(!vals.length)throw Error('לא נמצאו מספרים בטקסט שהודבק.');
+   let list=mix.w;if(role){if(mix.role[role]<0){mix.cols.push({name:ROLE_NAME[role],v:[]});mix.role[role]=mix.cols.length-1}list=mix.cols[mix.role[role]].v}
+   while(list.length<row)list.push('');vals.forEach((v,i)=>list[row+i]=v);while(mix.w.length<list.length)mix.w.push('');return}
+  const t=readTable(text);if(t.columns.length>1){mix=blankMix();clearNames();mix.picks=t.columns.length>3}
+  addColumns(t,t.columns.length===1?role:null);
+ });
+});
+const mixSource=()=>mix.example?'דוגמה: מדידות מחמד״ע':'ספקטרומים שנמדדו';
+const mixFacts=()=>[[nm('a')+', אחוז מהריכוז בתמיסה הנקייה',round(mixResult.a*100,4)],[nm('b')+', אחוז מהריכוז בתמיסה הנקייה',round(mixResult.b*100,4)]];
+$('m-download').onclick=()=>{const m=mixResult;if(!m)return;
+ saveXlsx('mixture.xlsx',[{name:'נתונים',widths:[14,22,22,18,18,22],rows:[['אורך גל (nm)',nm('a')+' נקי',nm('b')+' נקי','תערובת','מחושב','הפרש: נמדד פחות מחושב'],...m.all.map(q=>{const c=m.a*q.a+m.b*q.b;return [q.w,q.a,q.b,q.x,c,q.x-c].map(v=>round(v))})]},
+  {name:'התאמה',widths:[48,40],rows:[['פרט','ערך'],['מקור הנתונים',mixSource()],...mixFacts(),['האחוזים נקבעו',mix.fitted?'בהתאמה הטובה ביותר':'בהזזת המחוונים'],['טווח ההתאמה (nm)',m.lo+'-'+m.hi],['הפרש ממוצע מהמדידה',round(m.rms,3)],...warnings('m-alerts','m-color-alerts').map(w=>['אזהרה',w.text])]}])};
+$('m-image').onclick=()=>{const m=mixResult;if(!m)return;const [chart,diff]=shots([['m-chart',848,380],['m-diff',848,110]],drawMix),f=mixFacts();
+ savePicture('mixture.png',[{text:'התערובת: המדידה מול החישוב',size:22,bold:true},{text:mixSource(),size:15,color:'#52676d'},{keys:[['#17272e','תערובת שנמדדה'],['#e07a00','מחושב',true],['#c2185b',isolate(nm('a'))],['#1565c0',isolate(nm('b'))]],h:32},{chart,h:388},{text:'הפרש: נמדד פחות מחושב',size:15,bold:true},{chart:diff,h:118},...($('m-colors').hidden?[]:[{swatches:[[$('m-col-x').style.background,'צבע לפי המדידה'],[$('m-col-c').style.background,'צבע לפי החישוב']],h:90}]),...['a','b'].map((k,i)=>({text:isolate(nm(k))+': '+ltr(f[i][1]+'%')+' מהריכוז שלו בתמיסה הנקייה',bold:true})),{text:'האחוזים נקבעו '+(mix.fitted?'בהתאמה הטובה ביותר':'בהזזת המחוונים')+', בטווח '+ltr(m.lo+'–'+m.hi)+' nm. הפרש ממוצע מהמדידה: '+ltr($('m-rms').textContent)+'.',size:15,color:'#52676d'},...warnings('m-alerts','m-color-alerts')])};
+function showTab(t,focus){for(const k of ['color','mix']){$('tab-'+k).setAttribute('aria-selected',k===t);$('tab-'+k).tabIndex=k===t?0:-1;$('panel-'+k).hidden=k!==t}if(focus)$('tab-'+t).focus();t==='mix'?drawMix():drawColor()}
+for(const k of ['color','mix']){$('tab-'+k).onclick=()=>{showTab(k);try{history.replaceState(null,'',k==='mix'?'#mix':location.pathname+location.search)}catch{/* embedded previews do not allow changing the address */}};$('tab-'+k).onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key))showTab(k==='mix'?'color':'mix',true)}}
+window.addEventListener('resize',()=>$('panel-mix').hidden?drawColor():drawMix());setTable(blankTable());resetFit();renderMix();calcMix();if(location.hash==='#mix')showTab('mix');
+</script>
+<script data-hemda-brand>
+/*!
+ * רכיב מיתוג משותף לסימולציות חמד״ע
+ * באתר: <script src="../shared/brand.js" defer><\/script>
+ * בקובץ להפצה עצמאית: python3 tools/inline-brand.py input.html output.html
+ * אפשרויות (מאפייני data בתגית ה־script):
+ *   data-theme="dark" | "light"  – כפיית ערכת צבעים (ברירת מחדל: זיהוי אוטומטי)
+ */
+(function () {
+  "use strict";
+  var script = document.currentScript;
+  var LOGO_VIEWBOX = "-25 -20 1176 1477";
+  var LOGO_PATH = "M31.2 1382.8C29.5 1381.1 29.5 1294.9 31.2 1293.2C31.9 1292.5 35.2 1292.0 39.0 1292.0C42.8 1292.0 46.1 1291.5 46.8 1290.8C47.7 1289.9 48.0 1273.9 48.0 1224.9C48.0 1169.5 48.2 1160.1 49.5 1159.0C51.0 1157.7 143.1 1157.3 147.0 1158.5C149.9 1159.4 150.2 1162.1 149.1 1175.3C148.5 1183.0 148.5 1189.7 149.2 1194.3C149.7 1198.1 149.9 1204.7 149.6 1208.9C149.2 1213.1 149.1 1219.9 149.2 1224.0C149.3 1228.1 149.3 1233.6 149.2 1236.2C149.1 1238.9 149.1 1242.6 149.1 1244.5C149.2 1251.8 149.1 1274.1 149.0 1276.8C148.9 1281.3 150.1 1289.4 151.2 1290.8C152.0 1291.6 156.4 1292.0 167.0 1292.0L181.9 1292.0L183.7 1289.6C185.3 1287.6 185.5 1285.9 185.2 1275.9C183.9 1242.1 184.0 1160.2 185.3 1159.2C187.5 1157.4 201.2 1156.1 207.1 1157.2C210.0 1157.7 215.1 1157.9 218.4 1157.5C221.8 1157.2 236.9 1156.7 252.1 1156.4L279.6 1155.9L281.8 1157.7L283.9 1159.5L284.2 1269.7C284.4 1344.6 284.2 1380.2 283.5 1380.9C282.6 1381.8 199.5 1383.2 171.5 1382.8C169.3 1382.8 165.9 1382.8 164.0 1382.9C162.1 1383.0 131.7 1383.3 96.5 1383.6C46.8 1383.9 32.2 1383.8 31.2 1382.8ZM485.2 1380.8C484.3 1379.9 484.0 1364.4 484.0 1314.5L484.0 1249.3L482.2 1247.7L480.4 1246.0L423.0 1245.8L365.6 1245.5L365.5 1201.7C365.4 1170.2 365.7 1157.7 366.5 1157.0C367.2 1156.4 408.2 1155.8 469.1 1155.5C524.9 1155.3 573.6 1155.0 577.5 1154.9C585.0 1154.7 590.7 1155.6 592.8 1157.2C594.5 1158.7 594.6 1241.0 592.8 1242.8C592.1 1243.5 588.8 1244.0 585.0 1244.0C581.2 1244.0 577.9 1244.5 577.2 1245.2C576.3 1246.1 576.0 1262.3 576.0 1312.1C576.0 1364.5 575.7 1378.0 574.7 1378.8C573.9 1379.5 559.4 1380.0 531.5 1380.2C508.4 1380.4 488.8 1380.9 488.0 1381.3C487.1 1381.7 485.9 1381.5 485.2 1380.8ZM621.2 1378.7C620.4 1377.8 620.1 1344.8 620.0 1267.4L620.0 1157.3L621.8 1155.7L623.6 1154.1L721.5 1153.6C775.4 1153.4 821.1 1153.2 823.0 1153.2C828.1 1153.2 830.9 1153.1 836.5 1152.5C840.5 1152.0 842.2 1152.3 844.8 1153.9L848.0 1156.0L848.0 1189.7C848.1 1217.3 848.8 1298.6 849.1 1317.0C849.2 1319.5 849.2 1322.8 849.2 1324.5C849.2 1326.2 849.4 1338.0 849.6 1350.9C850.0 1370.2 849.8 1374.6 848.6 1376.5L847.2 1378.7L819.8 1379.0C804.8 1379.3 780.8 1379.4 766.5 1379.5L740.5 1379.5L740.2 1335.1C740.1 1303.2 740.3 1290.3 741.1 1289.4C741.9 1288.5 744.5 1288.0 748.9 1288.0C752.8 1288.0 756.1 1287.5 756.8 1286.8C757.7 1285.9 758.0 1279.9 758.0 1266.0C758.0 1252.1 757.7 1246.1 756.8 1245.2C755.0 1243.4 714.7 1243.5 713.2 1245.3C712.0 1246.7 712.3 1342.9 713.5 1364.3C714.1 1374.8 714.0 1376.3 712.5 1378.1L710.7 1380.0L666.5 1380.0C631.3 1380.0 622.0 1379.7 621.2 1378.7ZM875.2 1376.8C874.3 1375.9 874.0 1349.8 874.0 1265.4L874.0 1155.1L876.1 1153.6C878.0 1152.3 892.5 1152.1 988.4 1152.1C1049.8 1152.0 1099.1 1152.4 1099.9 1152.9C1100.9 1153.6 1101.2 1156.6 1101.1 1165.6C1101.1 1172.2 1101.1 1182.7 1101.2 1189.0C1101.4 1195.3 1101.3 1204.1 1101.1 1208.5C1101.0 1212.9 1100.9 1219.2 1100.9 1222.5C1102.0 1289.5 1101.9 1373.8 1100.8 1374.8C1099.4 1375.9 1086.1 1376.5 1040.4 1377.6C1020.5 1378.0 1011.0 1377.9 1010.6 1377.1C1010.2 1376.6 1010.0 1346.5 1010.0 1310.4C1010.0 1262.8 1009.7 1244.4 1008.9 1243.4C1007.3 1241.5 976.8 1241.4 975.2 1243.3C974.3 1244.3 974.3 1327.9 975.1 1369.3C975.3 1378.7 979.3 1378.0 924.6 1378.0C888.4 1378.0 876.1 1377.7 875.2 1376.8ZM303.1 1210.7C301.4 1208.6 301.1 1124.5 302.8 1122.8C304.9 1120.7 317.8 1121.3 320.0 1123.6L321.8 1125.5L321.1 1138.5C320.7 1145.6 320.7 1153.5 321.1 1156.0C322.4 1163.9 322.2 1209.4 320.8 1210.8C319.1 1212.5 304.6 1212.4 303.1 1210.7ZM330.0 1211.4C330.0 1211.1 329.8 1198.6 329.5 1183.7C328.9 1152.3 328.9 1155.8 329.6 1145.1C330.0 1139.9 329.8 1134.5 329.0 1130.8C327.9 1125.8 327.9 1124.7 329.1 1123.4C331.0 1121.5 345.4 1121.0 347.1 1122.7C348.6 1124.2 349.1 1208.7 347.6 1210.8C346.7 1212.0 330.0 1212.6 330.0 1211.4ZM27.2 1080.7C26.4 1079.7 25.9 1053.0 25.7 985.4C25.5 933.8 25.2 890.8 25.2 890.0C24.9 886.6 24.8 866.9 25.0 858.0C25.3 837.9 25.4 832.0 25.3 816.5C25.1 784.4 25.1 734.3 25.2 727.0C25.3 720.2 25.0 674.7 24.7 644.0C24.7 637.1 24.7 626.5 24.8 620.5C24.9 614.5 24.8 481.0 24.5 323.9C24.1 88.9 24.2 38.1 25.3 37.2C26.2 36.4 58.4 36.0 134.5 35.9C193.9 35.8 243.2 35.4 244.1 34.9C245.0 34.5 316.7 33.9 403.6 33.6C563.4 33.1 575.3 33.0 578.0 32.9C578.8 32.8 641.1 32.6 716.5 32.4C812.5 32.2 855.0 31.7 858.5 30.9C861.6 30.3 867.6 30.1 874.0 30.4C883.6 31.0 891.3 31.1 908.2 31.0C911.7 30.9 923.6 31.2 934.8 31.5C948.1 32.0 956.1 31.8 958.1 31.1C963.0 29.4 1096.9 29.5 1098.6 31.2C1099.7 32.3 1100.0 66.1 1100.4 216.5C1100.7 317.7 1101.0 401.9 1101.0 403.5C1101.1 406.3 1101.1 410.2 1100.9 422.0C1100.8 424.5 1100.8 428.5 1100.9 431.0C1102.5 603.7 1102.5 1073.0 1100.9 1074.1C1098.7 1075.4 1042.6 1076.1 890.0 1076.6C805.6 1076.8 679.6 1077.4 610.0 1077.9C540.4 1078.4 482.4 1078.8 481.0 1078.8C473.0 1078.6 441.7 1078.6 437.5 1078.7C434.8 1078.8 428.7 1079.0 424.0 1079.0C419.3 1079.0 355.2 1079.5 281.5 1080.0C207.8 1080.5 120.7 1081.2 87.9 1081.5C38.5 1082.0 28.1 1081.8 27.2 1080.7ZM806.2 1000.8C811.1 995.4 812.0 992.6 809.8 989.9C809.1 989.0 800.6 981.0 791.0 972.0C781.4 963.0 767.9 950.2 761.0 943.6C741.7 925.0 713.3 898.1 707.2 892.5C704.2 889.8 695.4 881.4 687.6 873.9C679.8 866.5 665.4 852.8 655.5 843.5C645.6 834.3 632.5 821.9 626.5 816.1C611.9 801.9 583.1 774.8 575.0 767.4C571.4 764.2 565.6 758.6 561.9 755.0C554.5 747.6 548.0 742.0 546.9 742.0C545.7 742.0 536.0 753.1 536.0 754.5C536.0 755.3 539.7 759.4 544.1 763.7C548.6 768.0 557.1 776.2 563.1 782.0C569.0 787.8 576.7 795.0 580.1 798.0C592.3 808.8 601.7 817.6 612.5 828.6C618.6 834.8 625.6 841.4 628.0 843.5C631.9 846.6 647.0 860.8 666.5 879.5C669.4 882.2 673.5 886.1 675.7 888.0C677.8 889.9 680.2 892.4 681.0 893.5C681.8 894.6 684.4 897.0 686.8 898.9C689.1 900.7 697.5 908.5 705.5 916.3C713.4 924.1 723.1 933.4 727.1 937.0C731.0 940.6 741.3 950.3 749.9 958.7C758.5 967.0 766.6 974.7 768.0 975.8C769.4 976.9 776.8 984.1 784.5 991.8C792.2 999.5 799.2 1005.9 800.0 1005.9C800.8 1006.0 803.6 1003.6 806.2 1000.8ZM463.5 962.5C464.6 962.0 465.7 961.3 466.0 960.8C466.9 959.7 465.0 943.6 462.0 926.5C461.5 923.2 460.5 916.9 460.0 912.5C458.9 903.2 456.7 888.4 454.1 872.0C452.5 862.5 451.0 851.8 449.9 844.0C448.8 835.8 447.5 826.7 446.0 817.5C444.4 807.6 443.3 800.3 441.0 784.5C439.8 776.2 438.5 767.0 438.0 764.0C436.0 751.6 434.8 743.2 434.0 737.5C432.6 727.5 431.1 717.9 430.1 711.0C429.5 707.4 428.6 700.5 428.1 695.5C427.5 690.5 426.6 684.9 426.1 683.0C425.5 681.1 424.6 675.7 424.0 671.0C422.7 660.9 421.5 652.8 420.0 644.0C419.4 640.4 418.5 633.7 418.1 629.0C417.2 619.7 416.2 615.1 414.8 613.4C413.9 612.2 406.2 612.6 402.2 614.1L399.9 615.0L400.3 624.3C400.8 633.0 401.6 639.4 404.0 652.0C404.6 655.0 405.5 661.5 406.0 666.5C407.0 676.7 408.3 685.2 410.0 692.5C410.7 695.2 411.5 701.1 412.0 705.5C412.5 709.9 413.4 716.0 414.0 719.0C414.6 722.0 415.5 728.8 415.9 734.0C416.4 739.2 417.3 745.5 418.0 748.0C418.7 750.5 419.6 755.9 420.1 760.0C421.3 770.7 424.2 791.0 426.0 801.5C426.7 805.4 427.6 811.4 428.1 815.0C428.5 818.6 429.4 824.2 429.9 827.5C430.4 830.8 431.4 836.9 431.9 841.0C432.5 845.1 433.5 851.2 434.1 854.5C434.7 857.8 435.5 864.8 436.0 870.0C436.5 875.2 437.4 882.0 438.0 885.0C438.6 888.0 439.5 893.4 440.0 897.0C440.5 900.6 441.4 906.2 442.0 909.5C445.0 926.3 446.0 933.5 447.8 952.2C448.8 963.3 450.1 964.9 456.7 964.0C459.4 963.6 462.4 962.9 463.5 962.5ZM729.3 738.6C742.7 736.1 743.2 735.8 750.6 728.5C759.2 720.0 760.6 717.9 762.5 710.6C766.5 695.3 762.8 678.8 753.4 669.5C750.4 666.6 745.9 663.2 743.3 662.0C740.6 660.8 737.4 658.9 736.1 657.9C732.0 654.6 720.3 655.8 710.2 660.6C708.4 661.4 703.9 665.2 700.1 669.0C691.1 678.1 688.8 684.1 688.3 699.5L687.9 710.5L692.8 718.7C695.5 723.2 699.0 728.0 700.6 729.4C705.9 733.9 722.2 740.4 725.8 739.4C726.6 739.2 728.2 738.8 729.3 738.6ZM628.2 728.1C647.5 723.8 657.9 701.3 648.9 683.5C644.1 674.0 639.5 669.9 629.0 665.8C623.4 663.6 618.3 663.5 611.7 665.7C589.6 672.9 580.8 699.9 595.0 717.4C603.4 727.9 614.0 731.3 628.2 728.1ZM857.2 678.0C860.1 676.9 863.4 676.0 864.5 676.0C865.6 676.0 869.2 674.0 872.5 671.5C875.8 669.0 879.2 666.8 880.0 666.5C882.5 665.6 889.1 655.6 892.2 647.8C900.4 627.8 897.9 609.8 884.6 592.5C878.8 584.9 867.7 577.7 858.5 575.4C854.2 574.4 838.3 574.5 832.9 575.7C820.0 578.4 804.0 593.7 798.4 608.7C791.9 626.3 797.2 651.6 810.0 664.0C823.7 677.1 843.8 683.1 857.2 678.0ZM559.7 674.3C570.5 669.2 575.7 649.3 569.5 637.0C565.0 628.1 557.1 622.0 550.2 622.0C540.8 622.0 530.4 631.5 527.8 642.5C524.8 654.8 529.5 668.7 538.4 674.1C542.5 676.6 554.7 676.7 559.7 674.3ZM335.2 607.4C337.6 604.9 341.3 601.6 343.5 600.1C345.7 598.5 350.4 594.4 354.0 590.9C357.6 587.4 362.6 582.9 365.0 581.0C367.4 579.1 372.4 574.6 376.0 571.1C379.6 567.6 384.5 563.1 387.0 561.2C389.5 559.2 394.7 554.6 398.5 551.0C414.9 535.8 418.8 532.3 423.0 529.0C425.5 527.1 429.8 523.2 432.6 520.5C435.4 517.8 440.1 513.5 442.9 511.0C450.0 504.9 457.4 498.4 463.5 493.0C466.2 490.5 470.1 487.3 472.0 485.8C473.9 484.4 478.4 480.4 482.0 476.9C485.6 473.4 490.6 468.9 493.0 467.0C495.4 465.1 500.3 460.7 503.9 457.2C507.4 453.8 510.6 451.0 511.1 451.0C512.6 451.0 514.2 446.9 513.6 444.6C513.3 443.4 511.7 441.0 509.9 439.2C504.9 434.1 502.8 434.7 492.5 444.8C482.3 454.7 476.4 459.9 470.0 465.0C467.6 466.9 464.4 469.6 462.9 471.0C461.4 472.4 458.7 474.9 456.8 476.5C449.7 482.8 436.4 494.7 430.0 500.5C420.6 509.1 410.1 518.4 398.0 529.0C392.2 534.0 384.4 541.0 380.5 544.5C376.6 548.0 371.0 553.0 368.0 555.7C365.0 558.3 362.3 560.8 362.0 561.1C361.7 561.4 360.5 562.3 359.3 563.1C358.1 564.0 353.3 568.2 348.7 572.6C344.0 576.9 337.0 583.4 333.0 587.0C321.7 597.1 318.0 600.7 318.0 601.8C318.0 603.7 326.9 612.0 328.9 612.0C330.0 612.0 332.8 609.9 335.2 607.4ZM523.4 604.5C534.4 601.3 540.5 593.1 539.8 582.1C539.0 568.5 531.5 560.0 520.2 560.0C505.7 560.0 498.0 568.0 498.0 583.3C498.0 593.3 500.6 598.3 508.0 602.7C514.3 606.4 516.1 606.6 523.4 604.5ZM644.0 590.8C645.9 590.7 649.1 591.0 651.0 591.4C654.1 592.1 654.9 591.8 657.3 589.4C659.2 587.5 659.8 586.2 659.3 585.1C658.9 584.2 658.3 568.4 658.0 550.0L657.5 516.5L619.1 516.2C594.6 516.1 580.3 516.3 579.6 517.0C578.2 518.4 578.7 589.0 580.2 590.7C581.2 592.0 597.4 592.0 644.0 590.8ZM141.4 571.4C155.2 562.2 168.4 553.4 170.8 551.9C173.1 550.3 175.4 549.0 175.7 549.0C176.1 549.0 177.5 548.0 178.9 546.7C180.4 545.4 186.0 541.5 191.5 538.0C197.0 534.5 201.7 531.4 202.0 531.0C202.5 530.4 213.6 523.0 221.0 518.5C223.5 517.0 225.7 515.4 226.0 515.0C226.5 514.4 245.0 501.8 248.9 499.5C249.8 498.9 255.2 495.4 260.9 491.5C272.8 483.3 276.6 480.9 285.2 475.6C293.7 470.3 315.4 455.9 316.0 455.1C316.5 454.5 331.7 444.5 335.1 442.5C340.1 439.7 355.6 429.6 356.0 429.0C356.3 428.5 361.2 425.4 367.0 422.0C372.8 418.5 377.7 415.4 378.0 415.1C378.3 414.7 380.1 413.3 382.0 412.0C383.9 410.7 385.7 409.3 386.0 408.9C386.3 408.6 388.0 407.5 389.7 406.6C392.8 405.1 399.3 400.9 401.5 399.2C402.1 398.8 404.1 397.4 406.0 396.0C414.4 390.2 415.1 386.9 409.9 379.3C405.4 372.8 407.8 371.7 373.2 394.9C360.4 403.5 348.5 411.4 346.7 412.5C344.9 413.6 340.4 416.6 336.8 419.2C333.1 421.9 329.9 424.0 329.6 424.0C328.8 424.0 321.0 429.1 244.0 480.2C209.6 503.0 180.1 522.4 178.4 523.3C176.7 524.2 174.8 525.6 174.1 526.4C173.3 527.3 170.5 529.4 167.6 531.0C164.8 532.7 157.8 537.4 152.0 541.5C146.2 545.6 136.9 551.7 131.2 555.2C112.6 566.6 108.5 570.0 108.2 574.3C108.0 576.8 108.5 578.9 109.9 580.9C111.1 582.5 112.0 584.2 112.0 584.7C112.0 585.9 114.2 588.0 115.4 588.0C115.9 588.0 127.6 580.5 141.4 571.4ZM692.7 578.2C695.8 575.1 701.0 568.9 704.3 564.5C707.7 560.1 711.6 555.4 713.0 554.0C714.4 552.6 716.7 549.9 718.1 548.0C719.6 546.1 722.6 542.5 724.8 540.1C733.9 530.2 734.0 526.0 725.5 520.4C722.6 518.4 719.7 517.1 719.1 517.4C718.6 517.8 715.1 522.0 711.4 526.8C705.3 534.6 692.6 549.8 679.8 564.8C673.9 571.6 673.5 574.8 678.2 578.2C680.0 579.4 682.4 581.2 683.4 582.2C686.2 584.8 686.5 584.6 692.7 578.2ZM931.5 543.3C939.1 540.0 944.2 536.5 950.7 530.1C957.4 523.5 960.4 518.3 964.6 506.2L968.0 496.5L968.0 484.7C968.0 475.0 967.6 471.9 965.9 467.7C964.7 464.8 963.1 460.7 962.2 458.5C961.3 456.3 958.6 451.3 956.1 447.3C950.4 438.3 940.7 431.6 926.9 426.9L917.8 423.9L908.2 425.0C894.9 426.6 884.7 431.5 876.0 440.7C867.4 449.9 865.1 454.4 859.0 474.5C856.4 483.4 859.5 505.2 865.0 516.0C870.8 527.6 885.0 540.8 895.5 544.3C905.2 547.5 922.7 547.1 931.5 543.3ZM551.0 542.7C558.7 540.0 560.9 537.1 562.1 528.1C563.8 515.8 559.5 506.4 551.2 504.3C547.1 503.3 539.9 507.6 537.5 512.5C535.3 517.0 534.9 531.6 537.0 535.4C537.7 536.9 546.8 544.2 547.5 544.0C547.5 544.0 549.1 543.4 551.0 542.7ZM683.8 500.1C690.7 491.7 690.2 490.8 672.1 478.0C660.7 470.0 651.3 463.1 643.1 456.7C640.2 454.4 636.3 451.6 634.5 450.5C632.7 449.4 628.6 446.5 625.5 444.0C619.8 439.5 611.6 433.6 600.9 426.2C595.1 422.2 580.7 411.5 568.2 402.1C546.0 385.2 545.2 384.9 540.8 391.7C536.1 399.2 536.0 399.2 537.4 401.1C539.1 403.6 556.1 417.2 563.5 422.1C573.5 428.6 580.2 433.4 582.4 435.5C583.5 436.7 588.8 440.6 594.0 444.2C599.2 447.9 604.6 451.9 606.0 453.2C607.4 454.5 610.8 457.1 613.5 459.0C622.7 465.2 635.5 474.4 639.4 477.7C641.5 479.4 644.7 481.6 646.6 482.5C648.4 483.4 652.0 485.9 654.5 488.0C657.1 490.2 659.5 492.0 659.9 492.0C660.3 492.0 662.0 493.2 663.6 494.8C668.5 499.5 677.4 506.0 678.5 505.7C679.0 505.5 681.4 503.0 683.8 500.1ZM589.5 500.4C595.0 497.8 596.5 494.6 596.3 486.3C596.1 478.0 595.1 475.6 590.7 473.0C584.1 469.0 577.5 471.5 573.9 479.4C571.5 484.8 571.5 488.4 574.1 493.8C576.3 498.2 581.0 502.0 584.3 502.0C585.4 502.0 587.7 501.3 589.5 500.4ZM731.7 474.9C733.0 473.6 732.4 421.8 731.0 414.5C730.5 411.8 729.8 398.0 729.4 384.0C728.7 350.6 726.6 299.9 724.5 259.2L723.7 244.8L721.3 243.3C718.5 241.5 710.5 242.0 708.5 244.1C707.5 245.2 707.4 250.7 708.1 271.0C708.6 285.0 709.3 308.6 709.6 323.5C709.9 338.3 710.6 351.2 711.1 352.1C711.6 353.1 712.0 363.8 712.0 376.0C712.0 388.2 712.4 398.9 712.9 399.9C713.4 400.8 714.1 413.5 714.4 428.0C715.0 459.3 715.9 473.0 717.2 474.8C718.5 476.3 730.2 476.4 731.7 474.9ZM900.4 387.1C902.1 386.6 906.0 385.6 909.0 385.0C920.0 382.6 937.1 372.6 945.7 363.4C962.9 345.0 969.5 328.6 969.3 304.5C969.3 290.7 968.4 285.1 964.8 276.0C963.4 272.4 962.0 268.7 961.6 267.7C959.3 260.9 942.7 242.4 933.7 236.7C924.3 230.7 911.8 224.7 906.5 223.7C899.9 222.4 874.7 222.4 869.0 223.7C855.8 226.7 842.5 234.6 830.2 246.8C819.4 257.5 812.8 268.0 809.2 280.0C808.6 281.9 807.7 285.1 807.1 287.1C805.8 291.4 805.6 319.9 806.9 323.2C807.4 324.5 808.4 327.5 809.1 330.0C809.8 332.5 810.9 335.6 811.6 337.0C812.3 338.4 814.0 342.1 815.4 345.2C816.8 348.4 818.3 351.0 818.9 351.0C819.4 351.0 820.9 352.8 822.2 354.9C831.2 370.0 856.5 385.7 872.3 386.1C874.1 386.1 876.4 386.5 877.5 387.0C880.2 388.2 896.6 388.2 900.4 387.1ZM544.2 334.2C545.1 333.3 546.0 330.9 546.4 329.0C548.2 318.6 548.2 318.4 546.6 317.1C545.8 316.4 541.3 314.9 536.8 313.9C532.2 312.8 526.7 311.5 524.5 310.9C522.3 310.3 518.7 309.5 516.5 309.0C510.1 307.6 492.1 303.3 485.0 301.4C471.9 298.0 454.3 293.8 447.5 292.3C439.3 290.6 437.0 290.0 422.9 286.0C417.0 284.4 411.4 283.0 410.4 283.0C409.4 283.0 406.1 282.2 403.1 281.1C400.0 280.1 395.0 278.8 392.0 278.1C389.0 277.4 384.9 276.5 383.0 276.0C373.5 273.5 362.8 270.9 353.0 268.7C349.4 267.9 343.8 266.4 340.5 265.5C332.0 263.2 328.7 262.3 318.5 260.1C306.0 257.3 282.5 251.4 270.5 248.0C265.0 246.5 258.2 244.7 255.5 244.0C245.2 241.6 243.3 241.2 236.5 239.1C219.6 234.1 219.6 234.2 216.3 250.3C215.6 253.9 217.2 255.6 222.3 256.4C231.7 258.0 240.0 259.8 248.0 261.9C265.0 266.4 271.6 268.0 273.3 268.0C274.4 268.0 278.8 269.2 282.9 270.7C290.6 273.3 295.3 274.5 304.5 275.9C307.2 276.3 310.6 277.2 312.0 278.0C313.4 278.7 316.5 279.7 319.0 280.2C336.4 283.3 339.5 284.1 349.6 287.6C353.5 288.9 357.7 290.0 359.0 290.0C360.3 290.0 362.7 290.4 364.4 290.9C382.1 296.1 389.9 298.0 393.2 298.0C395.4 298.0 397.8 298.7 408.1 302.1C411.2 303.2 414.7 304.0 415.8 304.0C417.0 304.0 418.9 304.4 420.2 304.9C421.5 305.4 425.2 306.3 428.5 307.0C431.8 307.6 436.8 308.9 439.5 309.7C442.2 310.6 446.3 311.6 448.5 312.1C450.7 312.5 454.5 313.4 457.0 314.0C459.5 314.5 463.1 315.3 465.0 315.6C466.9 315.9 470.8 317.0 473.5 318.0C476.2 319.0 481.2 320.3 484.5 321.0C487.8 321.7 493.6 323.1 497.5 324.2C504.6 326.2 506.4 326.6 518.0 329.5C527.6 332.0 531.5 332.9 536.0 333.9C538.3 334.4 540.4 335.0 540.7 335.4C541.7 336.4 542.6 336.1 544.2 334.2ZM647.5 328.7C653.9 322.6 653.7 320.1 646.2 312.5C638.2 304.3 623.5 288.6 612.0 276.0C606.8 270.2 597.3 260.1 591.0 253.5C584.7 246.8 576.4 237.9 572.5 233.5C568.6 229.2 562.8 223.0 559.5 219.6C556.2 216.3 552.8 212.6 552.0 211.3C551.1 210.1 548.0 206.5 545.0 203.3C529.2 186.3 526.1 183.0 521.5 178.0C508.3 163.5 492.9 147.0 487.5 141.5C481.8 135.6 471.1 124.1 457.0 108.6C453.4 104.7 445.7 96.3 439.9 90.0C434.1 83.7 427.1 76.0 424.4 73.0C416.7 64.4 416.0 64.2 409.9 69.7C401.9 76.9 402.2 77.8 420.0 96.0C425.7 101.9 436.6 114.1 438.6 116.9C439.3 117.8 446.5 125.3 454.6 133.5C462.8 141.8 471.5 151.0 474.0 154.0C476.5 157.0 480.1 161.1 482.0 163.0C483.9 164.9 488.4 169.8 492.0 173.9C495.6 178.0 502.3 185.2 507.0 189.9C511.7 194.6 516.6 199.8 517.9 201.5C519.1 203.2 525.0 209.4 530.8 215.5C536.7 221.6 542.6 227.8 543.8 229.5C545.1 231.2 552.1 238.8 559.3 246.5C566.6 254.2 575.2 263.4 578.5 267.0C581.8 270.5 587.1 276.1 590.2 279.3C593.3 282.5 596.6 286.3 597.5 287.6C598.3 288.9 603.9 295.1 609.9 301.2C615.8 307.4 624.9 317.1 630.0 322.8C635.4 328.7 640.0 333.0 641.1 333.0C642.1 333.0 645.0 331.1 647.5 328.7Z";
+  var TITLE = "הפעילות פותחה בחמד״ע";
+  var SUBTITLE = "המרכז לחינוך מדעי בתל אביב-יפו";
+
+  function luminance(rgb) {
+    var m = rgb.match(/\d+(\.\d+)?/g);
+    if (!m) return 1;
+    var c = m.slice(0, 3).map(function (v) {
+      v = Number(v) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+
+  function detectTheme() {
+    var forced = script && script.dataset.theme;
+    if (forced === "dark" || forced === "light") return forced;
+    // טקסט בהיר פירושו רקע כהה. בודקים את צבע הטקסט ולא את הרקע,
+    // כי רקע של הדרגתיות אינו מחזיר צבע אחד.
+    return luminance(getComputedStyle(document.body).color) > 0.5 ? "dark" : "light";
+  }
+
+  var CSS =
+    ".hemda-brand{display:flex;justify-content:center;margin:28px auto 6px;padding:0 12px}" +
+    ".hemda-brand__tag{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;" +
+    "border-radius:12px;border:1px solid var(--hemda-brand-line);background:var(--hemda-brand-bg);" +
+    "font:14px/1.35 Arial,sans-serif;direction:rtl;text-align:start}" +
+    ".hemda-brand svg{height:44px;width:auto;flex:none;display:block}" +
+    ".hemda-brand__title{display:block;font-weight:bold;color:var(--hemda-brand-ink)}" +
+    ".hemda-brand__sub{display:block;font-size:12.5px;color:var(--hemda-brand-dim)}" +
+    ".hemda-brand--dark{--hemda-brand-ink:#eef2f0;--hemda-brand-dim:#aebcbe;" +
+    "--hemda-brand-line:rgba(255,255,255,.16);--hemda-brand-bg:transparent}" +
+    ".hemda-brand--light{--hemda-brand-ink:#1f2937;--hemda-brand-dim:#4b5563;" +
+    "--hemda-brand-line:rgba(0,0,0,.14);--hemda-brand-bg:transparent}" +
+    "@media print{.hemda-brand{margin-top:12px}}";
+
+  function build() {
+    if (document.querySelector(".hemda-brand")) return;
+    var style = document.createElement("style");
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var theme = detectTheme();
+    var footer = document.createElement("footer");
+    footer.className = "hemda-brand hemda-brand--" + theme;
+    footer.innerHTML =
+      '<div class="hemda-brand__tag">' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + LOGO_VIEWBOX + '" role="img" aria-label="לוגו חמד״ע">' +
+      '<rect x="-25" y="-20" width="1176" height="1477" rx="40" fill="#fff"/><path fill="#05702a" fill-rule="evenodd" d="' + LOGO_PATH + '"/></svg>' +
+      '<span><span class="hemda-brand__title">' + TITLE + "</span>" +
+      '<span class="hemda-brand__sub">' + SUBTITLE + "</span>" +
+      "</span></div>";
+    (document.querySelector("main") || document.body).appendChild(footer);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
+
+</script>
+</body></html>

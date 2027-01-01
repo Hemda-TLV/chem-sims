@@ -23,10 +23,13 @@
 | אנרגיה ודינמיקה | המסה וסתירה, חישוב מודרך | [energy/hess/guided/](https://hemda-tlv.github.io/chem-sims/energy/hess/guided/) |
 | אנרגיה ודינמיקה | הידרציה, חוק הס | [energy/hydration/level1/](https://hemda-tlv.github.io/chem-sims/energy/hydration/level1/) |
 | אנרגיה ודינמיקה | הידרציה, חישוב מודרך | [energy/hydration/guided/](https://hemda-tlv.github.io/chem-sims/energy/hydration/guided/) |
+| כלי עבודה | מספקטרום לצבע | [tools/spectrum-color/](https://hemda-tlv.github.io/chem-sims/tools/spectrum-color/) |
 
 ## איך המאגר מסודר
 
 פרק ← ניסוי ← גרסה. כל גרסה היא תיקייה ובה קובץ `index.html` עצמאי.
+
+כלי עבודה, שאינם שייכים לפרק אחד, נמצאים ב-`tools`: תיקייה לכל כלי ובה `index.html`, בלי תיקיית גרסה.
 
 סדרת הלהבה היא יוצאת מן הכלל: יש לה דף שער וניווט משלה, ולכן היא נשארת שלמה.
 
@@ -43,6 +46,7 @@
 | אנרגיה ודינמיקה | `energy` |
 | קצב תגובה ושיווי משקל | `rate-equilibrium` |
 | מושגי יסוד בתרמודינמיקה | `thermodynamics` |
+| כלי עבודה (לא פרק לימוד) | `tools` |
 
 פותחים תיקייה של פרק כשמגיעה אליו הסימולציה הראשונה. שמות הגרסאות: `level1`, `inquiry`, `inquiry-grade10`, `inquiry-grade11`, `guided`.
 
